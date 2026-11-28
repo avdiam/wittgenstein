@@ -244,7 +244,7 @@ item is finished, move it to `DONE.md` with the date.
 
 - Session of 2026-11-28 and 29: two outside reviews of the essay taken
   through with the owner, 27 points in text order (details in
-  `DONE.md`; ledger, Ζ1–Ζ24; one commit, not pushed). The review file
+  `DONE.md`; ledger, Ζ1–Ζ24; committed from `6d333cb`, not pushed). The review file
   («2-reviews of essay - critic points combined.md») is still in the
   folder, untracked. Next session: push if the owner agrees; the owner
   to read the changed passages on the page (§1 mathematics, §3

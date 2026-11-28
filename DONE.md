@@ -10,7 +10,7 @@ the two readings that were open were confirmed by the owner on 2026-11-14.
 
 **Session of 2026-11-28 and 29: two outside reviews, 27 points.**
 
-Ledger, Ζ rows. One commit; not pushed.
+Ledger, Ζ rows. Committed (from `6d333cb`); not pushed.
 
 The owner brought two outside reviews of the essay in one file. The
 essay was read in full first; the reviews' points were merged into 27,
