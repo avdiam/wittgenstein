@@ -1,11 +1,11 @@
 {
   "attention.svg": "dd46b5012b51295fd5af5bf186fecd64b8c1a6b0c4e5700877e0e23c9fce7e1c",
   "cantor_diagonal.svg": "a01a85721c5c3b2c820a84879bbd68c471bb4d72626df571c3fd83502d2544d5",
-  "euler_syllogism.svg": "db4c437e47725b5560f6ea49e7179a0431523ab44f878c2970b8024b1911aace",
+  "euler_syllogism.svg": "5f3fbd897d76f4bae1d125a1efa6b8c36729dffd37ca2db4b838b528c093701d",
   "family_resemblance.svg": "55085268fabdd5d44a32a4ac7ee9153b54b8823f11d78fc422a51112e53fd42b",
   "frege_begriffsschrift.svg": "6f1677a208b4670aa9fa0ee3f50788816b384bf20d476bd56bb6e74e42632962",
   "halting_opposite.svg": "d46d359eed541453a615ab3796b6002eb7cf7fe787e7031d54f1a0bab8de609f",
-  "neural_network.svg": "0a0bced3889ef7021952dfe6afef8f99410362bf561d9001feb495b27627db85",
+  "neural_network.svg": "42fd467b947cea8c06b5c62702d9070e420d8a7ad4ca9270c766ef7894347559",
   "neurosymbolic.svg": "2c4b51a346b58eec8702f9bcdfa6179fd43e1ab91f1bc53e48b61e600256e1d8",
   "rule_following.svg": "587574cffa13dc821c3c78aef9ab0aebae855f5adac4d621ffa909b76666ea0c",
   "shannon_switches.svg": "e2fde2087123bf83a8efc5d1e6199d4ce5e2f497e2b2507ed4083975d06cc107",
@@ -14,6 +14,6 @@
   "turing_machine.svg": "c3604af105d6b31524cda46b33aec72c5cb65305a9f65790883a469c7460b040",
   "venn_boole.svg": "690928eaeba5c683b69e1a206ae8ceb1557dd01d62397f5d5256e3e2a6c2d9a7",
   "von_neumann.svg": "d2e2faa5324c87fdfe9ee8e01169c0ae25840c67f09783ac6797ebe830f8f2e0",
-  "wang_tiles.svg": "ede6a3ef658a5c548d3807eb957b9ebfba0ac486f333904da4146a0cfca91bac",
+  "wang_tiles.svg": "82590be14c33cb2418f1cca4fe5018ad27c90d41dc71741f9824b34cb175d19b",
   "word_space.svg": "347cc6594167e384886e6ab649bf6b90da9acc3033b0fc44c958a29d8da59949"
 }

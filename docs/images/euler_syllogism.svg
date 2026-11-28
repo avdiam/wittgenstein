@@ -12,10 +12,10 @@
   <!-- The syllogism in words and in letters -->
   <text x="390" y="62" font-family="var(--font-serif, serif)" font-size="14" fill="var(--foreground, #1c2022)">Όλοι οι άνθρωποι είναι θνητοί.</text>
   <text x="390" y="82" font-family="var(--font-mono, monospace)" font-size="12" fill="var(--muted-foreground, #57605d)">το Α για κάθε Β</text>
-  <text x="390" y="116" font-family="var(--font-serif, serif)" font-size="14" fill="var(--foreground, #1c2022)">Όλοι οι Έλληνες είναι άνθρωποι.</text>
+  <text x="390" y="116" font-family="var(--font-serif, serif)" font-size="14" fill="var(--foreground, #1c2022)">Όλοι οι <tspan dx="0.22em">Έλληνες</tspan> είναι άνθρωποι.</text>
   <text x="390" y="136" font-family="var(--font-mono, monospace)" font-size="12" fill="var(--muted-foreground, #57605d)">το Β για κάθε Γ</text>
   <line x1="390" y1="152" x2="690" y2="152" stroke="var(--border, #cdd3cd)" stroke-width="1.5"/>
-  <text x="390" y="176" font-family="var(--font-serif, serif)" font-size="14" font-weight="700" fill="var(--foreground, #1c2022)">Άρα όλοι οι Έλληνες είναι θνητοί.</text>
+  <text x="390" y="176" font-family="var(--font-serif, serif)" font-size="14" font-weight="700" fill="var(--foreground, #1c2022)">Άρα όλοι οι <tspan dx="0.22em">Έλληνες</tspan> είναι θνητοί.</text>
   <text x="390" y="196" font-family="var(--font-mono, monospace)" font-size="12" fill="var(--muted-foreground, #57605d)">άρα το Α για κάθε Γ</text>
 
   <text x="390" y="240" font-family="var(--font-serif, serif)" font-size="12.5" fill="var(--muted-foreground, #57605d)">Ό,τι κι αν σημαίνουν τα Α, Β, Γ, ο μικρός κύκλος</text>

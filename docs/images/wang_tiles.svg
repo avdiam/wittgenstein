@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 316" role="img" aria-label="Πλακίδια Wang: αριστερά τέσσερα είδη τετράγωνων πλακιδίων με ένα χρώμα και ένα γράμμα σε κάθε πλευρά· δεξιά ένα κομμάτι στρώσης τρία επί τρία, όπου οι πλευρές που ακουμπούν έχουν πάντοτε το ίδιο χρώμα">
-  <g font-family="var(--font-sans, sans-serif)" font-size="13" font-weight="700" fill="var(--foreground, #1c2022)" text-anchor="middle"><text x="190" y="30">(α) Τέσσερα είδη πλακιδίων</text><text x="565" y="30">(β) Ένα κομμάτι της στρώσης</text></g>
+  <g font-family="var(--font-sans, sans-serif)" font-size="13" font-weight="700" fill="var(--foreground, #1c2022)" text-anchor="middle"><text x="190" y="30">(α) Τέσσερα είδη πλακιδίων</text><text x="565" y="30">(β) <tspan dx="0.22em">Ένα</tspan> κομμάτι της στρώσης</text></g>
   <line x1="380" y1="16" x2="380" y2="300" stroke="var(--border, #cdd3cd)" stroke-width="1" stroke-dasharray="4 4"/>
   <polygon points="95,55 165,55 130.0,90.0" fill="var(--content, #fbfbf9)"/>
   <polygon points="95,55 165,55 130.0,90.0" fill="var(--muted-foreground, #57605d)" fill-opacity="0.30" stroke="var(--foreground, #1c2022)" stroke-width="0.8" stroke-opacity="0.45"/>
