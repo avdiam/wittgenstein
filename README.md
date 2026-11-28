@@ -41,6 +41,7 @@ is, and scripts in `tools/` regenerate it from the sources.
 | `CROSSCHECK_PLAN.md` | Open source checks: what is still unchecked or weakly sourced, and the method. |
 | `CROSSCHECK_DONE.md` | The ledger: every claim checked against outside sources, with its source and verdict. |
 | `CLAUDE.md`, `AGENTS.md` | Instructions and conventions for agents. |
+| `memory_local/` | Notes that agents keep between sessions. Not in the repository (git-ignored); copied with the folder to another computer. |
 
 ## Workflow
 

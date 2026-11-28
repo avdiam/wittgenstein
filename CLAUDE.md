@@ -9,6 +9,24 @@ When an item is finished, move it from `TODO.md` to `DONE.md` with the date;
 when an open check is settled, record its row in `CROSSCHECK_DONE.md` and
 remove it from `CROSSCHECK_PLAN.md`.
 
+## Agent memory
+
+Notes that an agent keeps between sessions (how the owner wants to work, tool
+pitfalls, where sources can be reached) are kept in `memory_local/`, inside
+the project folder, not in the user profile of one computer. The folder is
+git-ignored: it travels when the whole project folder is copied to another
+computer, and it is never published.
+
+- At the start of a session read `memory_local/MEMORY.md`, the index with one
+  line per note, and open the notes that bear on the task.
+- Write new notes and corrections there: one fact per file, with the same
+  front matter as the existing notes, and a line in the index.
+- If the tool also keeps a memory folder in the user profile, `memory_local/`
+  is the authoritative copy. Write to both and keep them the same; where they
+  differ, `memory_local/` wins.
+- Facts about the work itself (sources, decisions, next steps) do not go
+  there: they belong in `DONE.md`, `TODO.md` and the ledger.
+
 ## Roles of the files
 
 - `Tractatus Logico-Philosophicus/TRACTATUS_LOGICO_PHILOSOPHICUS_ANALYSIS_1-7.md`

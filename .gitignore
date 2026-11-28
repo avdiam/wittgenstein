@@ -14,3 +14,5 @@ ocr_local/
 .claude/
 # Sources downloaded for research (papers, LWP texts, BNE transcriptions): local only
 sources_local/
+# Notes that agents keep between sessions (copied with the folder to another computer): local only
+memory_local/
