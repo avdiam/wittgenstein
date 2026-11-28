@@ -242,6 +242,19 @@ item is finished, move it to `DONE.md` with the date.
   checks if the owner has any, or choice C (the *Investigations*
   part) under «Next session» below.
 
+- Session of 2026-11-28 and 29: two outside reviews of the essay taken
+  through with the owner, 27 points in text order (details in
+  `DONE.md`; ledger, Ζ1–Ζ24; one commit, not pushed). The review file
+  («2-reviews of essay - critic points combined.md») is still in the
+  folder, untracked. Next session: push if the owner agrees; the owner
+  to read the changed passages on the page (§1 mathematics, §3
+  probability, §5 reducibility, §7 completeness and Carnap, §10
+  Brouwer, the close of §11, the postscript); read the latest run of
+  the Riemann watch (first scheduled run 3 Dec 2026;
+  `CROSSCHECK_PLAN.md`); then more passage checks if the owner has
+  any, or choice C (the *Investigations* part) under «Next session»
+  below.
+
 ## Essay and analysis: open points (2026-11-24)
 
 The three decisions the comparison left are settled (ledger,
@@ -419,6 +432,13 @@ local, or pushed with the page not yet linked from the cover.
 
 1. A custom domain name for the site: to be discussed once the
    *Investigations* part is finished (owner, 2026-11-17).
+
+2. A standalone version of the essay (owner, 2026-11-28): if one is
+   made for readers outside this site, the parts specific to
+   Wittgenstein that do not bear on the thread of language, logic and
+   machines can be dropped or shortened there (the reception in §10
+   first). On this site they stay; reviews that ask to condense §10
+   are answered by this note.
 
 ## Needs printed books or library access
 

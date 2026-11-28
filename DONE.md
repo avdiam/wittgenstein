@@ -8,6 +8,60 @@ Noted by the owner on 2026-11-14. Items 1, 2 and 3 were done on 2026-11-14 and
 reviewed by the owner on 2026-11-15 (site on a phone, in Firefox and in Word);
 the two readings that were open were confirmed by the owner on 2026-11-14.
 
+**Session of 2026-11-28 and 29: two outside reviews, 27 points.**
+
+Ledger, Ζ rows. One commit; not pushed.
+
+The owner brought two outside reviews of the essay in one file. The
+essay was read in full first; the reviews' points were merged into 27,
+put in text order and taken to the owner one by one, each with what the
+review says, what the records and the sources say, and a proposed
+wording. Sources were read at the page by fetch and research agents.
+Twenty-one points led to a change; six were left as decided before.
+
+1. Figures (Ζ1): the accent of a capital touched the word before it in
+   five labels of three diagrams; fixed with an offset, PNGs rendered
+   again.
+2. Shortened (Ζ2, Ζ13): «Τα μαθηματικά της απόδειξης» in §1, from a
+   list of eight to prose around the four who return; the paragraph on
+   Sen, Sraffa and Gramsci in §10, without *L'Ordine Nuovo* and the
+   journey of 1935. The owner's reason for keeping the rest of §10: the
+   essay sits on a site about Wittgenstein; a standalone version is
+   where such parts would shrink (`TODO.md`).
+3. Corrected (Ζ3, Ζ4, Ζ12, Ζ22, Ζ23, Ζ24): Holobolos translated two
+   treatises of Boethius; «William του Moerbeke»; «του του 1929»; the
+   MIT work on weights (the model named, the stale clause replaced; the
+   paper the review cited is not a reassessment of it); the
+   Aaronson–Ambainis proof, now told from the paper's own statement;
+   the glossary reference for the proof checker.
+4. Added (Ζ5–Ζ7, Ζ9, Ζ10, Ζ14, Ζ15, Ζ17): the axiom of reducibility
+   (§5); Carnap's *Logical Syntax* (§7); the completeness theorem of
+   1929 (§7, §8, glossary); the three stations between the *Principia*
+   and Lean (§11); Brouwer's lecture of 1928 with Feigl's account and
+   an «Ερμηνευτική σημείωση» (§10, from the owner's draft, checked and
+   toned down); word vectors before the Transformer (§11); probability
+   as an answer to Hume, with the no-free-lunch result (§3); the
+   four-colour theorem (postscript). Timeline rows for 1934 and 1976;
+   fifteen source entries; three glossary entries.
+5. Argument (Ζ8, Ζ16, Ζ18, Ζ19, Ζ21): soundness and consistency in the
+   first theorem; Hume and §185 kept apart; both halves of the pairing
+   at the close of §11 hedged, with the two lineages named (owner's
+   draft, corrected); «που έμαθε τη γλώσσα από κείμενα, και από τις
+   διορθώσεις…»; Gödel's second theorem in the postscript as «ένα
+   προηγούμενο, όχι απόδειξη».
+6. Small (Ζ11, Ζ20): the §6 summary opens differently from §5's; the
+   heading «Υστερόγραφο (Νοέμβριος 2026)».
+7. Lengths after the session (words, captions included): §1 1661,
+   §2 1933, §3 691, §4 1295, §5 2645, §6 3041, §7 1598, §8 2949,
+   §9 1180, §10 3061, §11 about 5660, epilogue 740, postscript about
+   1100; body about 28,000.
+
+The Riemann watch had no run later than the one of 26 Nov. 23:29 UTC.
+Mechanical checks on the Markdown: no carriage returns, quotation marks
+and brackets balanced, no mixed-script words. The page was not looked
+at in a browser after the text changes, and the Word file was not
+opened.
+
 **Session of 2026-11-27, later: the check before publishing.**
 
 Ledger, Θ rows. One commit; pushed the same day at the owner's word
