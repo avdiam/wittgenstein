@@ -8,6 +8,56 @@ Noted by the owner on 2026-11-14. Items 1, 2 and 3 were done on 2026-11-14 and
 reviewed by the owner on 2026-11-15 (site on a phone, in Firefox and in Word);
 the two readings that were open were confirmed by the owner on 2026-11-14.
 
+**Session of 2026-11-29, later: the essay in fifteen sections.**
+
+Ledger, Q rows. Committed and pushed on 2026-11-29, at the owner's word.
+
+The owner asked for changes to §11, the epilogue and the postscript, and
+asked to see them one by one and as a whole before any wording. The
+essay was read in full; six research agents searched (Dijkstra's
+«Mathematics Inc.», Amodei's statement, AI in consequential decisions,
+training data and ownership, and two checks of facts the owner brought).
+The points were then taken to the owner one at a time.
+
+1. Structure (Q1). §10 «Μηχανές που ακολουθούν κανόνες: η συμβολική
+   τεχνητή νοημοσύνη» (the imitation game, the symbolic period without
+   Dreyfus, the Chinese room), placed before the later Wittgenstein,
+   now §11. §12 «Μηχανές που μαθαίνουν» opens with Dreyfus's critique.
+   §13 «Μηχανές που αποδεικνύουν» takes the neurosymbolic part and,
+   from the postscript, the Aaronson–Ambainis proof, the passage on
+   what a verifier guarantees, and the Riemann proof with the
+   four-colour precedent. §14 «Επίλογος: τι έδειξε η ιστορία» names the
+   Riemann case for the question of the *Theaetetus*. §15 «Αναδυόμενα
+   ερωτήματα (Νοέμβριος 2026)» replaces the postscript.
+2. §15, three questions. Self-improvement: as before, with a pointer to
+   §13 and Anthropic's stated limit and the objection to it (Q2).
+   Decisions: Weizenbaum's «can» and «should» as the frame; justice,
+   government (Albania, with the Court's reasoning and one clause on
+   the investigation of the builders), weapons; whether a human's
+   responsibility is a check or a signature, with the Indian case and
+   the count of such cases; a note on Amodei and Krueger; the
+   *Republic* and Popper's question (Q3–Q9). Ownership: the essay's
+   own history as published results; the valuations; ideas kept apart
+   from the works of living authors; a note naming Sanders and the
+   encyclical on one side, Goldstein and Salib and Judge Alsup on the
+   other; Dijkstra's satire as the closing image (Q10–Q13). The
+   sentence on Leibniz closes the section, now for all three questions.
+3. Corrected in what the owner brought (Q2, Q4, Q6, Q10, Q14): the
+   «talk» was a post on X; the Albanian officials are no longer under
+   house arrest and nobody has been tried; one of the two court cases
+   was not used; «trillions» is over a trillion for each of two firms;
+   the Minab strike was left out.
+4. Left out: Minab (Q14), medicine (Q15), the Anthropic–Pentagon case,
+   the reports on targeting in Gaza.
+5. Mechanical: 41 cross-references repointed; «δεκαπέντε ενότητες» in
+   the tab tooltip and on the cover page; timeline, glossary numbers
+   and sources (Q16). The edit was made by a script with anchors that
+   must match once.
+6. Recheck at the owner's request (Q17): Amodei and the three companies introduced at their first mention; bridges between
+   sections 9, 10 and 11; small fixes in section 15; a sentence in the introduction on the last section. The page was checked in
+   headless Chrome at desktop and phone width. Then a clause on Fodor in section 11 and the cases of section 15 in three
+   paragraphs (Q18); «Για τα αυτόνομα όπλα» in place of «Στα όπλα» (owner's wording).
+
 **Session of 2026-11-28 and 29: two outside reviews, 27 points.**
 
 Ledger, Ζ rows. Committed (from `6d333cb`); not pushed.

@@ -255,6 +255,26 @@ item is finished, move it to `DONE.md` with the date.
   any, or choice C (the *Investigations* part) under «Next session»
   below.
 
+- Session of 2026-11-29, later: at the owner's request the old section 11
+  was split and the end of the essay recast; the essay now has fifteen
+  sections (details in `DONE.md`; ledger, Q1-Q18). The structure was
+  settled with the owner point by point before anything was written;
+  the owner then read the result and asked for a recheck of the whole
+  text, whose fixes were applied (Amodei and the companies introduced,
+  bridges between sections 9, 10 and 11, a clause on Fodor, small
+  changes in section 15). Committed and, at the owner's word, pushed on
+  2026-11-29 together with the four earlier commits (from `6d333cb`),
+  so the "not pushed" notes of 28 and 29 November no longer hold.
+  Next session: the owner to read sections 10 to 15 on the live page
+  (section 15 is about 2,230 words; the part on decisions is the first
+  place to cut, if wanted); update the prompt of the Riemann watch,
+  which still tells the cloud task to read the section named
+  "Postscript" (`CROSSCHECK_PLAN.md`; first scheduled run 3 Dec 2026);
+  read that run; the review file ("2-reviews of essay - critic points
+  combined.md") is still in the folder, untracked; then more passage
+  checks if the owner has any, or choice C (the *Investigations* part)
+  under "Next session" below.
+
 ## Essay and analysis: open points (2026-11-24)
 
 The three decisions the comparison left are settled (ledger,
@@ -439,6 +459,11 @@ local, or pushed with the page not yet linked from the cover.
    machines can be dropped or shortened there (the reception in §10
    first). On this site they stay; reviews that ask to condense §10
    are answered by this note.
+
+3. The strike on the school in Minab (28 February 2026) as a case for
+   §15 (owner, 2026-11-29): left out, because the role of the targeting
+   software rests on anonymous sources that disagree and the US report
+   is unpublished (ledger, Q14). Look again if the report is released.
 
 ## Needs printed books or library access
 
