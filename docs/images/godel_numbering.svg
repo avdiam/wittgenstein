@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 372" role="img" aria-label="Η αρίθμηση του Gödel και η κατασκευή της πρότασης G: αριστερά, η πρόταση «0 = 0» γίνεται ο αριθμός 2.430· δεξιά, μια φράση με κενή θέση παίρνει στη θέση αυτή τον δικό της αριθμό">
+  <defs>
+    <marker id="gn-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="var(--foreground, #1c2022)"/>
+    </marker>
+    <marker id="gn-arr-mark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="var(--mark, #91590a)"/>
+    </marker>
+  </defs>
+
+  <!-- ============ Left panel: from a sentence to a number ============ -->
+  <text x="190" y="26" text-anchor="middle" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="700" fill="var(--foreground, #1c2022)">1. Από μια πρόταση σε έναν αριθμό</text>
+
+  <text x="24" y="58" font-family="var(--font-serif, serif)" font-size="12.5" fill="var(--foreground, #1c2022)">Κάθε σύμβολο παίρνει έναν αριθμό:</text>
+  <rect x="238" y="42" width="58" height="24" rx="4" fill="var(--secondary, #eceeea)" stroke="var(--border, #cdd3cd)" stroke-width="1.5"/>
+  <text x="267" y="59" text-anchor="middle" font-family="var(--font-mono, monospace)" font-size="13" fill="var(--foreground, #1c2022)">0 → 1</text>
+  <rect x="304" y="42" width="58" height="24" rx="4" fill="var(--secondary, #eceeea)" stroke="var(--border, #cdd3cd)" stroke-width="1.5"/>
+  <text x="333" y="59" text-anchor="middle" font-family="var(--font-mono, monospace)" font-size="13" fill="var(--foreground, #1c2022)">= → 5</text>
+
+  <!-- Row labels -->
+  <text x="24" y="113" font-family="var(--font-sans, sans-serif)" font-size="12" font-weight="700" fill="var(--foreground, #1c2022)">Η πρόταση</text>
+  <text x="24" y="173" font-family="var(--font-sans, sans-serif)" font-size="12" font-weight="700" fill="var(--foreground, #1c2022)">Οι αριθμοί</text>
+  <text x="24" y="188" font-family="var(--font-serif, serif)" font-size="11.5" fill="var(--muted-foreground, #5a6462)">των συμβόλων</text>
+  <text x="24" y="238" font-family="var(--font-sans, sans-serif)" font-size="12" font-weight="700" fill="var(--foreground, #1c2022)">Εκθέτες στους</text>
+  <text x="24" y="253" font-family="var(--font-serif, serif)" font-size="11.5" fill="var(--muted-foreground, #5a6462)">πρώτους 2, 3, 5</text>
+
+  <!-- The sentence 0 = 0 -->
+  <rect x="150" y="90" width="48" height="36" rx="4" fill="var(--content, #fbfbf9)" stroke="var(--foreground, #1c2022)" stroke-width="1.6"/>
+  <text x="174" y="115" text-anchor="middle" font-family="var(--font-mono, monospace)" font-size="19" fill="var(--foreground, #1c2022)">0</text>
+  <rect x="222" y="90" width="48" height="36" rx="4" fill="var(--content, #fbfbf9)" stroke="var(--foreground, #1c2022)" stroke-width="1.6"/>
+  <text x="246" y="115" text-anchor="middle" font-family="var(--font-mono, monospace)" font-size="19" fill="var(--foreground, #1c2022)">=</text>
+  <rect x="294" y="90" width="48" height="36" rx="4" fill="var(--content, #fbfbf9)" stroke="var(--foreground, #1c2022)" stroke-width="1.6"/>
+  <text x="318" y="115" text-anchor="middle" font-family="var(--font-mono, monospace)" font-size="19" fill="var(--foreground, #1c2022)">0</text>
+
+  <line x1="174" y1="128" x2="174" y2="156" stroke="var(--foreground, #1c2022)" stroke-width="1.5" marker-end="url(#gn-arr)"/>
+  <line x1="246" y1="128" x2="246" y2="156" stroke="var(--foreground, #1c2022)" stroke-width="1.5" marker-end="url(#gn-arr)"/>
+  <line x1="318" y1="128" x2="318" y2="156" stroke="var(--foreground, #1c2022)" stroke-width="1.5" marker-end="url(#gn-arr)"/>
+
+  <!-- Symbol numbers 1, 5, 1 -->
+  <text x="174" y="181" text-anchor="middle" font-family="var(--font-mono, monospace)" font-size="18" font-weight="600" fill="var(--mark, #91590a)">1</text>
+  <text x="246" y="181" text-anchor="middle" font-family="var(--font-mono, monospace)" font-size="18" font-weight="600" fill="var(--mark, #91590a)">5</text>
+  <text x="318" y="181" text-anchor="middle" font-family="var(--font-mono, monospace)" font-size="18" font-weight="600" fill="var(--mark, #91590a)">1</text>
+
+  <line x1="174" y1="190" x2="174" y2="218" stroke="var(--foreground, #1c2022)" stroke-width="1.5" marker-end="url(#gn-arr)"/>
+  <line x1="246" y1="190" x2="246" y2="218" stroke="var(--foreground, #1c2022)" stroke-width="1.5" marker-end="url(#gn-arr)"/>
+  <line x1="318" y1="190" x2="318" y2="218" stroke="var(--foreground, #1c2022)" stroke-width="1.5" marker-end="url(#gn-arr)"/>
+
+  <!-- Prime powers -->
+  <rect x="150" y="222" width="48" height="36" rx="4" fill="var(--secondary, #eceeea)" stroke="var(--border, #cdd3cd)" stroke-width="1.5"/>
+  <text x="170" y="248" text-anchor="middle" font-family="var(--font-mono, monospace)" font-size="18" fill="var(--foreground, #1c2022)">2</text>
+  <text x="182" y="238" text-anchor="middle" font-family="var(--font-mono, monospace)" font-size="12.5" font-weight="600" fill="var(--mark, #91590a)">1</text>
+  <text x="210" y="246" text-anchor="middle" font-family="var(--font-mono, monospace)" font-size="15" fill="var(--foreground, #1c2022)">×</text>
+  <rect x="222" y="222" width="48" height="36" rx="4" fill="var(--secondary, #eceeea)" stroke="var(--border, #cdd3cd)" stroke-width="1.5"/>
+  <text x="242" y="248" text-anchor="middle" font-family="var(--font-mono, monospace)" font-size="18" fill="var(--foreground, #1c2022)">3</text>
+  <text x="254" y="238" text-anchor="middle" font-family="var(--font-mono, monospace)" font-size="12.5" font-weight="600" fill="var(--mark, #91590a)">5</text>
+  <text x="282" y="246" text-anchor="middle" font-family="var(--font-mono, monospace)" font-size="15" fill="var(--foreground, #1c2022)">×</text>
+  <rect x="294" y="222" width="48" height="36" rx="4" fill="var(--secondary, #eceeea)" stroke="var(--border, #cdd3cd)" stroke-width="1.5"/>
+  <text x="314" y="248" text-anchor="middle" font-family="var(--font-mono, monospace)" font-size="18" fill="var(--foreground, #1c2022)">5</text>
+  <text x="326" y="238" text-anchor="middle" font-family="var(--font-mono, monospace)" font-size="12.5" font-weight="600" fill="var(--mark, #91590a)">1</text>
+
+  <!-- The product -->
+  <line x1="246" y1="260" x2="246" y2="282" stroke="var(--foreground, #1c2022)" stroke-width="1.5" marker-end="url(#gn-arr)"/>
+  <rect x="150" y="286" width="192" height="34" rx="5" fill="var(--primary-soft, rgba(30, 92, 78, 0.10))" stroke="var(--primary, #1e5c4e)" stroke-width="1.8"/>
+  <text x="246" y="309" text-anchor="middle" font-family="var(--font-mono, monospace)" font-size="15" font-weight="600" fill="var(--primary, #1e5c4e)">2 × 243 × 5 = 2.430</text>
+  <text x="24" y="301" font-family="var(--font-sans, sans-serif)" font-size="12" font-weight="700" fill="var(--foreground, #1c2022)">Ο αριθμός</text>
+  <text x="24" y="316" font-family="var(--font-serif, serif)" font-size="11.5" fill="var(--muted-foreground, #5a6462)">της πρότασης</text>
+
+  <text x="190" y="345" text-anchor="middle" font-family="var(--font-serif, serif)" font-size="12" fill="var(--foreground, #1c2022)">Από το 2.430, με ανάλυση σε πρώτους παράγοντες,</text>
+  <text x="190" y="362" text-anchor="middle" font-family="var(--font-serif, serif)" font-size="12" fill="var(--foreground, #1c2022)">ξαναβρίσκουμε την πρόταση.</text>
+
+  <!-- Divider -->
+  <line x1="382" y1="14" x2="382" y2="362" stroke="var(--border, #cdd3cd)" stroke-width="1.5"/>
+
+  <!-- ============ Right panel: the phrase that receives its own number ============ -->
+  <text x="571" y="26" text-anchor="middle" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="700" fill="var(--foreground, #1c2022)">2. Η φράση που παίρνει τον αριθμό της</text>
+
+  <text x="406" y="58" font-family="var(--font-sans, sans-serif)" font-size="12" font-weight="700" fill="var(--foreground, #1c2022)">Μια φράση με κενή θέση x</text>
+  <rect x="402" y="68" width="338" height="78" rx="5" fill="var(--secondary, #eceeea)" stroke="var(--foreground, #1c2022)" stroke-width="1.6"/>
+  <text x="571" y="91" text-anchor="middle" font-family="var(--font-serif, serif)" font-size="12.5" fill="var(--foreground, #1c2022)">«αν στη φράση με αριθμό <tspan font-family="var(--font-mono, monospace)" font-weight="600" fill="var(--mark, #91590a)">x</tspan> βάλουμε</text>
+  <text x="571" y="110" text-anchor="middle" font-family="var(--font-serif, serif)" font-size="12.5" fill="var(--foreground, #1c2022)">τον αριθμό <tspan font-family="var(--font-mono, monospace)" font-weight="600" fill="var(--mark, #91590a)">x</tspan>, η πρόταση που προκύπτει</text>
+  <text x="571" y="129" text-anchor="middle" font-family="var(--font-serif, serif)" font-size="12.5" fill="var(--foreground, #1c2022)">δεν έχει απόδειξη»</text>
+
+  <text x="571" y="170" text-anchor="middle" font-family="var(--font-serif, serif)" font-size="12.5" fill="var(--foreground, #1c2022)">Και η φράση αυτή έχει έναν αριθμό: <tspan font-family="var(--font-mono, monospace)" font-weight="600" fill="var(--mark, #91590a)">n</tspan></text>
+
+  <line x1="571" y1="180" x2="571" y2="222" stroke="var(--mark, #91590a)" stroke-width="1.8" marker-end="url(#gn-arr-mark)"/>
+  <text x="583" y="205" font-family="var(--font-serif, serif)" font-size="12" fill="var(--mark, #91590a)">βάζουμε το n στη θέση του x</text>
+
+  <text x="406" y="243" font-family="var(--font-sans, sans-serif)" font-size="12" font-weight="700" fill="var(--mark, #91590a)">Η πρόταση G</text>
+  <rect x="402" y="252" width="338" height="78" rx="5" fill="var(--mark-soft, rgba(184, 128, 30, 0.12))" stroke="var(--mark, #91590a)" stroke-width="1.6"/>
+  <text x="571" y="275" text-anchor="middle" font-family="var(--font-serif, serif)" font-size="12.5" fill="var(--foreground, #1c2022)">«αν στη φράση με αριθμό <tspan font-family="var(--font-mono, monospace)" font-weight="600" fill="var(--mark, #91590a)">n</tspan> βάλουμε</text>
+  <text x="571" y="294" text-anchor="middle" font-family="var(--font-serif, serif)" font-size="12.5" fill="var(--foreground, #1c2022)">τον αριθμό <tspan font-family="var(--font-mono, monospace)" font-weight="600" fill="var(--mark, #91590a)">n</tspan>, η πρόταση που προκύπτει</text>
+  <text x="571" y="313" text-anchor="middle" font-family="var(--font-serif, serif)" font-size="12.5" fill="var(--foreground, #1c2022)">δεν έχει απόδειξη»</text>
+
+  <text x="571" y="353" text-anchor="middle" font-family="var(--font-serif, serif)" font-size="12" font-weight="700" fill="var(--foreground, #1c2022)">Η πρόταση που προκύπτει έτσι είναι η ίδια η G.</text>
+</svg>

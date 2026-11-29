@@ -275,6 +275,25 @@ item is finished, move it to `DONE.md` with the date.
   checks if the owner has any, or choice C (the *Investigations* part)
   under "Next session" below.
 
+- Session of 2026-11-29, evening: a further outside review
+  (`New_review.md`) taken through with the owner, thirteen points in
+  text order, together with Gemini's counter-proposals on several of
+  them (details in `DONE.md`; ledger, W1–W17; one commit, not pushed).
+  The essay has a new paragraph in the introduction, a figure in §7, a
+  note in §8, the machine as symbol in §11, and section 15 is now
+  titled «Επίκαιρο επίμετρο: τρία ερωτήματα (Νοέμβριος 2026)».
+  Next session: push if the owner agrees; the owner to read the
+  changed passages on the page (the introduction, the figure of §7,
+  the note of §8, §11 on rules, the note of §12, section 15); update
+  the prompt of the Riemann watch, which still names a section
+  «Υστερόγραφο» (`CROSSCHECK_PLAN.md`; first scheduled run 3 Dec
+  2026), and read that run; the two review files («2-reviews of essay
+  - critic points combined.md», `New_review.md`) are still in the
+  folder, untracked; the full texts of Vanrie and Matthíasson, if the
+  owner can reach them (`CROSSCHECK_PLAN.md`); then more passage
+  checks if the owner has any, or choice C (the *Investigations* part)
+  under "Next session" below.
+
 ## Essay and analysis: open points (2026-11-24)
 
 The three decisions the comparison left are settled (ledger,
@@ -458,7 +477,10 @@ local, or pushed with the page not yet linked from the cover.
    Wittgenstein that do not bear on the thread of language, logic and
    machines can be dropped or shortened there (the reception in §10
    first). On this site they stay; reviews that ask to condense §10
-   are answered by this note.
+   are answered by this note. When the *Investigations* page has its
+   own account of the reception, decide whether the essay keeps
+   «Μαρξιστές και εγελιανοί αναγνώστες» (now in §11) or points to it
+   (owner, 2026-11-29, after a sixth review asked to move it).
 
 3. The strike on the school in Minab (28 February 2026) as a case for
    §15 (owner, 2026-11-29): left out, because the role of the targeting

@@ -8,6 +8,54 @@ Noted by the owner on 2026-11-14. Items 1, 2 and 3 were done on 2026-11-14 and
 reviewed by the owner on 2026-11-15 (site on a phone, in Firefox and in Word);
 the two readings that were open were confirmed by the owner on 2026-11-14.
 
+**Session of 2026-11-29, evening: a further outside review, thirteen points.**
+
+Ledger, W rows. Committed; not pushed.
+
+The owner brought a new outside review (`New_review.md`). The body of
+the essay was read in full first. The reviewer had read the
+fifteen-section version in an exported copy cut off inside the
+glossary, so its «critical finding» on the glossary was a false alarm
+(W15). Its points were merged into thirteen and taken to the owner one
+by one in text order. For several of them the owner pasted Gemini's
+counter-proposals; each was compared with the essay and the sources,
+and what was taken from them was placement and economy, not wording
+that no source supports (W7, W8, W10, W12). Eight points led to a
+change; five confirmed earlier decisions.
+
+1. Introduction (W1, W13, W16). Two kinds of limits: self-reference
+   behind the three limits of logic and computation, and Hume's
+   question, which returns with the learning machines and, in a related
+   form, in the question about rules. A sentence saying that sections 5
+   to 8 close with a short recap. A new second paragraph, at the
+   owner's request, on where the essay came from: written on the
+   occasion of studying Wittgenstein, who is the vantage point and not
+   the cause of the connections.
+2. §1 (W2): a clause pointing ahead to Frege's change of scheme.
+3. §6 (W4): Frege's sentences as names, and the points and arrows of
+   3.144.
+4. §7 (W5): a figure in two panels, `godel_numbering.svg`, with its PNG
+   copy for the Word file.
+5. §8 (W6, W7): the reason Turing's worry has force (the rule of §5);
+   Wittgenstein the engineer; an «Ερμηνευτική σημείωση» naming the
+   readings of the exchange (Matthíasson, Vanrie, Floyd) and of the
+   remark of 1947 (Floyd and Penco; Shanker).
+6. §11 (W8): the machine as symbol (§§193–194), inside the passage on
+   rules.
+7. §12 (W10): one sentence from Penco in the note on language models.
+8. §13 and §15 (W11, W12): section 15 retitled «Επίκαιρο επίμετρο:
+   τρία ερωτήματα (Νοέμβριος 2026)»; the valuations as «more than a
+   trillion», dated; two lines in italics giving the date of the last
+   update; the morning paper of §265 in «Η αυτοβελτίωση».
+9. Left as decided before (W3, W9, W14) or declined (W13): §3, Hypatia,
+   Viète's bullets; «Μαρξιστές και εγελιανοί αναγνώστες»; the tone;
+   grouping in Parts.
+10. Sources (W17): Shanker, Matthíasson, Penco, Vanrie; Floyd's two
+    talks. `CLAUDE.md`: a rule on the two dated lines. `TODO.md`: when
+    to ask again about the Marxist subsection.
+
+The page was checked in headless Chrome at desktop and phone width.
+
 **Session of 2026-11-29, later: the essay in fifteen sections.**
 
 Ledger, Q rows. Committed and pushed on 2026-11-29, at the owner's word.
