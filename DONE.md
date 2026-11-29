@@ -10,7 +10,8 @@ the two readings that were open were confirmed by the owner on 2026-11-14.
 
 **Session of 2026-11-29, evening: a further outside review, thirteen points.**
 
-Ledger, W rows. Committed; not pushed.
+Ledger, W rows. Committed (`0568829`) and pushed on 2026-11-29, at the
+owner's word.
 
 The owner brought a new outside review (`New_review.md`). The body of
 the essay was read in full first. The reviewer had read the

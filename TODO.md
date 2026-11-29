@@ -278,12 +278,13 @@ item is finished, move it to `DONE.md` with the date.
 - Session of 2026-11-29, evening: a further outside review
   (`New_review.md`) taken through with the owner, thirteen points in
   text order, together with Gemini's counter-proposals on several of
-  them (details in `DONE.md`; ledger, W1–W17; one commit, not pushed).
+  them (details in `DONE.md`; ledger, W1–W17). Committed (`0568829`)
+  and, at the owner's word, pushed on 2026-11-29 with this line.
   The essay has a new paragraph in the introduction, a figure in §7, a
   note in §8, the machine as symbol in §11, and section 15 is now
   titled «Επίκαιρο επίμετρο: τρία ερωτήματα (Νοέμβριος 2026)».
-  Next session: push if the owner agrees; the owner to read the
-  changed passages on the page (the introduction, the figure of §7,
+  Next session: the owner to read the
+  changed passages on the live page (the introduction, the figure of §7,
   the note of §8, §11 on rules, the note of §12, section 15); update
   the prompt of the Riemann watch, which still names a section
   «Υστερόγραφο» (`CROSSCHECK_PLAN.md`; first scheduled run 3 Dec
