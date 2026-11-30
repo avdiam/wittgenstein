@@ -8,6 +8,40 @@ Noted by the owner on 2026-11-14. Items 1, 2 and 3 were done on 2026-11-14 and
 reviewed by the owner on 2026-11-15 (site on a phone, in Firefox and in Word);
 the two readings that were open were confirmed by the owner on 2026-11-14.
 
+**Session of 2026-11-30, later: section 16 reviewed by a second model.**
+
+Ledger, R rows. Committed, not pushed.
+
+The owner asked Claude Fable 5.2 to read the whole essay and review
+section 16, which had been written with Claude Opus earlier in the day.
+The introduction and sections 1–16 were read in full; the timeline, the
+glossary and the sources were searched. The opinion given first: the
+section is well built and its cross-references hold, but it read as a
+third epilogue and some sentences claimed more than the body supports.
+Fifteen points were then taken one by one in text order.
+
+1. ¶2 and ¶7 (R1, R2): Aristotle's division of the sciences moved to ¶2
+   as a fact, with his writings grouped by the three kinds and logic as
+   the tool; the owner's thought on the division kept in ¶7 as the
+   essay's own remark; two sentences saying that until Leibniz's time
+   the fields had not separated.
+2. ¶3 (R3, R4): the last sentence softened; Lovelace added beside
+   Babbage.
+3. ¶4 (R5–R7): Bouvet's answer and what Leibniz saw in the hexagrams;
+   Pāṇini as an idea that did travel, with Bloomfield (1933) and
+   Chomsky's own words (1965), both read in this session; «Οι καιροί
+   δεν ήταν πάντοτε ειρηνικοί».
+4. ¶5 (R8, R9): «και όμως διαφώνησε»; «Η διαφωνία δεν ακύρωνε τον
+   δεσμό»; Anscombe in place of Malcolm (owner).
+5. ¶6 (R10, R11): the symbolic and the neural tradition as the essay's
+   own case of two camps; «με συστήματα τεχνητής νοημοσύνης».
+6. ¶7 (R12): Feynman beside *Περί βεβαιότητας*: no change.
+7. ¶8 (R11, R13–R15): the essay's own check measured by §15, with the
+   independent check left to the reader; «κρατώ»; «(τους ευρυμαθείς)»,
+   the owner's word; «είπε».
+8. §12 (R6): one sentence on what Chomsky wrote in 1965. Sources:
+   Bloomfield 1933, Chomsky 1965.
+
 **Session of 2026-11-30: the owner's fine-tuning, and section 16.**
 
 Ledger, Ι rows. Committed, not pushed.

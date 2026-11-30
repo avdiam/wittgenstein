@@ -312,6 +312,18 @@ item is finished, move it to `DONE.md` with the date.
   December (`CROSSCHECK_PLAN.md`); then more passage checks, or choice C
   (the *Investigations* part) under «Next session» below.
 
+- Session of 2026-11-30, later: section 16 reviewed by a second model
+  (Claude Fable 5.2) at the owner's request, after a full read of the
+  essay; fifteen points taken one by one, a sentence added to §12, two
+  source entries (details in `DONE.md`; ledger, R1–R16). Committed, not
+  pushed: six commits now wait for the owner's word. Next session: push
+  if the owner agrees; the owner to read §3 (geometry), the Pāṇini
+  sentence of §12 and section 16 on the page (section 16 is now about
+  1,565 words, and the introduction still calls it «σύντομο»); the
+  Riemann status by hand at the first session of December
+  (`CROSSCHECK_PLAN.md`); then more passage checks, or choice C (the
+  *Investigations* part) under «Next session» below.
+
 ## Essay and analysis: open points (2026-11-24)
 
 The three decisions the comparison left are settled (ledger,
