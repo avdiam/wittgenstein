@@ -41,6 +41,9 @@ Fifteen points were then taken one by one in text order.
    the owner's word; «είπε».
 8. §12 (R6): one sentence on what Chomsky wrote in 1965. Sources:
    Bloomfield 1933, Chomsky 1965.
+9. Introduction (R16): «σύντομο» removed before «σημείωμα του
+   συγγραφέα», since the section grew to about 1,565 words (owner,
+   2026-12-01).
 
 **Session of 2026-11-30: the owner's fine-tuning, and section 16.**
 

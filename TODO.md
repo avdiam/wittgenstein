@@ -316,10 +316,11 @@ item is finished, move it to `DONE.md` with the date.
   (Claude Fable 5.2) at the owner's request, after a full read of the
   essay; fifteen points taken one by one, a sentence added to §12, two
   source entries (details in `DONE.md`; ledger, R1–R16). Committed, not
-  pushed: six commits now wait for the owner's word. Next session: push
+  pushed: seven commits now wait for the owner's word. Next session: push
   if the owner agrees; the owner to read §3 (geometry), the Pāṇini
   sentence of §12 and section 16 on the page (section 16 is now about
-  1,565 words, and the introduction still calls it «σύντομο»); the
+  1,565 words; the introduction now says «ένα σημείωμα του συγγραφέα»,
+  without «σύντομο»: owner, 2026-12-01); the
   Riemann status by hand at the first session of December
   (`CROSSCHECK_PLAN.md`); then more passage checks, or choice C (the
   *Investigations* part) under «Next session» below.
