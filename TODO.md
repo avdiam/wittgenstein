@@ -299,7 +299,12 @@ item is finished, move it to `DONE.md` with the date.
   critic points combined.md», `New_review.md`) checked against `DONE.md`
   and the ledger (Ζ1–Ζ24, W1–W17), all points accounted for, and moved
   to the Windows Recycle Bin at the owner's choice; they were never
-  committed, so the note above on them no longer holds.
+  committed, so the note above on them no longer holds. Then the weekly
+  Riemann watch given up (owner): the Riemann status is now checked by
+  hand whenever §13–§15 are revised, and otherwise at the first session
+  of each month (`CROSSCHECK_PLAN.md`). The owner pauses or deletes the
+  cloud task on its web page. The notes above on updating its prompt
+  and reading its runs no longer hold.
 
 ## Essay and analysis: open points (2026-11-24)
 
