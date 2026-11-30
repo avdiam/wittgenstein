@@ -8,6 +8,36 @@ Noted by the owner on 2026-11-14. Items 1, 2 and 3 were done on 2026-11-14 and
 reviewed by the owner on 2026-11-15 (site on a phone, in Firefox and in Word);
 the two readings that were open were confirmed by the owner on 2026-11-14.
 
+**Session of 2026-11-30: the owner's fine-tuning, and section 16.**
+
+Ledger, Ι rows. Committed, not pushed.
+
+The two review files were checked against the records and moved to the
+Recycle Bin, and the weekly Riemann watch was given up for a check by hand
+(owner; `CROSSCHECK_PLAN.md`). Then the owner's points from a re-reading of
+the essay, in text order, and a full read of sections 1–15 in this session.
+
+1. §1 (Ι1): the union of the two traditions in 1879 names the
+   *Εννοιογραφία* of Frege; the title put in italics in §13 too.
+2. §2 (Ι2): Riemann named as the subject of the 1859 sentence.
+3. §3 (Ι3): two paragraphs on non-Euclidean geometry: Kant, Lobachevsky
+   and Bolyai, Gauss and his student Riemann, Einstein, his sentence of
+   1921, and the Vienna Circle; three timeline rows; Einstein 1921 in the
+   sources.
+4. §6 (Ι4): «πίνακες αληθείας». §8 (Ι5): the paragraph on reductions and
+   the tiles rephrased. §11 (Ι6): the unsourced last sentence on Fodor
+   removed. §10 (Ι7): the repeated statement of the *Tractatus* link
+   shortened in the bridge paragraph.
+5. Section 16, «Σημείωμα του συγγραφέα» (Ι8–Ι14), from the owner's
+   outline, settled paragraph by paragraph in English first: pattern
+   finders and the caution; people across fields; ideas crossing fields;
+   conversation across differences; teacher and student; today (Snow),
+   curiosity (Feynman, 1955) and Aristotle's division; the close with
+   Frege, §15's independent check, and Feynman's door left ajar. Then the
+   owner's corrections («μηχανές που θα μπορούσαν να σκέφτονται»; six
+   sentences no longer open with «Και»). The introduction names the new
+   section.
+
 **Session of 2026-11-29, evening: a further outside review, thirteen points.**
 
 Ledger, W rows. Committed (`0568829`) and pushed on 2026-11-29, at the

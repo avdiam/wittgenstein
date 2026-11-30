@@ -304,7 +304,13 @@ item is finished, move it to `DONE.md` with the date.
   hand whenever §13–§15 are revised, and otherwise at the first session
   of each month (`CROSSCHECK_PLAN.md`). The owner pauses or deletes the
   cloud task on its web page. The notes above on updating its prompt
-  and reading its runs no longer hold.
+  and reading its runs no longer hold. Then the owner's fine-tuning of
+  the essay and a new section 16, «Σημείωμα του συγγραφέα» (details in
+  `DONE.md`; ledger, Ι1–Ι14); committed, not pushed. Next session: push
+  if the owner agrees; the owner to read §3 (geometry) and section 16
+  on the page; the Riemann status by hand at the first session of
+  December (`CROSSCHECK_PLAN.md`); then more passage checks, or choice C
+  (the *Investigations* part) under «Next session» below.
 
 ## Essay and analysis: open points (2026-11-24)
 
