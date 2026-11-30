@@ -295,6 +295,12 @@ item is finished, move it to `DONE.md` with the date.
   checks if the owner has any, or choice C (the *Investigations* part)
   under "Next session" below.
 
+- Session of 2026-11-30: the two review files («2-reviews of essay -
+  critic points combined.md», `New_review.md`) checked against `DONE.md`
+  and the ledger (Ζ1–Ζ24, W1–W17), all points accounted for, and moved
+  to the Windows Recycle Bin at the owner's choice; they were never
+  committed, so the note above on them no longer holds.
+
 ## Essay and analysis: open points (2026-11-24)
 
 The three decisions the comparison left are settled (ledger,
