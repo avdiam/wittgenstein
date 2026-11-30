@@ -44,6 +44,10 @@ Fifteen points were then taken one by one in text order.
 9. Introduction (R16): «σύντομο» removed before «σημείωμα του
    συγγραφέα», since the section grew to about 1,565 words (owner,
    2026-12-01).
+10. The ending (R17): the owner found a double closing, the reader's
+    check and then Feynman's door. The door moved to the end of ¶7,
+    beside Feynman's other sentence; the essay now ends «Ο ανεξάρτητος
+    έλεγχος μένει στον αναγνώστη» (owner, 2026-12-01).
 
 **Session of 2026-11-30: the owner's fine-tuning, and section 16.**
 
