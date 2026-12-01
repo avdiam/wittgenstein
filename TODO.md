@@ -316,15 +316,30 @@ item is finished, move it to `DONE.md` with the date.
   (Claude Fable 5.2) at the owner's request, after a full read of the
   essay; fifteen points taken one by one, a sentence added to §12, two
   source entries, and the ending changed on 2026-12-01 (details in
-  `DONE.md`; ledger, R1–R17). Committed, not
-  pushed: eight commits now wait for the owner's word. Next session: push
-  if the owner agrees; the owner to read §3 (geometry), the Pāṇini
-  sentence of §12 and section 16 on the page (section 16 is now about
-  1,565 words; the introduction now says «ένα σημείωμα του συγγραφέα»,
-  without «σύντομο»: owner, 2026-12-01); the
-  Riemann status by hand at the first session of December
-  (`CROSSCHECK_PLAN.md`); then more passage checks, or choice C (the
-  *Investigations* part) under «Next session» below.
+  `DONE.md`; ledger, R1–R17). Committed, not pushed.
+- Session of 2026-12-01, night: full read-only critique of the essay
+  saved to `review.md` (untracked); at the owner's decision, the three
+  2026 questions moved to §14, the epilogue and condensed author's note
+  merged last as §15 (`## 15. Επίλογος: τι έδειξε η ιστορία` /
+  `### Σημείωμα του συγγραφέα`), and all precision, diagram, timeline,
+  glossary and bibliography fixes from `review.md` applied and rebuilt
+  (details in `DONE.md`; ledger, G1–G12). Reviewed the same night by a
+  second model against `main` and the sources (ledger, G13–G24). On
+  1 and 2 December the owner took the ten open points one at a time
+  and revised the author's note paragraph by paragraph (ledger,
+  G25–G34; details in `DONE.md`). All of it is in the worktree
+  `essay_critique_review`, built and checked, and was committed
+  there and merged into `main` on 2026-12-02 (owner). Next: the owner
+  to read §15 and the changed passages (§4, §6, §7, §10, §11, end of
+  §12, §13, end of §14) on the page; ten commits on `main` now wait
+  for the owner's word to push.
+  Left as they are unless the owner says otherwise: the timeline row
+  «1763/1764» for Bayes (G34). Still to do from the earlier sessions:
+  the owner to read §3 (geometry) and the Pāṇini sentence of §12 on
+  the page. The Riemann status was read at the source on 1 Dec 2026;
+  next at the first session of January 2027 (`CROSSCHECK_PLAN.md`).
+  Delete `review.md` when no longer needed; then more passage checks,
+  or choice C (the *Investigations* part) under «Next session» below.
 
 ## Essay and analysis: open points (2026-11-24)
 

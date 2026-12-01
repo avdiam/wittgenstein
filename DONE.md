@@ -8,6 +8,19 @@ Noted by the owner on 2026-11-14. Items 1, 2 and 3 were done on 2026-11-14 and
 reviewed by the owner on 2026-11-15 (site on a phone, in Firefox and in Word);
 the two readings that were open were confirmed by the owner on 2026-11-14.
 
+**Session of 2026-12-01, night: full critique of the essay, merging the epilogue with the author's note, and applying all review fixes.**
+
+Ledger, G1–G34 (G1–G12 were first written as Γ_R1–Γ_R12; Γ and Π were already in use). Committed in the worktree `essay_critique_review` and merged into `main` on 2026-12-02; not pushed.
+
+A full read-only critique of `Logiki_Glossa_Michanes.md` (all 1,151 lines, 18 SVG diagrams, `tools/build_essay_html.py`, and `docs/index.html`) was written to `review.md`. On the owner's decisions:
+
+1. Structure (Option A): the three 2026 practical questions moved to §14 (`## 14. Από τη θεωρία στην πράξη: τρία ερωτήματα (Νοέμβριος 2026)`), and the epilogue and condensed author's note merged at the end as §15 (`## 15. Επίλογος: τι έδειξε η ιστορία` with `### Σημείωμα του συγγραφέα` inside it, keeping Bloomfield 1933, Hodges on Turing–Shannon 1942–43, and Sutskever 2013 alongside Snow and Feynman, while cutting repeated caveats, the third hinges image, the duplicate Leibniz close, and 20 `(ενότητα Χ)` parentheticals).
+2. All precision, pedagogical, diagram and apparatus fixes from `review.md` applied across §§1–15, the Timeline, the Glossary, the Sources, three SVGs (`stoic_frege_triangle.svg`, `shannon_switches.svg`, `attention.svg`), `docs/index.html`, and `CLAUDE.md`; the two dated lines set to `1 Δεκεμβρίου 2026`.
+
+Reviewed the same night by a second model (Claude Fable 5.2), against `main` and against the sources (ledger, G13–G24). Read at the source and confirmed: the life dates, the second sentence of the Boole quotation, the German of *Investigations* §201, the NTIA report, and the Riemann status for December (no event of the four kinds; a second unfinished expository paper now exists). Not confirmed as written, and left for the owner: the Turing clause, the clause at 3.333, the place of the §201 sentence, «έδειξε» for Boole, and the shortened author's note, which dropped several wordings settled in the review of 30 November. The essay's text was not changed by the review. The open points are listed in `TODO.md`.
+
+On 1 and 2 December the owner took the ten points one at a time (ledger, G25–G34): the Boole, 3.333, Gentzen, Turing and §201 passages reworded from the sources; the bridge closing §12 cut to one sentence; the Riemann sentence of §13 put in the plural; the ending of §14 restored. The author's note was restored from the text of 1 December and then revised by the owner paragraph by paragraph, each rewrite checked against the essay and the ledger: about 1,256 words in eight paragraphs. Both dated lines read 2 Δεκεμβρίου 2026. All three builds were run and `tools/build_all.py --check` exits 0.
+
 **Session of 2026-11-30, later: section 16 reviewed by a second model.**
 
 Ledger, R rows. Committed, not pushed.
