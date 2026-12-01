@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" role="img" aria-label="Το τρίγωνο της σημασίας στους Στωικούς και στον Frege">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" role="img" aria-label="Το τρίγωνο της σημασίας στον Frege, σε αναλογία με τη στωική διάκριση">
   <defs>
     <marker id="arr-sf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1 L 8 5 L 0 9 z" fill="var(--primary, #1e5c4e)"/>
@@ -16,7 +16,7 @@
 
   <!-- Top Box: Sinn / Lekton -->
   <rect x="235" y="16" width="290" height="84" rx="5" fill="var(--mark-soft, rgba(184, 128, 30, 0.12))" stroke="var(--mark, #91590a)" stroke-width="1.5"/>
-  <text x="380" y="40" text-anchor="middle" font-family="var(--font-sans, sans-serif)" font-size="13" font-weight="700" fill="var(--mark, #91590a)">ΣΗΜΑΙΝΟΜΕΝΟΝ (λεκτόν) · ΝΟΗΜΑ (Sinn)</text>
+  <text x="380" y="40" text-anchor="middle" font-family="var(--font-sans, sans-serif)" font-size="13" font-weight="700" fill="var(--mark, #91590a)">ΝΟΗΜΑ (Sinn) · πρβλ. στωικό λεκτόν</text>
   <text x="380" y="62" text-anchor="middle" font-family="var(--font-serif, serif)" font-size="13" fill="var(--foreground, #1c2022)">1. «το τελευταίο άστρο της αυγής»</text>
   <text x="380" y="82" text-anchor="middle" font-family="var(--font-serif, serif)" font-size="13" fill="var(--foreground, #1c2022)">2. «το πρώτο άστρο του δειλινού»</text>
 

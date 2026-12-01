@@ -58,9 +58,19 @@
   <text x="565" y="152" text-anchor="middle" font-family="var(--font-serif, serif)" font-size="12.5" fill="var(--muted-foreground, #57605d)">Περνά ρεύμα (1) αν είναι κλειστός <tspan font-weight="700" fill="var(--foreground, #1c2022)">έστω ο ένας</tspan></text>
   <text x="565" y="170" text-anchor="middle" font-family="var(--font-serif, serif)" font-size="12.5" fill="var(--muted-foreground, #57605d)">από τους δύο διακόπτες p <tspan font-weight="700" fill="var(--foreground, #1c2022)">ή</tspan> q</text>
 
-  <!-- Bottom Banner: Negation & Logic Gates -->
-  <rect x="20" y="200" width="720" height="78" rx="5" fill="var(--primary-soft, rgba(30, 92, 78, 0.10))" stroke="var(--border, #cdd3cd)" stroke-width="1.2"/>
-  <text x="380" y="225" text-anchor="middle" font-family="var(--font-sans, sans-serif)" font-size="13" font-weight="700" fill="var(--primary, #1e5c4e)">3. Αντίστροφος διακόπτης = «ΟΧΙ» (¬p) · Οι «λογικές πύλες» των σημερινών υπολογιστών</text>
-  <text x="380" y="245" text-anchor="middle" font-family="var(--font-serif, serif)" font-size="12.5" fill="var(--foreground, #1c2022)">Κάθε πίνακας αληθείας του Tractatus και του Post γίνεται κυριολεκτικά</text>
-  <text x="380" y="265" text-anchor="middle" font-family="var(--font-serif, serif)" font-size="12.5" fill="var(--foreground, #1c2022)">ένα ηλεκτρονικό κύκλωμα από τρανζίστορ (bits 0 και 1)</text>
+  <!-- Bottom Panel: Negation (normally-closed switch) -->
+  <rect x="20" y="200" width="720" height="80" rx="5" fill="var(--secondary, #eceeea)" stroke="var(--border, #cdd3cd)" stroke-width="1.5"/>
+  <text x="155" y="222" text-anchor="middle" font-family="var(--font-sans, sans-serif)" font-size="13" font-weight="700" fill="var(--foreground, #1c2022)">3. Αντίστροφος = «ΟΧΙ» (¬p)</text>
+  <!-- Normally-closed switch diagram -->
+  <circle cx="56" cy="254" r="4" fill="var(--primary, #1e5c4e)"/>
+  <line x1="60" y1="254" x2="128" y2="254" stroke="var(--foreground, #1c2022)" stroke-width="2.4"/>
+  <circle cx="128" cy="254" r="3.5" fill="var(--foreground, #1c2022)"/>
+  <line x1="128" y1="254" x2="178" y2="254" stroke="var(--mark, #91590a)" stroke-width="2.6"/>
+  <line x1="128" y1="254" x2="173" y2="270" stroke="var(--mark, #91590a)" stroke-width="1.6" stroke-dasharray="3,3" opacity="0.7"/>
+  <circle cx="178" cy="254" r="3.5" fill="var(--foreground, #1c2022)"/>
+  <text x="153" y="244" text-anchor="middle" font-family="var(--font-mono, monospace)" font-size="13.5" font-weight="700" fill="var(--mark, #91590a)">¬p</text>
+  <line x1="178" y1="254" x2="246" y2="254" stroke="var(--foreground, #1c2022)" stroke-width="2.4"/>
+  <circle cx="250" cy="254" r="4" fill="var(--primary, #1e5c4e)"/>
+  <text x="498" y="236" text-anchor="middle" font-family="var(--font-serif, serif)" font-size="12.5" fill="var(--muted-foreground, #57605d)">Κλειστός σε ηρεμία, <tspan font-weight="700" fill="var(--foreground, #1c2022)">ανοίγει</tspan> όταν κλείνει ο p: περνά ρεύμα (1) όταν p = 0.</text>
+  <text x="498" y="260" text-anchor="middle" font-family="var(--font-serif, serif)" font-size="12.5" fill="var(--foreground, #1c2022)">Κάθε σύνδεσμος των πινάκων αληθείας γίνεται έτσι ένα ηλεκτρικό κύκλωμα.</text>
 </svg>

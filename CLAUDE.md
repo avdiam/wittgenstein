@@ -88,7 +88,7 @@ computer, and it is never published.
 - Keep the tone sober: no exclamation marks, no superlatives, and the numbered
   remarks are "propositions", not "axioms".
 - The essay carries two dated lines in italics, «Τελευταία ενημέρωση: …»: one
-  under the heading of section 15 (the «Επίκαιρο επίμετρο») and one under
+  under the heading of section 14 («Από τη θεωρία στην πράξη: τρία ερωτήματα») and one under
   «Από τους διαγωνισμούς στην έρευνα (2026)» in section 13, which also covers
   the subsection after it. Whenever the text they cover is revised, set the
   line to the date of the revision. It says when the text was last brought up
