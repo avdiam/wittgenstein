@@ -10,7 +10,7 @@ the two readings that were open were confirmed by the owner on 2026-11-14.
 
 **Session of 2026-12-02: full review of `review_02-12-26.md`, `compact_εισαγωγή.md`, structural tightening and rebalancing.**
 
-Ledger, D1–D27. Committed in the worktree `logiki_glossa_review` and merged into `main` on 2026-12-02; the pre-push check (item 8) committed on `main` the same day; not pushed.
+Ledger, D1–D27. Committed in the worktree `logiki_glossa_review` and merged into `main` on 2026-12-02; the pre-push check (item 8) committed on `main` the same day; pushed on 2026-12-02 at the owner's word, with all earlier unpushed commits (since `5822a61`). `review_02-12-26.md` moved to the Recycle Bin (owner).
 
 The main text of `Logiki_Glossa_Michanes.md` (lines 1–773, plus back matter), `review_02-12-26.md` and the owner's `compact_εισαγωγή.md` were read in full. All points were reviewed in Greek (at the owner's request) with every prior decision open for reconsideration: first 14 small/targeted fixes in two batches (Μ1–Μ14), then 10 substantive topics one by one in document order, with source checks and Greek draft approvals before editing.
 

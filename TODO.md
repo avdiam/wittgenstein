@@ -357,7 +357,13 @@ item is finished, move it to `DONE.md` with the date.
   `compact_εισαγωγή.md`, `review.md`): delete when no longer needed.
   Later the same day: pre-push check (ledger D17–D27; `DONE.md`, item 8),
   all points of groups A–D applied at the owner's request, rebuilt and
-  committed. Next: the owner reads the page; push only on the owner's word.
+  committed. The owner read the page; at the owner's word all commits
+  since `5822a61` were pushed on 2026-12-02, and `review_02-12-26.md`
+  was moved to the Windows Recycle Bin (it was never committed).
+  `compact_εισαγωγή.md` is still untracked in the folder. Next: the
+  Riemann status by hand at the first session of January 2027
+  (`CROSSCHECK_PLAN.md`); then more passage checks, or choice C (the
+  *Investigations* part) under «Next session» below.
 
 ## Essay and analysis: open points (2026-11-24)
 
