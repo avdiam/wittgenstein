@@ -44,6 +44,8 @@ def tab_for(heading):
     """Which tab a `##` heading of the Markdown belongs to."""
     if re.match(r"\d+\.\s", heading):
         return "text"
+    if heading.startswith("Εισαγωγή"):  # the one unnumbered heading of the text
+        return "text"
     if heading.startswith("Χρονολόγιο"):
         return "timeline"
     if heading.startswith("Γλωσσάρι"):
@@ -220,7 +222,8 @@ def render_page():
     for heading, toks in sections:
         tab = tab_for(heading)
         n = section_number(heading)
-        sec_id = f"sec-{n}" if n else f"part-{tab}"  # not the tab name: avoids the browser's own jump
+        # not the tab name: avoids the browser's own jump
+        sec_id = f"sec-{n}" if n else ("intro" if tab == "text" else f"part-{tab}")
         subs = prepare(toks, sec_id, glossary=(tab == "glossary"))
         body = md.renderer.render(toks, md.options, {})
         body = polish(link_sections(body, valid))
@@ -228,9 +231,12 @@ def render_page():
         if tab == "text":
             head_text = md.renderInline(re.sub(r"^\d+\.\s*", "", heading))
             toc.append((sec_id, n, head_text, [(sid, md.renderInline(s)) for sid, s in subs]))
+            # the introduction has no number and keeps the larger type of an opening
+            num = f'<span class="sec-num">{n}</span>' if n else ""
+            cls = "essay-section" if n else "essay-section lede"
             panels[tab].append(
-                f'<section class="essay-section" id="{sec_id}">\n'
-                f'<h2><span class="sec-num">{n}</span>{head_text}</h2>\n{body}</section>'
+                f'<section class="{cls}" id="{sec_id}">\n'
+                f'<h2>{num}{head_text}</h2>\n{body}</section>'
             )
         else:
             extra = ""
@@ -258,9 +264,10 @@ def toc_html(toc):
             sub_html = '<ol class="toc-sub">' + "".join(
                 f'<li><a href="#{sid}" data-target="{sid}">{s}</a></li>' for sid, s in subs
             ) + "</ol>"
+        num = f'<span class="toc-num">{n}</span>' if n else '<span class="toc-num toc-nonum"></span>'
         items.append(
             f'<li><a href="#{sec_id}" data-target="{sec_id}" class="toc-sec">'
-            f'<span class="toc-num">{n}</span><span class="toc-text">{text}</span></a>{sub_html}</li>'
+            f'{num}<span class="toc-text">{text}</span></a>{sub_html}</li>'
         )
     return '<ol class="toc">' + "".join(items) + "</ol>"
 
@@ -506,6 +513,7 @@ body.toc-folded .toc-pane { width: var(--rail-w); padding: .75rem .25rem 1.5rem;
 body.toc-folded .toc-head { justify-content: center; }
 body.toc-folded #tocFold svg { transform: rotate(180deg); }
 body.toc-folded .toc-num { min-width: 0; margin: 0 auto; }
+body.toc-folded .toc-nonum::before { content: "Ε"; }
 
 /* Text */
 .essay-section { scroll-margin-top: calc(var(--header-h) + 1rem); margin-bottom: 3rem; }
