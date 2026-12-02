@@ -355,6 +355,9 @@ item is finished, move it to `DONE.md` with the date.
   worktree `logiki_glossa_review`, and merged into `main` on 2026-12-02;
   not pushed. Untracked in main repo (`review_02-12-26.md`,
   `compact_εισαγωγή.md`, `review.md`): delete when no longer needed.
+  Later the same day: pre-push check (ledger D17–D26; `DONE.md`, item 8),
+  all points of groups A–D applied at the owner's request, rebuilt and
+  committed. Next: the owner reads the page; push only on the owner's word.
 
 ## Essay and analysis: open points (2026-11-24)
 
