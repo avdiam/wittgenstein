@@ -340,6 +340,21 @@ item is finished, move it to `DONE.md` with the date.
   next at the first session of January 2027 (`CROSSCHECK_PLAN.md`).
   Delete `review.md` when no longer needed; then more passage checks,
   or choice C (the *Investigations* part) under «Next session» below.
+- Session of 2026-12-02: `review_02-12-26.md` and the owner's
+  `compact_εισαγωγή.md` reviewed in full (14 small fixes Μ1–Μ14 in two
+  batches, then 10 substantive topics one by one in document order;
+  ledger, D1–D16; details in `DONE.md`). Main body tightened from ~32,421
+  to ~30,031 words (including a 9-point full-read polish pass) while adding Hume's *is/ought*, Goodman's *grue*,
+  Fodor–Pylyshyn (1988), 1980s–90s statistical NLP + Bengio (2003),
+  IMO 2025 Google DeepMind/OpenAI, OpenAI's Oct 2026 722 manuscripts,
+  Sutton's *Bitter Lesson*, and a dedicated closing subsection in §13 for
+  the central *Tractatus/Investigations* analogy; excised §11 reception
+  material archived verbatim to
+  `C:\Projects\Wittgenstein\second phase\Investigations_reception_archive.md`.
+  Built and verified (`tools/build_all.py --check` exits 0), committed in
+  worktree `logiki_glossa_review`, and merged into `main` on 2026-12-02;
+  not pushed. Untracked in main repo (`review_02-12-26.md`,
+  `compact_εισαγωγή.md`, `review.md`): delete when no longer needed.
 
 ## Essay and analysis: open points (2026-11-24)
 
