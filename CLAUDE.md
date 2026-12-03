@@ -88,11 +88,22 @@ computer, and it is never published.
 - Keep the tone sober: no exclamation marks, no superlatives, and the numbered
   remarks are "propositions", not "axioms".
 - The essay carries two dated lines in italics, «Τελευταία ενημέρωση: …»: one
-  under the heading of section 14 («Από τη θεωρία στην πράξη: τρία ερωτήματα») and one under
-  «Από τους διαγωνισμούς στην έρευνα (2026)» in section 13, which also covers
-  the subsection after it. Whenever the text they cover is revised, set the
+  under the heading of section 15 («Από τη θεωρία στην πράξη: τρία ερωτήματα») and one under
+  «Από τους διαγωνισμούς στην έρευνα (2026)» in section 14, which also covers
+  the Riemann proof in the subsection after it. Whenever the text they cover is revised, set the
   line to the date of the revision. It says when the text was last brought up
   to date, not that every fact was checked again.
+- The two ends of the essay are kept in step. The introduction announces, in
+  this order: Leibniz's plan (its first sentence, with Russell's letter of
+  1902); the three questions (words and things, valid inference, mechanical
+  reasoning); the schema of tool and limit, with two main kinds of limit
+  (self-reference with a negation; Hume's induction) and two practical ones
+  (feasible time; «είναι» and «πρέπει»); Wittgenstein's two phases; and the
+  two questions on which the story ends (is a checked answer also understood;
+  who checks the checker). The epilogue (section 16) closes each of these and
+  ends on Frege's reply to that letter. The argument ends there: «Σημείωμα του
+  συγγραφέα» is a short personal afterword and carries no part of it. When
+  either end is revised, check the other against this list.
 
 ## Editing conventions
 
