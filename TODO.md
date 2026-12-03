@@ -365,6 +365,85 @@ item is finished, move it to `DONE.md` with the date.
   (`CROSSCHECK_PLAN.md`); then more passage checks, or choice C (the
   *Investigations* part) under «Next session» below.
 
+- Session of 2026-12-03 and 04: `kritiki_Logiki_Glossa_Michanes.md`, an external
+  audit by Claude Opus that had read only the essay, used at the owner's
+  instruction as the starting point of a review of the whole essay by Claude
+  Fable 5.2, one topic at a time (details in `DONE.md`; ledger, F1–F26). The
+  ending was settled first and the two ends brought in step; the essay now
+  has **sixteen sections**: the old 12 was split, with a new 13 «Τα όρια της
+  μάθησης», and the old 13–15 are 14–16 (F25; earlier records use the old
+  numbers). Built, checked and committed on 2026-12-04 at the owner's word;
+  **not pushed**: the push waits for the owner. Start the next session at
+  «Next session: checks and source searches (from 2026-12-04)» below.
+  Untracked and never committed: the critique file and the
+  `medium/` folder with `Medium.md`; `compact_εισαγωγή.md` is no longer in
+  the folder, so the note on it in the line above no longer holds. Next: the
+  owner to read the whole page once more after the split; the Riemann status
+  by hand at the first session of January 2027, or sooner if sections 14–16
+  are revised (`CROSSCHECK_PLAN.md`); then the Medium series, more passage
+  checks, or choice C (the *Investigations* part) under «Next session» below.
+
+## Next session: checks and source searches (from 2026-12-04)
+
+Asked for by the owner at the close of the session of 3–4 December. The full
+wording of each open item is in `CROSSCHECK_PLAN.md` («From the review of
+2026-12-03»); the rows are F1–F26 in the ledger. Section numbers are the new
+ones (sixteen sections). In order:
+
+1. **Before any push: look at the page.** No screenshot was taken after the
+   split. Headless Chrome at desktop and phone widths, both themes: the table
+   of contents with sixteen sections, the new section 13, the three
+   paragraphs of «Απόδειξη χωρίς εξήγηση», the short author's note, the new
+   glossary entry and timeline rows; open the Word file once. The owner to
+   read the whole page after the split.
+2. **Facts that rest on a search summary: read them at a page.**
+   - Hilbert's Königsberg address on 8 September 1930, on which «την
+     προηγούμενη μέρα» in §7 rests (F19): the MAA's page on the radio address
+     did not load; try it again, or Reid's *Hilbert*, or Dawson's *Logical
+     Dilemmas*. If it cannot be confirmed, the fallback wording is «τις ίδιες
+     μέρες».
+   - Jones and Bergen in *PNAS* (F21): volume, pages and final title for the
+     source entry; read the paper itself, not only the abstract (the persona
+     prompt, the two populations, how «73%» is defined).
+   - Huffstutler, Miloschewsky and Podder, arXiv:2611.12795 (F24): read the
+     paper; did they use AI; is «από την αρχική κρατά μία μόνο ανισότητα» a
+     fair account of the whole text and not only of the abstract.
+   - Rorty's introduction to *The Linguistic Turn* for the attribution to
+     Bergmann (F18): the page, and Bergmann's own text and year.
+   - Wittgenstein's letter to the editor of *Mind* (1933): recalled from
+     memory only; if it exists, §6 is already worded to allow for it.
+3. **The surveyable proof (§14; F3, F4, F6).** Not read: Tymoczko (1979)
+   itself (the essay follows the SEP); Mühlhölzer (2006), Shanker (1987),
+   Marion (2011), Büttner (2017, full text), Secco and Pereira (2017). They
+   need a library login or copies from the owner. Read them before any
+   reading of the remark is ever stated, and to confirm that «Δεν μιλούσε
+   για μηχανές»-type cautions are not needed beyond the two the text has.
+   Also: the printed *Remarks* (Part III §1 in the revised edition of 1978;
+   which section holds the Russell example); how the Greek translations of
+   the *Investigations* render *übersichtlich* at §122, against the essay's
+   «ευσύνοπτη»; which version of the four-colour proof Gonthier formalised;
+   whether a proof without a computer is known (the essay does not say).
+4. **The eleven entries added to the sources (F26).** None was read. For
+   each, confirm that the work says what the text attributes to its author:
+   Hacker (the traditional reading), Diamond and Conant in Crary and Read
+   (the resolute reading), McGinn and Hutto (the elucidatory reading),
+   Kreisel and Bernays (on the remarks on Gödel; Bernays on the premise of
+   consistency), Landini (that Russell overstated his debt), Davis (the name
+   «halting problem»), Wang (1961, the tiles), Grelling and Nelson (1908).
+5. **The Riemann result (F7).** Read at the source on 3 December 2026; next
+   at the first session of January 2027, or sooner if sections 14–16 are
+   revised. Then also read arXiv:2612.00887 and the second *Scientific
+   American* piece, both seen in a search only, and look again for a written
+   proof, human review, a statement of the Clay Institute or of Anthropic,
+   or a reported flaw. Reset the dated line of section 14 if anything
+   changes.
+6. **Left for the reader on purpose, so only if the owner reopens it:** the
+   link between the «καθολικά» of §2 and the family resemblances of §11
+   (Bambrough, 1961, not read; F16).
+7. Everything older that is still open stays in `CROSSCHECK_PLAN.md`,
+   including the dated facts of section 15 that are likely to change (the
+   court cases, the appeals on training data).
+
 ## Essay and analysis: open points (2026-11-24)
 
 The three decisions the comparison left are settled (ledger,
