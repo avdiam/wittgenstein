@@ -387,9 +387,11 @@ item is finished, move it to `DONE.md` with the date.
   `DONE.md`): the page holds at desktop and phone widths in both themes, and
   the Word file is in order. One older fault fixed, a gap around italics in
   the sub-entries of the table of contents, and the two timeline rows of 2025
-  merged at the owner's choice (two commits). Not pushed, at the owner's
-  choice: the two commits of 3–4 December and these wait while the source
-  checks of item 2 go on.
+  merged at the owner's choice (two commits). Then item 2 below, the facts
+  that rested on search summaries (ledger, H1–H5; one commit): the *PNAS*
+  source entry corrected, the rest confirmed, Rorty and Bergmann left for the
+  books. Not pushed, at the owner's choice: the two commits of 3–4 December
+  and the three of this session wait for the owner's word.
 
 ## Next session: checks and source searches (from 2026-12-04)
 
@@ -400,22 +402,12 @@ ones (sixteen sections). In order:
 
 1. **Before any push: look at the page.** Done on 2026-12-07 (`DONE.md`).
    Still open: the owner to read the whole page after the split.
-2. **Facts that rest on a search summary: read them at a page.**
-   - Hilbert's Königsberg address on 8 September 1930, on which «την
-     προηγούμενη μέρα» in §7 rests (F19): the MAA's page on the radio address
-     did not load; try it again, or Reid's *Hilbert*, or Dawson's *Logical
-     Dilemmas*. If it cannot be confirmed, the fallback wording is «τις ίδιες
-     μέρες».
-   - Jones and Bergen in *PNAS* (F21): volume, pages and final title for the
-     source entry; read the paper itself, not only the abstract (the persona
-     prompt, the two populations, how «73%» is defined).
-   - Huffstutler, Miloschewsky and Podder, arXiv:2611.12795 (F24): read the
-     paper; did they use AI; is «από την αρχική κρατά μία μόνο ανισότητα» a
-     fair account of the whole text and not only of the abstract.
-   - Rorty's introduction to *The Linguistic Turn* for the attribution to
-     Bergmann (F18): the page, and Bergmann's own text and year.
-   - Wittgenstein's letter to the editor of *Mind* (1933): recalled from
-     memory only; if it exists, §6 is already worded to allow for it.
+2. **Facts that rest on a search summary: read them at a page.** Done on
+   2026-12-07 as far as the open web allows (`DONE.md`; ledger, H1–H5): the
+   *PNAS* entry corrected, the rest confirmed and left as it is (owner).
+   Still open: Rorty's introduction to *The Linguistic Turn* and Bergmann's
+   essay of 1953, which need the books (H5); a second source for the day of
+   Hilbert's address (H3).
 3. **The surveyable proof (§14; F3, F4, F6).** Not read: Tymoczko (1979)
    itself (the essay follows the SEP); Mühlhölzer (2006), Shanker (1987),
    Marion (2011), Büttner (2017, full text), Secco and Pereira (2017). They

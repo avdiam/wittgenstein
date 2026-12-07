@@ -1074,7 +1074,7 @@
 - Drösser, C., «AI Will Become Mathematicians' 'Co-Pilot'» (συνέντευξη του Terence Tao), *Scientific American*, 8 Ιουνίου 2024.
 - Lieberum, T. κ.ά., «Gemma Scope: Open Sparse Autoencoders Everywhere All At Once on Gemma 2», arXiv:2408.05147, 9 Αυγούστου 2024.
 - Lindsey, J. κ.ά., «On the Biology of a Large Language Model», *Transformer Circuits Thread*, 27 Μαρτίου 2025, https://transformer-circuits.pub/2025/attribution-graphs/biology.html.
-- Jones, C. R. και Bergen, B. K., «Large Language Models Pass the Turing Test», arXiv:2503.23674, 31 Μαρτίου 2025· δημοσιεύθηκε το 2026 στα *Proceedings of the National Academy of Sciences*.
+- Jones, C. R. και Bergen, B. K., «Large language models pass a standard three-party Turing test», *Proceedings of the National Academy of Sciences* 123 (2026), e2524472123· προδημοσίευση: «Large Language Models Pass the Turing Test», arXiv:2503.23674, 31 Μαρτίου 2025.
 - Google DeepMind, «Advanced version of Gemini with Deep Think officially achieves gold-medal standard at the International Mathematical Olympiad», Ιούλιος 2025.
 - Hubert, T. κ.ά., «Olympiad-level formal mathematical reasoning with reinforcement learning», *Nature* 651 (2025/2026), σσ. 607–613.
 - Bolan, M. κ.ά., «The Equational Theories Project: Advancing Collaborative Mathematical Research at Scale», arXiv:2512.07087, 8 Δεκεμβρίου 2025.

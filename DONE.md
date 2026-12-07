@@ -18,6 +18,8 @@ Not verifiable in headless Chrome, as before: hyphenation (no dictionaries), so 
 
 Then, at the owner's choice, the two timeline rows dated 2025 (the tracing of a model's internal route; Jones and Bergen, added in F26) merged into one, joined by «·» as other years are; wording unchanged.
 
+Then item 2 of the same list, the facts of the review of 3 December that rested on search summaries (ledger, H1–H5), read with `curl` and locally, not through fetch-agent summaries. Jones and Bergen read in the version of record (Europe PMC): every clause of the paragraph in §12 confirmed, and the source entry corrected to the published title, volume and article number, with the preprint after (owner). The short proof of Huffstutler et al. read whole: «κρατά μία μόνο ανισότητα» is fair; the authors had tried the route for four months with ChatGPT without finding the inequality the AI proof supplied; not added to the essay (owner). Hilbert's address on 8 September 1930 read at a page (J. T. Smith), so «την προηγούμενη μέρα» stands. The letter to *Mind* of 1933 exists (Crossref); §6 left as it is (owner). Rorty and Bergmann not reached: both books are lending-only.
+
 **Session of 2026-12-03 and 04: review of the whole essay, starting from an external audit; the ending recast; section 12 split.**
 
 The owner brought `kritiki_Logiki_Glossa_Michanes.md`, an audit by Claude Opus that had read only the essay. At the owner's instruction it was a starting point, not the agenda: Claude Fable 5.2 read the whole main body, searched the records for every passage the audit touched, checked its factual points at their sources, and formed its own view (ledger, F1–F26). Topics were taken one at a time, the ending first and in direction only, then the sections in text order.
