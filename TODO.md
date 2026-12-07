@@ -416,9 +416,17 @@ item is finished, move it to `DONE.md` with the date.
   7 December above no longer hold. Next session: the
   owner to read the changed passages on the live page (§1 Hypatia, §5 the
   example, §6, the recaps, §8, §11 rules and Grice, §12, §14, the epilogue,
-  the note); the owner's view on the gloss of «ανόητες» in §6 (J19); what was not read is in `CROSSCHECK_PLAN.md`
+  the note); what was not read is in `CROSSCHECK_PLAN.md`
   («From the review of 2026-12-07»). The review file was moved to the Windows
   Recycle Bin on 2026-12-07 (owner).
+
+- Session of 2026-12-07, night: the gloss of «ανόητες» in §6 and in the
+  glossary settled by the owner: «ασυνάρτητες», the word of the analysis,
+  in place of «έξω από το νόημα» (details in `DONE.md`; ledger, J20).
+  Built, checked and committed; **not pushed**: the push waits for the
+  owner. Next session: as in the line above; the passages for the owner
+  to read now include this sentence of §6 and the glossary entry
+  «Χωρίς νόημα» και «ανόητο».
 
 ## Next session: checks and source searches (from 2026-12-04)
 

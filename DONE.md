@@ -8,6 +8,10 @@ Noted by the owner on 2026-11-14. Items 1, 2 and 3 were done on 2026-11-14 and
 reviewed by the owner on 2026-11-15 (site on a phone, in Firefox and in Word);
 the two readings that were open were confirmed by the owner on 2026-11-14.
 
+**Session of 2026-12-07, night: the gloss of «ανόητες» settled.**
+
+The point of wording that the final read had left for the owner (ledger, J19). In §6 and in the glossary the gloss of «ανόητες» (*unsinnig*) was «έξω από το νόημα», one preposition away from «χωρίς νόημα» (*sinnlos*), in the passage that says the distinction matters. The owner chose the word the analysis and the German glossary of the Tractatus page already use: «ασυνάρτητες» (ledger, J20). Two replacements in `Logiki_Glossa_Michanes.md`; nothing else in the essay uses either phrase. Rebuilt and checked (`tools/build_all.py --check` exits 0); one commit, not pushed.
+
 **Session of 2026-12-07, evening: a final review of the essay, starting from the Gemini review of 4 December.**
 
 The owner brought `external_review_04-12-26-gemini.md`. Claude Fable 5.2 read the whole main body, then put one agenda to the owner: seven points of the review it proposed to leave and ten to decide, three of them its own (ledger, J1–J18). The owner asked that earlier decisions not be treated as locked; each of the seven was argued again on its merits, and two of them changed (Grice; training). Every wording was shown before it went into the Markdown, and several are the owner's own.
