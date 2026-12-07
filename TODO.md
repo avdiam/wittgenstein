@@ -386,8 +386,10 @@ item is finished, move it to `DONE.md` with the date.
 - Session of 2026-12-07: item 1 below, the visual check, done (details in
   `DONE.md`): the page holds at desktop and phone widths in both themes, and
   the Word file is in order. One older fault fixed, a gap around italics in
-  the sub-entries of the table of contents (one commit). Not pushed: the two
-  commits of 3–4 December and this one wait for the owner's word.
+  the sub-entries of the table of contents, and the two timeline rows of 2025
+  merged at the owner's choice (two commits). Not pushed, at the owner's
+  choice: the two commits of 3–4 December and these wait while the source
+  checks of item 2 go on.
 
 ## Next session: checks and source searches (from 2026-12-04)
 

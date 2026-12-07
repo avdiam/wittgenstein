@@ -16,6 +16,8 @@ One fault, older than the split: in the table of contents, sub-entries with ital
 
 Not verifiable in headless Chrome, as before: hyphenation (no dictionaries), so the wide gaps of justified text on the phone captures are not a page fault.
 
+Then, at the owner's choice, the two timeline rows dated 2025 (the tracing of a model's internal route; Jones and Bergen, added in F26) merged into one, joined by «·» as other years are; wording unchanged.
+
 **Session of 2026-12-03 and 04: review of the whole essay, starting from an external audit; the ending recast; section 12 split.**
 
 The owner brought `kritiki_Logiki_Glossa_Michanes.md`, an audit by Claude Opus that had read only the essay. At the owner's instruction it was a starting point, not the agenda: Claude Fable 5.2 read the whole main body, searched the records for every passage the audit touched, checked its factual points at their sources, and formed its own view (ledger, F1–F26). Topics were taken one at a time, the ending first and in direction only, then the sections in text order.
