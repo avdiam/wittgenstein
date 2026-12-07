@@ -21,6 +21,8 @@ The owner brought `external_review_04-12-26-gemini.md`. Claude Fable 5.2 read th
 
 The main body grew by about 500 words. Rebuilt and checked (`tools/build_all.py --check` exits 0); three changed paragraphs looked at in headless Chrome through a harness that was deleted afterwards. The session's edit scripts are in the scratchpad of the session, not in the repository.
 
+Then, at the owner's word: the review file moved to the Windows Recycle Bin, one commit (`44f4a2c`), and a final read of the whole main body with a mechanical check of the file (ledger, J19). Two slips of the session corrected (the pointer of §4 for Lovelace's remark; «αλήθεια» for «πρόταση» in the sentence on Brouwer, §14); one point of wording in §6 left for the owner. Rebuilt and checked, and pushed on 2026-12-07 with all the commits that were waiting (from `626be76`).
+
 **Session of 2026-12-07: visual check of the page after the split.**
 
 Item 1 of «Next session: checks and source searches (from 2026-12-04)» in `TODO.md`. Headless Chrome, through an iframe harness kept in `docs/` for the session and deleted before the commit: the page at 1280 px and 390 px, light and dark; the introduction, the table of contents (all sixteen sections and their sub-entries, top and bottom of the pane), the new section 13 with its figure, «Απόδειξη χωρίς εξήγηση», the epilogue, the author's note, the glossary entry «Ευσύνοπτη απόδειξη», and the timeline rows of 1939, 2005 and 2025. All hold. The Word file was converted to PDF with LibreOffice (97 pages) and pages 61 (section 13 and its figure), 66 and 73 were looked at; its headings list the sixteen sections, the 27 figures are embedded, and both dated lines are in place.

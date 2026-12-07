@@ -410,10 +410,13 @@ item is finished, move it to `DONE.md` with the date.
   `DONE.md`; ledger, J1–J18). No section moved; about 500 words added:
   Grice and training in §11, Lake and Baroni in §12, Curry–Howard and
   Lovelace in §14, a clearer §5 and §6, the recaps of §§5–8 labelled, the
-  author's note in two paragraphs. Built and checked. Next session: the
-  owner to read the changed passages on the page (§1 Hypatia, §5 the
+  author's note in two paragraphs. Built and checked, read whole once more
+  (J19), and at the owner's word **pushed on 2026-12-07** with every commit
+  that was waiting (from `626be76`), so the «not pushed» notes of 3–4 and
+  7 December above no longer hold. Next session: the
+  owner to read the changed passages on the live page (§1 Hypatia, §5 the
   example, §6, the recaps, §8, §11 rules and Grice, §12, §14, the epilogue,
-  the note), then the push; what was not read is in `CROSSCHECK_PLAN.md`
+  the note); the owner's view on the gloss of «ανόητες» in §6 (J19); what was not read is in `CROSSCHECK_PLAN.md`
   («From the review of 2026-12-07»). The review file was moved to the Windows
   Recycle Bin on 2026-12-07 (owner).
 
