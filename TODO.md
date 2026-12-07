@@ -396,6 +396,13 @@ item is finished, move it to `DONE.md` with the date.
   plan for the series); an empty `Medium.md` at the root was deleted
   (owner). Next session: the owner to read the whole page, then the push;
   then item 4 below (the eleven source entries), or the Medium series.
+  Later the same day, at the owner's choice, item 4 below done (details in
+  `DONE.md`; ledger, H6–H16; one commit, not pushed): the eleven
+  attributions stand; Kreisel's pages and the date of the resolute reading
+  corrected. Not pushed: the two commits of 3–4 December and the five of
+  7 December wait for the owner's word. Next session: the owner to read the
+  whole page, then the push; then item 3 (needs books or a library login),
+  or the Medium series.
 
 ## Next session: checks and source searches (from 2026-12-04)
 
@@ -423,13 +430,12 @@ ones (sixteen sections). In order:
    the *Investigations* render *übersichtlich* at §122, against the essay's
    «ευσύνοπτη»; which version of the four-colour proof Gonthier formalised;
    whether a proof without a computer is known (the essay does not say).
-4. **The eleven entries added to the sources (F26).** None was read. For
-   each, confirm that the work says what the text attributes to its author:
-   Hacker (the traditional reading), Diamond and Conant in Crary and Read
-   (the resolute reading), McGinn and Hutto (the elucidatory reading),
-   Kreisel and Bernays (on the remarks on Gödel; Bernays on the premise of
-   consistency), Landini (that Russell overstated his debt), Davis (the name
-   «halting problem»), Wang (1961, the tiles), Grelling and Nelson (1908).
+4. **The eleven entries added to the sources (F26).** Done on 2026-12-07
+   (`DONE.md`; ledger, H6–H16): all eleven attributions stand; Kreisel's
+   pages corrected (135–158) and the resolute reading dated to the late
+   1980s (owner). Still open: the paper of Grelling and Nelson itself, the
+   page of Davis (1958), and the six modern books, read only through
+   summaries and reviews (`CROSSCHECK_PLAN.md`).
 5. **The Riemann result (F7).** Read at the source on 3 December 2026; next
    at the first session of January 2027, or sooner if sections 14–16 are
    revised. Then also read arXiv:2612.00887 and the second *Scientific
