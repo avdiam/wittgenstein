@@ -434,10 +434,12 @@ item is finished, move it to `DONE.md` with the date.
   a list of what does not change, an order of work with acceptance
   criteria, and a list of sources to verify. By its own account it joins
   an analysis by Claude with two points of a Gemini critique. Only its
-  headings and first paragraph were read in this session. Before taking
-  it up: it names `Logiki_Glossa_Michanes_7.docx` as the text it read,
-  so first establish which state of the essay that is; the changes of
-  the evening of 7 December (J1–J19) and J20 may be later than it.
+  headings and first paragraph were read in this session. The text it
+  read, `Logiki_Glossa_Michanes_7.docx`, is the Word export of the
+  current essay (owner, 2026-12-07), so it already has the changes of
+  the evening review (J1–J19). The note was last saved at 18:47 on
+  7 December, ten minutes before J20, and it does not mention «ανόητες»
+  or the old gloss (searched), so J20 does not touch it.
   Still for the owner: the changed passages on the live page, as in the
   line above, with this sentence of §6 and the glossary entry
   «Χωρίς νόημα» και «ανόητο» added.
