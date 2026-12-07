@@ -423,10 +423,24 @@ item is finished, move it to `DONE.md` with the date.
 - Session of 2026-12-07, night: the gloss of «ανόητες» in §6 and in the
   glossary settled by the owner: «ασυνάρτητες», the word of the analysis,
   in place of «έξω από το νόημα» (details in `DONE.md`; ledger, J20).
-  Built, checked and committed; **not pushed**: the push waits for the
-  owner. Next session: as in the line above; the passages for the owner
-  to read now include this sentence of §6 and the glossary entry
-  «Χωρίς νόημα» και «ανόητο».
+  Built, checked, committed (`a183c55`) and, at the owner's word,
+  **pushed on 2026-12-07**.
+  **Next session: start with
+  `Language, Logic, and Machines – Final Editing Note.md`** at the root
+  (owner, at the close of this session). The file is untracked and was
+  never committed: 258 lines, dated 7 December 2026. It asks for nineteen
+  changes to the essay without added length, in three groups (Α1–Α5
+  facts and dates, Β1–Β8 the argument, Γ1–Γ6 form and readability), with
+  a list of what does not change, an order of work with acceptance
+  criteria, and a list of sources to verify. By its own account it joins
+  an analysis by Claude with two points of a Gemini critique. Only its
+  headings and first paragraph were read in this session. Before taking
+  it up: it names `Logiki_Glossa_Michanes_7.docx` as the text it read,
+  so first establish which state of the essay that is; the changes of
+  the evening of 7 December (J1–J19) and J20 may be later than it.
+  Still for the owner: the changed passages on the live page, as in the
+  line above, with this sentence of §6 and the glossary entry
+  «Χωρίς νόημα» και «ανόητο» added.
 
 ## Next session: checks and source searches (from 2026-12-04)
 
