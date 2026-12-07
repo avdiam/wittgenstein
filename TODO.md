@@ -383,6 +383,12 @@ item is finished, move it to `DONE.md` with the date.
   are revised (`CROSSCHECK_PLAN.md`); then the Medium series, more passage
   checks, or choice C (the *Investigations* part) under «Next session» below.
 
+- Session of 2026-12-07: item 1 below, the visual check, done (details in
+  `DONE.md`): the page holds at desktop and phone widths in both themes, and
+  the Word file is in order. One older fault fixed, a gap around italics in
+  the sub-entries of the table of contents (one commit). Not pushed: the two
+  commits of 3–4 December and this one wait for the owner's word.
+
 ## Next session: checks and source searches (from 2026-12-04)
 
 Asked for by the owner at the close of the session of 3–4 December. The full
@@ -390,12 +396,8 @@ wording of each open item is in `CROSSCHECK_PLAN.md` («From the review of
 2026-12-03»); the rows are F1–F26 in the ledger. Section numbers are the new
 ones (sixteen sections). In order:
 
-1. **Before any push: look at the page.** No screenshot was taken after the
-   split. Headless Chrome at desktop and phone widths, both themes: the table
-   of contents with sixteen sections, the new section 13, the three
-   paragraphs of «Απόδειξη χωρίς εξήγηση», the short author's note, the new
-   glossary entry and timeline rows; open the Word file once. The owner to
-   read the whole page after the split.
+1. **Before any push: look at the page.** Done on 2026-12-07 (`DONE.md`).
+   Still open: the owner to read the whole page after the split.
 2. **Facts that rest on a search summary: read them at a page.**
    - Hilbert's Königsberg address on 8 September 1930, on which «την
      προηγούμενη μέρα» in §7 rests (F19): the MAA's page on the radio address

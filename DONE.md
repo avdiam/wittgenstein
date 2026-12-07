@@ -8,6 +8,14 @@ Noted by the owner on 2026-11-14. Items 1, 2 and 3 were done on 2026-11-14 and
 reviewed by the owner on 2026-11-15 (site on a phone, in Firefox and in Word);
 the two readings that were open were confirmed by the owner on 2026-11-14.
 
+**Session of 2026-12-07: visual check of the page after the split.**
+
+Item 1 of «Next session: checks and source searches (from 2026-12-04)» in `TODO.md`. Headless Chrome, through an iframe harness kept in `docs/` for the session and deleted before the commit: the page at 1280 px and 390 px, light and dark; the introduction, the table of contents (all sixteen sections and their sub-entries, top and bottom of the pane), the new section 13 with its figure, «Απόδειξη χωρίς εξήγηση», the epilogue, the author's note, the glossary entry «Ευσύνοπτη απόδειξη», and the timeline rows of 1939, 2005 and 2025. All hold. The Word file was converted to PDF with LibreOffice (97 pages) and pages 61 (section 13 and its figure), 66 and 73 were looked at; its headings list the sixteen sections, the 27 figures are embedded, and both dated lines are in place.
+
+One fault, older than the split: in the table of contents, sub-entries with italics (6 «Οι θέσεις του *Tractatus* για τη λογική», 11 «Οι *Φιλοσοφικές Έρευνες*», «Η επίδραση των *Ερευνών*») showed a gap on each side of the italic words. Cause: `.toc a` is a flex container with a gap, and a sub-entry, which has no wrapping `<span>`, became three flex items. Fixed in `tools/build_essay_html.py` with `display: block` on `.toc-sub a`; rebuilt and checked (`tools/build_all.py --check` exits 0). No text changed.
+
+Not verifiable in headless Chrome, as before: hyphenation (no dictionaries), so the wide gaps of justified text on the phone captures are not a page fault.
+
 **Session of 2026-12-03 and 04: review of the whole essay, starting from an external audit; the ending recast; section 12 split.**
 
 The owner brought `kritiki_Logiki_Glossa_Michanes.md`, an audit by Claude Opus that had read only the essay. At the owner's instruction it was a starting point, not the agenda: Claude Fable 5.2 read the whole main body, searched the records for every passage the audit touched, checked its factual points at their sources, and formed its own view (ledger, F1–F26). Topics were taken one at a time, the ending first and in direction only, then the sections in text order.
