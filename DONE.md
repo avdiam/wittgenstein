@@ -8,6 +8,19 @@ Noted by the owner on 2026-11-14. Items 1, 2 and 3 were done on 2026-11-14 and
 reviewed by the owner on 2026-11-15 (site on a phone, in Firefox and in Word);
 the two readings that were open were confirmed by the owner on 2026-11-14.
 
+**Session of 2026-12-07, evening: a final review of the essay, starting from the Gemini review of 4 December.**
+
+The owner brought `external_review_04-12-26-gemini.md`. Claude Fable 5.2 read the whole main body, then put one agenda to the owner: seven points of the review it proposed to leave and ten to decide, three of them its own (ledger, J1–J18). The owner asked that earlier decisions not be treated as locked; each of the seven was argued again on its merits, and two of them changed (Grice; training). Every wording was shown before it went into the Markdown, and several are the owner's own.
+
+1. **Left as it is, argued afresh:** the order of §10 and §11 (a pointer added in §8), no dated postscript, «Η ιδιοκτησία», Aquinas and Marcuse.
+2. **Shortened:** Hypatia in §1, with the *Σούδα* and the political dispute kept; the author's note, two paragraphs, Feynman now leading into how the essay was written.
+3. **Clearer for the general reader:** Plato's three «ζητήματα» (§1); the example for «from a contradiction, anything follows» (§5); what «ανόητες» means (§6, glossary); the four recaps of §§5–8 marked «Ανακεφαλαίωση.».
+4. **Threads closed:** what became of the objection of Fodor and Pylyshyn (§12; Lake and Baroni, 2023); the Curry–Howard correspondence, which also pays off Brouwer (§14); Lovelace's limit set against the results of 2026 (§14); training in the *Investigations* (§11, with a clause in «Δύο εικόνες»); Grice on the connectives of logic and the words of everyday language (§11).
+5. **Precision:** expert systems were not pictures of facts (§14); Babbage's machine and Turing's universal machine told apart in the epilogue.
+6. **Apparatus:** four glossary entries, four source entries, two reference entries, two timeline rows; the dated line of «Από τους διαγωνισμούς στην έρευνα (2026)» set to 7 December. The Riemann status read at the source the same day: nothing has changed.
+
+The main body grew by about 500 words. Rebuilt and checked (`tools/build_all.py --check` exits 0); three changed paragraphs looked at in headless Chrome through a harness that was deleted afterwards. The session's edit scripts are in the scratchpad of the session, not in the repository.
+
 **Session of 2026-12-07: visual check of the page after the split.**
 
 Item 1 of «Next session: checks and source searches (from 2026-12-04)» in `TODO.md`. Headless Chrome, through an iframe harness kept in `docs/` for the session and deleted before the commit: the page at 1280 px and 390 px, light and dark; the introduction, the table of contents (all sixteen sections and their sub-entries, top and bottom of the pane), the new section 13 with its figure, «Απόδειξη χωρίς εξήγηση», the epilogue, the author's note, the glossary entry «Ευσύνοπτη απόδειξη», and the timeline rows of 1939, 2005 and 2025. All hold. The Word file was converted to PDF with LibreOffice (97 pages) and pages 61 (section 13 and its figure), 66 and 73 were looked at; its headings list the sixteen sections, the 27 figures are embedded, and both dated lines are in place.

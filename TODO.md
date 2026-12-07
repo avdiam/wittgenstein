@@ -404,6 +404,19 @@ item is finished, move it to `DONE.md` with the date.
   whole page, then the push; then item 3 (needs books or a library login),
   or the Medium series.
 
+- Session of 2026-12-07, evening: a final review of the essay with the
+  Gemini review of 4 December (`external_review_04-12-26-gemini.md`,
+  never committed) as a starting point, one topic at a time (details in
+  `DONE.md`; ledger, J1–J18). No section moved; about 500 words added:
+  Grice and training in §11, Lake and Baroni in §12, Curry–Howard and
+  Lovelace in §14, a clearer §5 and §6, the recaps of §§5–8 labelled, the
+  author's note in two paragraphs. Built and checked. Next session: the
+  owner to read the changed passages on the page (§1 Hypatia, §5 the
+  example, §6, the recaps, §8, §11 rules and Grice, §12, §14, the epilogue,
+  the note), then the push; what was not read is in `CROSSCHECK_PLAN.md`
+  («From the review of 2026-12-07»). The review file was moved to the Windows
+  Recycle Bin on 2026-12-07 (owner).
+
 ## Next session: checks and source searches (from 2026-12-04)
 
 Asked for by the owner at the close of the session of 3–4 December. The full
@@ -436,7 +449,7 @@ ones (sixteen sections). In order:
    1980s (owner). Still open: the paper of Grelling and Nelson itself, the
    page of Davis (1958), and the six modern books, read only through
    summaries and reviews (`CROSSCHECK_PLAN.md`).
-5. **The Riemann result (F7).** Read at the source on 3 December 2026; next
+5. **The Riemann result (F7).** Read at the source on 3 and 7 December 2026 (ledger, J17); next
    at the first session of January 2027, or sooner if sections 14–16 are
    revised. Then also read arXiv:2612.00887 and the second *Scientific
    American* piece, both seen in a search only, and look again for a written
