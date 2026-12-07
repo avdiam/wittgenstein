@@ -391,7 +391,11 @@ item is finished, move it to `DONE.md` with the date.
   that rested on search summaries (ledger, H1–H5; one commit): the *PNAS*
   source entry corrected, the rest confirmed, Rorty and Bergmann left for the
   books. Not pushed, at the owner's choice: the two commits of 3–4 December
-  and the three of this session wait for the owner's word.
+  and the three of this session wait for the owner's word. The Medium
+  drafts are in `Publishing phase/` (untracked; `Medium.md` there holds the
+  plan for the series); an empty `Medium.md` at the root was deleted
+  (owner). Next session: the owner to read the whole page, then the push;
+  then item 4 below (the eleven source entries), or the Medium series.
 
 ## Next session: checks and source searches (from 2026-12-04)
 
