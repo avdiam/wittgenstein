@@ -97,10 +97,15 @@ computer, and it is never published.
   this order: Leibniz's plan (its first sentence, with Russell's letter of
   1902); the three questions (words and things, valid inference, mechanical
   reasoning); the schema of tool and limit, with two main kinds of limit
-  (self-reference with a negation; Hume's induction) and two practical ones
-  (feasible time; «είναι» and «πρέπει»); Wittgenstein's two phases; and the
-  two questions on which the story ends (is a checked answer also understood;
-  who checks the checker). The epilogue (section 16) closes each of these and
+  (self-reference with a negation; Hume's induction), which differ in standing
+  (the first are theorems; the second does not say where a prediction fails),
+  and two practical ones (feasible time; «είναι» and «πρέπει»); Wittgenstein's
+  two phases, and two remarks of his from which the essay takes its measure
+  (a proof must be surveyable; justification is an appeal to something
+  independent); and the two questions on which the story ends (is a checked
+  answer also understood; who checks the checker). The epilogue (section 16)
+  closes each of these, names the three forms of independent check (the proof
+  checker, the experiment, institutions that can overturn a decision), and
   ends on Frege's reply to that letter. The argument ends there: «Σημείωμα του
   συγγραφέα» is a short personal afterword and carries no part of it. When
   either end is revised, check the other against this list.

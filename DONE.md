@@ -8,6 +8,18 @@ Noted by the owner on 2026-11-14. Items 1, 2 and 3 were done on 2026-11-14 and
 reviewed by the owner on 2026-11-15 (site on a phone, in Firefox and in Word);
 the two readings that were open were confirmed by the owner on 2026-11-14.
 
+**Session of 2026-12-08: the final editing note taken through.**
+
+The owner's `Language, Logic, and Machines – Final Editing Note.md` (untracked; a Claude chat session with two points from Gemini, written from the Word export, without the ledger) was the starting point. The whole main body was read in the session first. Then four whole-essay topics were settled, and after them the sections in text order; the owner answered each, often with wording of their own or a variant by Gemini, and each wording was tested against the sources before it went into the Markdown (ledger, L1–L19).
+
+- The rule of the note that the essay must not grow was set aside (owner): additions judged one by one, no cuts for balance. Main body 29,466 → 30,532 words.
+- Argument: the introduction says what the essay takes from Wittgenstein (two phases, and two remarks that give the closing questions their measure) and that the two kinds of limit differ in standing; §1 gives both senses of «λόγος»; the epilogue's paragraph on the *Theaetetus* now says that a checked proof is known and not understood; a paragraph on the experiment closes §14, and the epilogue names three forms of independent check; §13 has Valiant; §8 and §15 have Rice's theorem; §5, §8 and the glossary say «στην κλασική λογική», with the paraconsistent logics and the proof checkers; the closing note of §12 is now the subsection «Μορφή ή νόημα;», with both sides; §12 has Turing's report of 1948 and the child machine of 1950, and the analogy of §14 names the threads that run along it and across it.
+- Facts: the shorter Riemann proof of 25 November (left out since 26 November), Taylor beside Wiles, METR's assessment with Anthropic named and the redactions stated, the two-year drafting mandate of the Geneva conference.
+- Not taken: every cut the note asked for, the extra recaps, numbered endnotes, and the readings of the 1939 remark that rest on unread literature (ledger, L18). Author's name, date and contents list are left for a separate edition, if one is made (owner).
+- Apparatus: timeline rows (1948, 1953, 1984, 1995, November 2026), glossary entries «Θεώρημα του Rice» and «Παρασυνεπής λογική», eleven source entries, four SEP entries named; both dated lines set to 8 December 2026. `CLAUDE.md`: the list of what the two ends of the essay announce brought up to date.
+
+Built and checked (`tools/build_all.py --check` exits 0); committed and, at the owner's word, pushed the same day. No check of the page in a browser in this session. The edit scripts of the session were kept in the session's scratch folder until the commit.
+
 **Session of 2026-12-07, night: the gloss of «ανόητες» settled.**
 
 The point of wording that the final read had left for the owner (ledger, J19). In §6 and in the glossary the gloss of «ανόητες» (*unsinnig*) was «έξω από το νόημα», one preposition away from «χωρίς νόημα» (*sinnlos*), in the passage that says the distinction matters. The owner chose the word the analysis and the German glossary of the Tractatus page already use: «ασυνάρτητες» (ledger, J20). Two replacements in `Logiki_Glossa_Michanes.md`; nothing else in the essay uses either phrase. Rebuilt and checked (`tools/build_all.py --check` exits 0); one commit (`a183c55`), pushed the same night at the owner's word.

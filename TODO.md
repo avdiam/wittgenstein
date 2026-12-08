@@ -444,6 +444,21 @@ item is finished, move it to `DONE.md` with the date.
   line above, with this sentence of §6 and the glossary entry
   «Χωρίς νόημα» και «ανόητο» added.
 
+- Session of 2026-12-08: the final editing note taken through with the
+  owner, topic by topic (details in `DONE.md`; ledger, L1–L19). About
+  1,070 words added and nothing cut: the note's rule of no growth was set
+  aside (owner). Built, checked, committed and, at the owner's word,
+  **pushed on 2026-12-08**. The note itself stays untracked at the root;
+  nothing more is owed to it. Next session: the owner to read the changed
+  passages on the live page (the introduction; §1 «λόγος»; §3 Wolpert;
+  §5 and §8, classical logic, Rice, the paraconsistent logics; §12, Turing
+  and «Μορφή ή νόημα;»; §13, the opening and Valiant; §14, Taylor, the
+  shorter Riemann proof, the analogy and the experiment; §15, METR, Rice
+  and Geneva; the epilogue). The page was not looked at in a browser in
+  this session. What was not read is in `CROSSCHECK_PLAN.md` («From the
+  review of 2026-12-08»). Still open from before: the passages listed for
+  7 December above.
+
 ## Next session: checks and source searches (from 2026-12-04)
 
 Asked for by the owner at the close of the session of 3–4 December. The full
@@ -476,7 +491,7 @@ ones (sixteen sections). In order:
    1980s (owner). Still open: the paper of Grelling and Nelson itself, the
    page of Davis (1958), and the six modern books, read only through
    summaries and reviews (`CROSSCHECK_PLAN.md`).
-5. **The Riemann result (F7).** Read at the source on 3 and 7 December 2026 (ledger, J17); next
+5. **The Riemann result (F7).** Read at the source on 3, 7 and 8 December 2026 (ledger, J17, L14); next
    at the first session of January 2027, or sooner if sections 14–16 are
    revised. Then also read arXiv:2612.00887 and the second *Scientific
    American* piece, both seen in a search only, and look again for a written
