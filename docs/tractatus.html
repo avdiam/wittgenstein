@@ -1029,6 +1029,8 @@ a.concept-ref:hover { background-color: var(--primary-soft); color: var(--primar
   border-radius: var(--radius);
 }
 .lab-input { width: 15.5rem; max-width: 100%; }
+/* A select is as wide as its longest option: cap it, so it cannot widen the page on a phone. */
+.lab-select { max-width: 100%; }
 .lab-lead { font-size: 0.85rem; line-height: 1.5; color: var(--muted-foreground); margin: 0; max-width: 86ch; }
 .lab-note { font-size: 0.81rem; line-height: 1.48; color: var(--muted-foreground); margin: 0; }
 .lab-kicker { font-size: 0.76rem; font-weight: 650; color: var(--muted-foreground); }
@@ -1039,7 +1041,7 @@ a.concept-ref:hover { background-color: var(--primary-soft); color: var(--primar
 .lab-split-7-5 { display: grid; grid-template-columns: 7fr 5fr; gap: 1.05rem; align-items: start; }
 .paris-split { display: grid; grid-template-columns: minmax(17.5rem, 5fr) minmax(0, 7fr); gap: 1rem; align-items: stretch; }
 @media (max-width: 960px) {
-  .lab-grid-2, .lab-split-5-7, .lab-split-7-5, .paris-split { grid-template-columns: 1fr; }
+  .lab-grid-2, .lab-split-5-7, .lab-split-7-5, .paris-split { grid-template-columns: minmax(0, 1fr); }
 }
 
 .lab-panel {
@@ -1284,9 +1286,9 @@ html.dark .tree-sticky-bar {
 .tree-cols { display: grid; gap: 0.65rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .tree-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .tree-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.tree-cols-1 { grid-template-columns: 1fr; }
+.tree-cols-1 { grid-template-columns: minmax(0, 1fr); }
 @media (max-width: 1080px) { .tree-cols-4, .tree-cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 680px) { .tree-cols-4, .tree-cols-3, .tree-cols-2 { grid-template-columns: 1fr; } }
+@media (max-width: 680px) { .tree-cols-4, .tree-cols-3, .tree-cols-2 { grid-template-columns: minmax(0, 1fr); } }
 .tree-col {
   background: var(--card);
   border: 1px solid var(--border-soft);
@@ -1296,6 +1298,9 @@ html.dark .tree-sticky-bar {
   line-height: 1.52;
 }
 .tree-col-el { border-color: var(--border); }
+/* A KaTeX formula does not break at commas (the series of 6.02): on a
+   narrow card it scrolls inside the card and does not widen the page. */
+.tree-col-text { overflow-x: auto; overflow-y: hidden; }
 .tree-col-label { font-size: 0.71rem; font-weight: 650; color: var(--muted-foreground); margin-bottom: 0.25rem; }
 .tree-col-el .tree-col-label { color: var(--primary); }
 .tree-col-primary { font-family: var(--font-serif); font-size: 0.94rem; font-weight: 550; }

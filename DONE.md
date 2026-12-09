@@ -9,6 +9,19 @@ Noted by the owner on 2026-11-14. Items 1, 2 and 3 were done on 2026-11-14 and
 reviewed by the owner on 2026-11-15 (site on a phone, in Firefox and in Word);
 the two readings that were open were confirmed by the owner on 2026-11-14.
 
+**Session of 2026-12-09, late night: the lab widths of the Tractatus page on narrow phones.**
+
+The owner chose point 9 of the Tractatus follow-ups. Before, `python tools/check_page.py tractatus.html --widths 320,360,375` reported 14 faults; after, none. Everything is in `tools/tractatus/styles.css`; no text changed.
+
+- One cause in both tabs: a `<select>` is as wide as its longest option, and `.lab-select` had no upper limit (`.lab-input` had one). In «Δενδροειδής μορφή» that made the trunk filter 309 px wide. In «Οπτικά μοντέλα» the wide thing was not the drawing of the Paris lab, which scales, but its two selects: below 960 px `.paris-split` was `grid-template-columns: 1fr`, a column that cannot be narrower than its content, so it took the width of the longest option (345 px) and the drawing box followed it.
+- Fix: `.lab-select { max-width: 100%; }`, and `minmax(0, 1fr)` in place of `1fr` for the one-column form of the four lab grids (`.lab-grid-2`, `.lab-split-5-7`, `.lab-split-7-5`, `.paris-split`).
+- A third fault, at 320 px only, which the wider select had hidden: the tree card of 6.02 was 279 px wide. Its Greek has the series Ω⁰'x, Ω⁰⁺¹'x, Ω⁰⁺¹⁺¹'x, … as one KaTeX formula, and KaTeX does not break a line at commas. The tree columns now use `minmax(0, 1fr)` in their one-column form too, and `.tree-col-text` scrolls sideways inside its card, as the tables and the display formulas already do. On a 320 px screen the end of that series is reached by dragging inside the Greek card.
+- Seen in pictures: the Paris lab and the tree filter at 320 px, the card of 6.02 at 320 and at 1280 px (at 1280 px nothing changed).
+- Not measured: the side panel that opens from a tree node (`#peekDrawer`), which shows the same texts; `check_page.py` does not open it.
+- For the owner, not done: the series of 6.02 could be written in the Markdown as separate formulas, one per term, so that the line breaks between terms on every screen. That is a change to the text of the analysis.
+
+Built and checked (`tools/build_all.py --check` exits 0; `tools/check_page.py` finds no fault in any of the three pages at 320, 390, 820 and 1280 px). One commit, not pushed.
+
 **Session of 2026-12-09, night, close: pushed (owner).**
 
 On the owner's word the eight commits since `de184e8` were pushed to `main`, this record among them, after a last build and both checks (`tools/build_all.py --check` exits 0; `tools/check_page.py` finds no fault in `essay.html` and `index.html`, and in `tractatus.html` only the two lab widths at 320 px that are open in `TODO.md`). The owner had not yet read the whole essay on the page.

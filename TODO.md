@@ -6,7 +6,9 @@ item is finished, move it to `DONE.md` with the date.
 
 ## Status
 
-- As of the close of the session of 2026-12-09, night. The essay has
+- As of the session of 2026-12-09, late night. **Not pushed:** one
+  commit after the push, the lab widths of the Tractatus page on narrow
+  phones (`tools/tractatus/styles.css`; `DONE.md`). The essay has
   sixteen sections and is built and checked (`tools/build_all.py --check`
   exits 0). **Pushed on 2026-12-09** (owner): every commit since `de184e8`,
   all of 9 December: Wiener and cybernetics, with the FBI warning and the
@@ -18,8 +20,8 @@ item is finished, move it to `DONE.md` with the date.
   since the changes of 7, 8 and 9 December, which are spread over the
   whole text; the page check of 9 December found no fault (`DONE.md`),
   which does not replace the reading. Also for the owner, on a phone: the
-  header of the Tractatus page (follow-ups, point 9). Then: the open
-  checks below, the two lab widths of point 9, the Medium series
+  header and the two labs of the Tractatus page (follow-ups, point 9).
+  Then: the open checks below, the Medium series
   (`Publishing phase/`, local only), or choice C (the *Investigations*
   part) under «Next session».
 - The Riemann status was read at the source on 9 December 2026 (ledger,
@@ -134,17 +136,18 @@ pushed on 2026-11-24.
    2026-11-22 (`DONE.md`; ledger, Φ4–Φ10). Still open: Hacker's article
    of 2015 and Engelmann's memoir, read only through her
    (`CROSSCHECK_PLAN.md`).
-9. **Narrow phones** (found by `tools/check_page.py` on 2026-12-09; the
-   header and the KaTeX overflow were fixed that day, `DONE.md`). Still
-   open, both older than that session: in «Οπτικά μοντέλα» the Paris
-   model (`#parisSvgContainer` and the text above it) is 345 px wide,
-   so that tab scrolls sideways on screens up to about 375 px; in
-   «Δενδροειδής μορφή» the trunk filter (`#treeRootFilter`) is 309 px
-   wide, so that tab scrolls sideways up to about 340 px. Both need a
-   look at the lab layout in `tools/tractatus/`. To see them:
-   `python tools/check_page.py tractatus.html --widths 320,360,375`.
+9. **Narrow phones** (found by `tools/check_page.py` on 2026-12-09):
+   done the same day (`DONE.md`): the header, the KaTeX overflow, and
+   then the two lab widths and the tree card of 6.02; the tool finds no
+   fault at 320, 360 and 375 px. Still open, if wanted: the series of
+   6.02 scrolls inside its Greek card on a 320 px screen, and would
+   wrap if the Markdown gave each term as a formula of its own (a
+   change to the text, for the owner); the side panel of the tree
+   (`#peekDrawer`) is not measured by the tool.
    For the owner, on a real phone: the header of the Tractatus page,
-   where «Σκοτεινό θέμα» now drops to a second row on narrow screens.
+   where «Σκοτεινό θέμα» now drops to a second row on narrow screens;
+   and the Paris lab and the tree filter, seen so far in headless
+   Chrome only.
 
 ## Next session
 
