@@ -459,6 +459,20 @@ item is finished, move it to `DONE.md` with the date.
   review of 2026-12-08»). Still open from before: the passages listed for
   7 December above.
 
+- Session of 2026-12-09: the owner's `2 more optional aspects about AI.md`
+  (untracked) taken through, four proposals (details in `DONE.md`; ledger,
+  V1–V9): Wiener and cybernetics in §12; Wiener's warning of 1960 with
+  Samuel's reply, the FBI's warning of 5 December with the Microsoft post
+  of 8 December, and Plato's helmsman, in §15. About 410 words added.
+  Built, checked and committed; **not pushed**: the push waits for the
+  owner's word. The file stays untracked at the root; nothing more is owed
+  to it. Next session: the owner to read the new passages on the page (§12
+  after the perceptron; §15, the first paragraph of «Η αυτοβελτίωση», the
+  new paragraph of «Οι αποφάσεις» and the sentence on Plato), then the
+  push. The page was not looked at in a browser. What was not read is in
+  `CROSSCHECK_PLAN.md` («From the additions of 2026-12-09»). Still open
+  from before: the passages listed for 7 and 8 December above.
+
 ## Next session: checks and source searches (from 2026-12-04)
 
 Asked for by the owner at the close of the session of 3–4 December. The full
@@ -491,7 +505,7 @@ ones (sixteen sections). In order:
    1980s (owner). Still open: the paper of Grelling and Nelson itself, the
    page of Davis (1958), and the six modern books, read only through
    summaries and reviews (`CROSSCHECK_PLAN.md`).
-5. **The Riemann result (F7).** Read at the source on 3, 7 and 8 December 2026 (ledger, J17, L14); next
+5. **The Riemann result (F7).** Read at the source on 3, 7, 8 and 9 December 2026 (ledger, J17, L14, V8); next
    at the first session of January 2027, or sooner if sections 14–16 are
    revised. Then also read arXiv:2612.00887 and the second *Scientific
    American* piece, both seen in a search only, and look again for a written

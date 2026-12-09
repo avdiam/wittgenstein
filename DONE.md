@@ -8,6 +8,18 @@ Noted by the owner on 2026-11-14. Items 1, 2 and 3 were done on 2026-11-14 and
 reviewed by the owner on 2026-11-15 (site on a phone, in Firefox and in Word);
 the two readings that were open were confirmed by the owner on 2026-11-14.
 
+**Session of 2026-12-09: Wiener and cybernetics; the automated attacks of 2026.**
+
+The owner's `2 more optional aspects about AI.md` (untracked: a pasted AI overview on Wiener and cybernetics, and a line on the ARTEX attacks and a Microsoft post of 8 December) was the starting point. The essay had no mention of Wiener. The facts were checked at the sources first, then four proposals were put in text order, each with the Greek draft, and the owner chose for each (ledger, V1–V9).
+
+- §12, a new paragraph after the perceptron: the current was called cybernetics; Wiener, the word from «κυβερνήτης», feedback; Leibniz as the patron saint he would choose (left out on 27 November, taken now); McCarthy's reason for the name «τεχνητή νοημοσύνη».
+- §15, «Η αυτοβελτίωση»: Wiener's warning of 1960, between Turing and Good, and Samuel's reply, with what the two agree on.
+- §15, «Οι αποφάσεις»: a paragraph on the FBI's warning of 5 December 2026 and on Brad Smith's post of 8 December; and, in the paragraph on Plato and Popper, the true helmsman and the word «κυβερνητική» of *Republic* 488d–e.
+- Not taken: a fourth question for §15; the closing sentence drafted for the FBI paragraph (owner); the details of ARTEX that rest on secondary reports; the rest of the pasted overview (ledger, V9).
+- Apparatus: timeline (1948, a new row for 1960, December 2026), glossary entry «Κυβερνητική (*cybernetics*)», six source entries (two of them in the list for section 15), the dated line of section 15 set to 9 December 2026. The Riemann status read at the source the same day: Rubinstein's guide was revised on 9 December and is still unfinished; nothing in §14 changes (ledger, V8).
+
+The main body grew by about 410 words. Built and checked (`tools/build_all.py --check` exits 0); one commit, not pushed. No check of the page in a browser in this session. The edit scripts of the session were kept in the session's scratch folder until the commit. Two agent notes that existed only in the user-profile memory folder of this computer were copied into `memory_local/`, and the two folders made the same.
+
 **Session of 2026-12-08: the final editing note taken through.**
 
 The owner's `Language, Logic, and Machines – Final Editing Note.md` (untracked; a Claude chat session with two points from Gemini, written from the Word export, without the ledger) was the starting point. The whole main body was read in the session first. Then four whole-essay topics were settled, and after them the sections in text order; the owner answered each, often with wording of their own or a variant by Gemini, and each wording was tested against the sources before it went into the Markdown (ledger, L1–L19).
