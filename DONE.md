@@ -9,6 +9,20 @@ Noted by the owner on 2026-11-14. Items 1, 2 and 3 were done on 2026-11-14 and
 reviewed by the owner on 2026-11-15 (site on a phone, in Firefox and in Word);
 the two readings that were open were confirmed by the owner on 2026-11-14.
 
+**Session of 2026-12-09, night: the essay page looked at; a tool for the page check.**
+
+The owner chose the visual check of `docs/essay.html`, which had not been looked at since 7 December (`14a2e37`). What had changed since then is text only: paragraphs across the whole essay, the new subsection «Μορφή ή νόημα;» in §12, rows of the timeline, entries of the glossary and of the sources. The pictures and the builder were not touched.
+
+- Essay page: no fault found. In the HTML: no carriage return, no duplicate id, a target for every internal link, a file and an alt text for every image, no Markdown marker in the visible text, every «», () and [] closed inside its paragraph. In headless Chrome, the four tabs at 320, 390, 820 and 1280 px: nothing wider than the screen, every image loaded, all 27 figures with a size.
+- Read in pictures, at 1280 and 390 px, light and dark: the top of the page, «Μορφή ή νόημα;», the timeline rows of 1948–1970 and 2019–2026, the new glossary and source entries, a recap, an «Ερμηνευτική σημείωση», the paragraphs on Wiener and on the FBI warning, the contents drawer on a phone, and the two dated lines (both «9 Δεκεμβρίου 2026»).
+- Seen and left as they are: in the sources at desktop width, a justified line before a long web address is stretched (justification at every width is the owner's decision of 19 November); inner quotations use straight marks ("μηχανές") in five places, consistently; two tables of the text scroll inside their frame on a narrow phone (one of them at 390 px), as designed.
+- Not verifiable in headless Chrome, as before: hyphenation, and the highlight of the section being read in the contents (it did not move in the pictures; its code was not changed and it follows whole sections, so the new subsection does not bear on it).
+- `tools/check_page.py` (owner): the two scripts of the session made into one tool for the three pages, so that the next visual check is one command. It serves `docs/` itself and writes nothing there. Described in `README.md` and `CLAUDE.md`; not part of `build_all.py`, since it needs Chrome.
+- Tractatus page, two faults older than this session, found by the tool and fixed in `tools/tractatus/styles.css` (owner): at 390 px the tab «Ανάλυση 1–7» could be dragged 47 px sideways, because the hidden MathML copy that KaTeX keeps for screen readers escaped a table that scrolls in its frame (`.katex` is now `position: relative`; nothing visible changes); and below about 406 px the header's row of search field and three buttons did not fit, so «Σκοτεινό θέμα» was cut and every tab scrolled sideways (the row now wraps: the button drops to a second line, also at 390 px, where the row was 16 px too wide and touched the edge). Checked in pictures at 320, 360, 390, 430 and 700 px.
+- Left open (`TODO.md`): two lab controls of the Tractatus page are wider than a narrow phone.
+
+Built and checked (`tools/build_all.py --check` exits 0); `tools/check_page.py` reports no fault for `essay.html` and `index.html`, and for `tractatus.html` only the two open lab faults at 320 px. One commit, not pushed.
+
 **Session of 2026-12-09, close: house-keeping (owner).**
 
 - The owner's two working files at the root (`2 more optional aspects about AI.md`, `Language, Logic, and Machines – Final Editing Note.md`) moved to the Windows Recycle Bin; neither was ever committed.

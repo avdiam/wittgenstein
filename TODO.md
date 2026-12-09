@@ -12,10 +12,12 @@ item is finished, move it to `DONE.md` with the date.
   the owner's word: Wiener and cybernetics, with the FBI warning and the
   Microsoft post (ledger, V1–V9); the Greek read for natural phrasing
   (V10–V13); nine topics from a discussion with Gemini Carbon (V14–V22);
-  and the house-keeping of the same day.
+  the house-keeping of the same day; and the page check of that night
+  (`tools/check_page.py`, and two fixes to the Tractatus page on phones).
 - Next session: the owner to read the whole essay on the page, then the
-  push. The changes of 7, 8 and 9 December are spread over the whole text,
-  and the page was not looked at in a browser on 8 or 9 December. After
+  push. The changes of 7, 8 and 9 December are spread over the whole text;
+  the page was checked with `tools/check_page.py` on 9 December and no
+  fault was found (`DONE.md`), which does not replace the reading. After
   that: the open checks below, the Medium series (`Publishing phase/`,
   local only), or choice C (the *Investigations* part) under «Next session».
 - The Riemann status was read at the source on 9 December 2026 (ledger,
@@ -130,6 +132,17 @@ pushed on 2026-11-24.
    2026-11-22 (`DONE.md`; ledger, Φ4–Φ10). Still open: Hacker's article
    of 2015 and Engelmann's memoir, read only through her
    (`CROSSCHECK_PLAN.md`).
+9. **Narrow phones** (found by `tools/check_page.py` on 2026-12-09; the
+   header and the KaTeX overflow were fixed that day, `DONE.md`). Still
+   open, both older than that session: in «Οπτικά μοντέλα» the Paris
+   model (`#parisSvgContainer` and the text above it) is 345 px wide,
+   so that tab scrolls sideways on screens up to about 375 px; in
+   «Δενδροειδής μορφή» the trunk filter (`#treeRootFilter`) is 309 px
+   wide, so that tab scrolls sideways up to about 340 px. Both need a
+   look at the lab layout in `tools/tractatus/`. To see them:
+   `python tools/check_page.py tractatus.html --widths 320,360,375`.
+   For the owner, on a real phone: the header of the Tractatus page,
+   where «Σκοτεινό θέμα» now drops to a second row on narrow screens.
 
 ## Next session
 

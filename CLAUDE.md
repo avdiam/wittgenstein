@@ -131,6 +131,16 @@ computer, and it is never published.
 
 ## Verification tools
 
+- `python tools/check_page.py` is the visual check of the three pages in
+  `docs/`; run it after a round of edits and before a push. It checks the
+  HTML (anchors, ids, image files, Markdown markers left in the text,
+  quotation marks and brackets that do not close) and then, in headless
+  Chrome, every tab at 320, 390, 820 and 1280 px for content wider than the
+  screen, images that did not load and figures without a size. Exit 0 means
+  no fault. `--shot "essay.html; tab=timeline; text=1948; w=390; dark"`
+  writes a picture of one place: look at pictures only for what changed. It
+  cannot see hyphenation, smooth scrolling, or the highlight of the section
+  being read, and says nothing about the wording.
 - Pages in a background Chrome window may not produce frames for screenshots.
   Headless Chrome (`chrome --headless=new --screenshot=... --window-size=W,H URL`)
   works; check widths under about 500 px inside an `iframe`, since Chrome

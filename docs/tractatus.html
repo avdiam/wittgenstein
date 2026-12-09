@@ -337,8 +337,10 @@ a { color: var(--primary); }
 }
 @media (max-width: 680px) {
   .hdr-title-sub { display: none; }
-  .hdr-tools { order: 2; flex-basis: 100%; padding-top: 0; }
-  .hdr-search { flex: 1 1 auto; min-width: 7rem; }
+  /* The row wraps on phones narrower than about 390px, where the search
+     field and the three buttons do not fit side by side. */
+  .hdr-tools { order: 2; flex-basis: 100%; padding-top: 0; flex-wrap: wrap; min-width: 0; }
+  .hdr-search { flex: 1 1 7rem; min-width: 7rem; }
   .hdr-search input { width: 100%; padding-right: 1.6rem; }
   .hdr-kbd { display: none; }
 }
@@ -441,7 +443,10 @@ mark.search-hit.search-hit-active {
 
 .tex-display { display: block; overflow-x: auto; overflow-y: hidden; margin: 0.95rem 0; text-align: center; }
 .tex:not(.tex-done) { font-family: var(--font-mono); font-size: 0.85em; }
-.katex { font-size: 1.04em; }
+/* position: KaTeX hides its MathML copy with position: absolute; without a
+   positioned parent it escapes a table that scrolls in its frame and makes
+   the whole page scroll sideways on a phone. */
+.katex { font-size: 1.04em; position: relative; }
 
 /* Highlight pulse when deep-linking */
 .is-highlighted {
