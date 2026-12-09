@@ -9,6 +9,17 @@ Noted by the owner on 2026-11-14. Items 1, 2 and 3 were done on 2026-11-14 and
 reviewed by the owner on 2026-11-15 (site on a phone, in Firefox and in Word);
 the two readings that were open were confirmed by the owner on 2026-11-14.
 
+**Session of 2026-12-09, night, later: five points of wording from Gemini.**
+
+The owner pasted five small points from a last reading of the essay by Gemini and asked whether they hold (ledger, V23). All five hold as observations; four were taken, each as exact wording, and one was left by the owner.
+
+- §15: «συνεργάτης του Turing στο Bletchley Park» for Good, where «του» pointed to Samuel; and «η θέση της Lovelace (ενότητες 4 και 10)», since her sentence is quoted in §4.
+- §2: «Ο Viète ανέφερε επίσης τα σύμβολα + και −…», where the subject read as Descartes («επίσης», because the sentence has «ακόμη» again further on); and «…το 1673· μελέτησε επίσης τη γραφή…» for Leibniz.
+- Glossary, «Πληρότητα και μη πληρότητα»: «ό,τι κι αν σημαίνουν οι όροι της» added, as in §7; without it «ισχύει πάντοτε» could be read as «είναι αληθής», against the sentence before it.
+- §6, «μαθητής» three times: left as it is (owner). The third use is Russell's own phrase.
+
+No fact changed, and neither end of the essay. Built and checked (`tools/build_all.py --check` exits 0; `tools/check_page.py essay.html` finds no fault); one commit, not pushed.
+
 **Session of 2026-12-09, night: the essay page looked at; a tool for the page check.**
 
 The owner chose the visual check of `docs/essay.html`, which had not been looked at since 7 December (`14a2e37`). What had changed since then is text only: paragraphs across the whole essay, the new subsection «Μορφή ή νόημα;» in §12, rows of the timeline, entries of the glossary and of the sources. The pictures and the builder were not touched.

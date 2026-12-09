@@ -13,7 +13,8 @@ item is finished, move it to `DONE.md` with the date.
   Microsoft post (ledger, V1–V9); the Greek read for natural phrasing
   (V10–V13); nine topics from a discussion with Gemini Carbon (V14–V22);
   the house-keeping of the same day; and the page check of that night
-  (`tools/check_page.py`, and two fixes to the Tractatus page on phones).
+  (`tools/check_page.py`, and two fixes to the Tractatus page on phones),
+  with four points of wording after it (V23).
 - Next session: the owner to read the whole essay on the page, then the
   push. The changes of 7, 8 and 9 December are spread over the whole text;
   the page was checked with `tools/check_page.py` on 9 December and no
