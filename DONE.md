@@ -9,6 +9,22 @@ Noted by the owner on 2026-11-14. Items 1, 2 and 3 were done on 2026-11-14 and
 reviewed by the owner on 2026-11-15 (site on a phone, in Firefox and in Word);
 the two readings that were open were confirmed by the owner on 2026-11-14.
 
+**Session of 2026-12-09, late night, later: the written reasoning of models and «neuralese» (essay, §15).**
+
+The owner asked whether the essay should mention «neuralese», a word in Brad Smith's post of 8 December. The whole main text of the essay was read first, then the sources (ledger, V24–V30). One paragraph was added at the end of «Η αυτοβελτίωση: ποιος ελέγχει;», after the sentence that people can check machines only where their work leaves something checkable:
+
+- The models that reason step by step write their steps in ordinary language, as a pupil writes the working in an exam, and whoever supervises them can read how they reached the answer; researchers of competing companies and of independent institutes called this in 2025 a «νέα και εύθραυστη ευκαιρία».
+- Three reasons why it is fragile: the written steps do not always say what decided the answer; stronger models need to write less (GPT-6 Astra, about forty minutes of a good pupil's work done without any written working, against six at most before it); and models are being tried that pass numbers, not words, from one step to the next, a «language» that was named *neuralese*.
+- Where the loss counts: little in mathematics, where the result is checked however it was found; much more where the result has no verifier.
+
+The wording is the owner's, after a first draft; three points of it were set against the sources, and for the first reason the owner chose «στις περισσότερες περιπτώσεις» over two figures. With it: a glossary entry, «Συλλογισμός βήμα προς βήμα (*chain of thought*) και *neuralese*», and five entries in the sources list (Andreas et al. 2017, Hao et al. 2024, Chen et al. 2025, Korbak et al. 2025, the UK AI Security Institute's page of 2 December 2026).
+
+- Smith's post is not cited for the word: it gives it without a source or a definition, for agents that talk to each other, and ties no proposal to it.
+- Not taken: the agents' own shorthand (a start-up's study, read through Euronews only); a comparison with the private language of the *Investigations*, which does not hold.
+- The introduction and the epilogue did not change: the paragraph is a case of the independent check they already name. The dated line of §15 already read 9 December 2026.
+
+Built and checked (`tools/build_all.py --check` exits 0; `tools/check_page.py` finds no fault in any of the three pages at 320, 390, 820 and 1280 px). One commit, not pushed.
+
 **Session of 2026-12-09, late night: the lab widths of the Tractatus page on narrow phones.**
 
 The owner chose point 9 of the Tractatus follow-ups. Before, `python tools/check_page.py tractatus.html --widths 320,360,375` reported 14 faults; after, none. Everything is in `tools/tractatus/styles.css`; no text changed.

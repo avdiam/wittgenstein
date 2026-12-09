@@ -6,9 +6,11 @@ item is finished, move it to `DONE.md` with the date.
 
 ## Status
 
-- As of the session of 2026-12-09, late night. **Not pushed:** one
-  commit after the push, the lab widths of the Tractatus page on narrow
-  phones (`tools/tractatus/styles.css`; `DONE.md`). The essay has
+- As of the session of 2026-12-09, late night. **Not pushed:** two
+  commits after the push: the lab widths of the Tractatus page on narrow
+  phones (`tools/tractatus/styles.css`; `DONE.md`), and a paragraph in
+  §15 of the essay on the written reasoning of models and «neuralese»
+  (ledger, V24–V30; `DONE.md`). The essay has
   sixteen sections and is built and checked (`tools/build_all.py --check`
   exits 0). **Pushed on 2026-12-09** (owner): every commit since `de184e8`,
   all of 9 December: Wiener and cybernetics, with the FBI warning and the
