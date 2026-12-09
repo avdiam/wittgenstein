@@ -9,6 +9,10 @@ Noted by the owner on 2026-11-14. Items 1, 2 and 3 were done on 2026-11-14 and
 reviewed by the owner on 2026-11-15 (site on a phone, in Firefox and in Word);
 the two readings that were open were confirmed by the owner on 2026-11-14.
 
+**Session of 2026-12-09, late night, close: pushed (owner).**
+
+On the owner's word the two commits made after the day's earlier push were pushed to `main`, this record with them: the lab widths of the Tractatus page (`15439aa`) and the paragraph of §15 on the written reasoning of models and «neuralese» (`3da7b68`). Before the push `tools/build_all.py --check` exits 0 and `tools/check_page.py` finds no fault in any of the three pages. The glossary entry «Συλλογισμός βήμα προς βήμα (*chain of thought*) και *neuralese*» was shown to the owner in the report before the push; the owner had not yet read the new paragraph, or the whole essay, on the page.
+
 **Session of 2026-12-09, late night, later: the written reasoning of models and «neuralese» (essay, §15).**
 
 The owner asked whether the essay should mention «neuralese», a word in Brad Smith's post of 8 December. The whole main text of the essay was read first, then the sources (ledger, V24–V30). One paragraph was added at the end of «Η αυτοβελτίωση: ποιος ελέγχει;», after the sentence that people can check machines only where their work leaves something checkable:

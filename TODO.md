@@ -6,22 +6,25 @@ item is finished, move it to `DONE.md` with the date.
 
 ## Status
 
-- As of the session of 2026-12-09, late night. **Not pushed:** two
-  commits after the push: the lab widths of the Tractatus page on narrow
-  phones (`tools/tractatus/styles.css`; `DONE.md`), and a paragraph in
-  §15 of the essay on the written reasoning of models and «neuralese»
-  (ledger, V24–V30; `DONE.md`). The essay has
+- As of the close of the session of 2026-12-09, late night. Nothing waits
+  for a push. The essay has
   sixteen sections and is built and checked (`tools/build_all.py --check`
-  exits 0). **Pushed on 2026-12-09** (owner): every commit since `de184e8`,
+  exits 0). **Pushed on 2026-12-09** (owner), in two pushes: every commit
+  since `de184e8`,
   all of 9 December: Wiener and cybernetics, with the FBI warning and the
   Microsoft post (ledger, V1–V9); the Greek read for natural phrasing
   (V10–V13); nine topics from a discussion with Gemini Carbon (V14–V22);
   the house-keeping; the page check (`tools/check_page.py`, and two fixes
-  to the Tractatus page on phones); four points of wording (V23).
+  to the Tractatus page on phones); four points of wording (V23); then,
+  late at night, the lab widths of the Tractatus page on narrow phones
+  (`tools/tractatus/styles.css`) and a paragraph in §15 of the essay on
+  the written reasoning of models and «neuralese» (V24–V30).
 - Next session: the owner has not yet read the whole essay on the page
   since the changes of 7, 8 and 9 December, which are spread over the
   whole text; the page check of 9 December found no fault (`DONE.md`),
-  which does not replace the reading. Also for the owner, on a phone: the
+  which does not replace the reading. The paragraph of §15 on the written
+  reasoning of models, and its glossary entry, are among what is unread
+  on the page. Also for the owner, on a phone: the
   header and the two labs of the Tractatus page (follow-ups, point 9).
   Then: the open checks below, the Medium series
   (`Publishing phase/`, local only), or choice C (the *Investigations*
