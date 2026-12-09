@@ -448,8 +448,9 @@ item is finished, move it to `DONE.md` with the date.
   owner, topic by topic (details in `DONE.md`; ledger, L1–L19). About
   1,070 words added and nothing cut: the note's rule of no growth was set
   aside (owner). Built, checked, committed and, at the owner's word,
-  **pushed on 2026-12-08**. The note itself stays untracked at the root;
-  nothing more is owed to it. Next session: the owner to read the changed
+  **pushed on 2026-12-08**. Nothing more is owed to the note itself, which
+  was moved to the Windows Recycle Bin on 2026-12-09 (owner; it was never
+  committed). Next session: the owner to read the changed
   passages on the live page (the introduction; §1 «λόγος»; §3 Wolpert;
   §5 and §8, classical logic, Rice, the paraconsistent logics; §12, Turing
   and «Μορφή ή νόημα;»; §13, the opening and Valiant; §14, Taylor, the
@@ -465,8 +466,9 @@ item is finished, move it to `DONE.md` with the date.
   Samuel's reply, the FBI's warning of 5 December with the Microsoft post
   of 8 December, and Plato's helmsman, in §15. About 410 words added.
   Built, checked and committed; **not pushed**: the push waits for the
-  owner's word. The file stays untracked at the root; nothing more is owed
-  to it. Next session: the owner to read the new passages on the page (§12
+  owner's word. Nothing more is owed to the file, which was moved to the
+  Windows Recycle Bin the same day (owner; it was never committed). Next
+  session: the owner to read the new passages on the page (§12
   after the perceptron; §15, the first paragraph of «Η αυτοβελτίωση», the
   new paragraph of «Οι αποφάσεις» and the sentence on Plato), then the
   push. The page was not looked at in a browser. What was not read is in
