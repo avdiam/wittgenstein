@@ -8,6 +8,17 @@ Noted by the owner on 2026-11-14. Items 1, 2 and 3 were done on 2026-11-14 and
 reviewed by the owner on 2026-11-15 (site on a phone, in Firefox and in Word);
 the two readings that were open were confirmed by the owner on 2026-11-14.
 
+**Session of 2026-12-09, later: the Greek of the essay.**
+
+The owner pasted a review of the essay's Greek, with about thirty rewordings by line (its author not stated; the text is not in the repository). Each was read against the present text and the records and put to the owner in three batches, with the wording to go in; the owner took every batch as put (ledger, V10–V13).
+
+- Slips and ambiguities (eleven points): three faults of grammar (§2, §9, §11), a sentence without a main verb at the close of §15, and phrases that read two ways. A scripted scan found no other case of the same slips.
+- Phrases that read as translated (fifteen points changed, in several not as the review had it): among them «Χαλαρά μιλώντας», «κρίνεται διαφορετικά» in three notes, «κάνει αργία» and «μάγευση» of the *Investigations*, «με όλα τα άλλα ίσα». Kept: «να κλειστεί ο συλλογισμός» at both ends, and «δεν μπορεί να πει… μόνο να τη δείξει» in the epilogue.
+- The voice: the four labels «του παρόντος δοκιμίου» of §14 and §15 now speak in the first person plural, like the rest; they still mark the essay's own steps.
+- The names: «William of Ockham» and «William of Moerbeke» in place of the mixed «William του…»; Galileo and Newton stay in Latin script (owner).
+
+No fact of the essay changed. The dated line of §14 set to 9 December 2026. Built and checked (`tools/build_all.py --check` exits 0); one commit, not pushed. The edit scripts of the session were kept in the session's scratch folder until the commit.
+
 **Session of 2026-12-09: Wiener and cybernetics; the automated attacks of 2026.**
 
 The owner's `2 more optional aspects about AI.md` (untracked: a pasted AI overview on Wiener and cybernetics, and a line on the ARTEX attacks and a Microsoft post of 8 December) was the starting point. The essay had no mention of Wiener. The facts were checked at the sources first, then four proposals were put in text order, each with the Greek draft, and the owner chose for each (ledger, V1–V9).

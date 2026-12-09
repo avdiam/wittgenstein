@@ -472,6 +472,12 @@ item is finished, move it to `DONE.md` with the date.
   push. The page was not looked at in a browser. What was not read is in
   `CROSSCHECK_PLAN.md` («From the additions of 2026-12-09»). Still open
   from before: the passages listed for 7 and 8 December above.
+  Later the same day: a pasted review of the essay's Greek taken through in
+  three batches, about thirty small rewordings (details in `DONE.md`;
+  ledger, V10–V13); no fact changed. Built, checked and committed; **not
+  pushed**: two commits of 9 December now wait for the owner's word. The
+  rewordings are spread over the whole text, so the owner's read of the
+  page before the push is of the whole essay.
 
 ## Next session: checks and source searches (from 2026-12-04)
 
