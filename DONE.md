@@ -9,6 +9,10 @@ Noted by the owner on 2026-11-14. Items 1, 2 and 3 were done on 2026-11-14 and
 reviewed by the owner on 2026-11-15 (site on a phone, in Firefox and in Word);
 the two readings that were open were confirmed by the owner on 2026-11-14.
 
+**Session of 2026-12-09, night, close: pushed (owner).**
+
+On the owner's word the eight commits since `de184e8` were pushed to `main`, this record among them, after a last build and both checks (`tools/build_all.py --check` exits 0; `tools/check_page.py` finds no fault in `essay.html` and `index.html`, and in `tractatus.html` only the two lab widths at 320 px that are open in `TODO.md`). The owner had not yet read the whole essay on the page.
+
 **Session of 2026-12-09, night, later: five points of wording from Gemini.**
 
 The owner pasted five small points from a last reading of the essay by Gemini and asked whether they hold (ledger, V23). All five hold as observations; four were taken, each as exact wording, and one was left by the owner.

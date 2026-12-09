@@ -6,21 +6,22 @@ item is finished, move it to `DONE.md` with the date.
 
 ## Status
 
-- As of the close of the session of 2026-12-09. The essay has sixteen
-  sections and is built and checked (`tools/build_all.py --check` exits 0).
-  **Not pushed:** every commit since `de184e8` (all of 9 December) waits for
-  the owner's word: Wiener and cybernetics, with the FBI warning and the
+- As of the close of the session of 2026-12-09, night. The essay has
+  sixteen sections and is built and checked (`tools/build_all.py --check`
+  exits 0). **Pushed on 2026-12-09** (owner): every commit since `de184e8`,
+  all of 9 December: Wiener and cybernetics, with the FBI warning and the
   Microsoft post (ledger, V1–V9); the Greek read for natural phrasing
   (V10–V13); nine topics from a discussion with Gemini Carbon (V14–V22);
-  the house-keeping of the same day; and the page check of that night
-  (`tools/check_page.py`, and two fixes to the Tractatus page on phones),
-  with four points of wording after it (V23).
-- Next session: the owner to read the whole essay on the page, then the
-  push. The changes of 7, 8 and 9 December are spread over the whole text;
-  the page was checked with `tools/check_page.py` on 9 December and no
-  fault was found (`DONE.md`), which does not replace the reading. After
-  that: the open checks below, the Medium series (`Publishing phase/`,
-  local only), or choice C (the *Investigations* part) under «Next session».
+  the house-keeping; the page check (`tools/check_page.py`, and two fixes
+  to the Tractatus page on phones); four points of wording (V23).
+- Next session: the owner has not yet read the whole essay on the page
+  since the changes of 7, 8 and 9 December, which are spread over the
+  whole text; the page check of 9 December found no fault (`DONE.md`),
+  which does not replace the reading. Also for the owner, on a phone: the
+  header of the Tractatus page (follow-ups, point 9). Then: the open
+  checks below, the two lab widths of point 9, the Medium series
+  (`Publishing phase/`, local only), or choice C (the *Investigations*
+  part) under «Next session».
 - The Riemann status was read at the source on 9 December 2026 (ledger,
   V8); next at the first session of January 2027, or sooner if sections
   14–16 are revised (`CROSSCHECK_PLAN.md`).
