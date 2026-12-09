@@ -478,6 +478,14 @@ item is finished, move it to `DONE.md` with the date.
   pushed**: two commits of 9 December now wait for the owner's word. The
   rewordings are spread over the whole text, so the owner's read of the
   page before the push is of the whole essay.
+  In the evening: nine topics from the owner's discussion with Gemini
+  Carbon, an opinion on each and the owner's choice (details in `DONE.md`;
+  ledger, V14–V22): §6, §7, §8, §11, §12, the close of §14 with a new
+  paragraph on training and custom, the pace in §14 and §15, and the
+  epilogue's sentence on the two theorems. About 370 words added. Built,
+  checked and committed; **not pushed**: three commits of 9 December now
+  wait for the owner's word. Next session: the owner to read the whole
+  essay on the page, then the push.
 
 ## Next session: checks and source searches (from 2026-12-04)
 

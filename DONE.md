@@ -8,6 +8,18 @@ Noted by the owner on 2026-11-14. Items 1, 2 and 3 were done on 2026-11-14 and
 reviewed by the owner on 2026-11-15 (site on a phone, in Firefox and in Word);
 the two readings that were open were confirmed by the owner on 2026-11-14.
 
+**Session of 2026-12-09, evening: topics from the owner's discussion with Gemini Carbon.**
+
+The owner pasted nine topics, one at a time, and asked for an opinion on each (ledger, V14–V22). In most the observation was sound and the proposed wording was not taken; the owner chose among the options each time, and reworded two passages.
+
+- Structure: «Ο Turing στις παραδόσεις του Wittgenstein» stays in §8, with a clause in §7 on his later view of mathematics; a signpost in §12 for the second step back in time; in §11 the sentence on Anscombe cut, Winch and Marcuse kept, no closing recap.
+- The pace: the change from centuries to months is now said in §14, with its two causes, and §15 states Good's «έκρηξη νοημοσύνης» and measures it with the essay's own instrument, induction (the owner's idea; «συμβαίνει ήδη» and «αποδεικνύουν» are the owner's words).
+- The close of §14: a paragraph on training and custom (*Investigations* §§198, 202), which pays the promise made at the end of §12 and leaves the question open.
+- The epilogue: the two theorems dated («από τον έλεγχο του 2005»; «μόλις από τον Νοέμβριο του 2026, και η αποτίμησή του δεν έχει ολοκληρωθεί»).
+- Precision: §6, who extended the tautology answer to mathematics; §8, the sentence before the figure; §12, backpropagation told apart from the method of small steps.
+
+The main body grew by about 370 words. Both ends checked against each other: the introduction does not name the Riemann proof, and nothing it announces changed. Built and checked (`tools/build_all.py --check` exits 0); every changed passage read once more from a word diff; one commit, not pushed. The edit scripts of the session were kept in the session's scratch folder until the commit.
+
 **Session of 2026-12-09, later: the Greek of the essay.**
 
 The owner pasted a review of the essay's Greek, with about thirty rewordings by line (its author not stated; the text is not in the repository). Each was read against the present text and the records and put to the owner in three batches, with the wording to go in; the owner took every batch as put (ledger, V10–V13).
