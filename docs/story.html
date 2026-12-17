@@ -1,0 +1,3083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Language, Logic, and Machines — Visual Story (Acts I–II Prototype)</title>
+<meta name="description" content="Procedural 2D animated visual narrative of Language, Logic, and Machines (Acts I–II prototype).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&display=swap" rel="stylesheet">
+<script>
+  (function () {
+    var params = new URLSearchParams(window.location.search);
+    var tParam = params.get('theme');
+    var mode = null;
+    try { mode = localStorage.getItem('hw-tlp-theme'); } catch (e) {}
+    if (tParam === 'dark' || (!tParam && mode === 'dark')) {
+      document.documentElement.classList.add('dark');
+    } else if (tParam === 'light') {
+      document.documentElement.classList.remove('dark');
+    }
+  })();
+</script>
+<style>
+  /* Shared design tokens with docs/index.html, docs/essay.html and docs/tractatus.html */
+  :root {
+    --background: #eff1ee;
+    --content: #fbfbf9;
+    --card: #fbfbf9;
+    --border: #cdd3cd;
+    --border-soft: #e0e4df;
+    --foreground: #1c2022;
+    --muted-foreground: #57605d;
+    --primary: #1e5c4e;
+    --primary-foreground: #ffffff;
+    --primary-soft: rgba(30, 92, 78, 0.09);
+    --primary-mid: rgba(30, 92, 78, 0.24);
+    --secondary: #eceeea;
+    --mark: #91590a;
+    --mark-soft: rgba(184, 128, 30, 0.13);
+    --mark-mid: rgba(184, 128, 30, 0.30);
+    --radius: 6px;
+    --font-sans: 'Commissioner', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+    --font-serif: 'Literata', 'Palatino Linotype', Georgia, 'Times New Roman', serif;
+    --font-mono: 'JetBrains Mono', Consolas, ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  html.dark {
+    --background: #131618;
+    --content: #1a1e20;
+    --card: #1a1e20;
+    --border: #333a3d;
+    --border-soft: #262c2f;
+    --foreground: #e3e6e2;
+    --muted-foreground: #9aa4a2;
+    --primary: #86cdb5;
+    --primary-foreground: #0f1d19;
+    --primary-soft: rgba(134, 205, 181, 0.12);
+    --primary-mid: rgba(134, 205, 181, 0.28);
+    --secondary: #23282b;
+    --mark: #e2b45e;
+    --mark-soft: rgba(226, 180, 94, 0.12);
+    --mark-mid: rgba(226, 180, 94, 0.30);
+  }
+
+  * { box-sizing: border-box; }
+  html { font-family: var(--font-sans); }
+  body {
+    margin: 0;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  a { color: var(--primary); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+  /* Header */
+  header.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: var(--content);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 0.65rem 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem 1rem;
+  }
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+  .brand-home {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--foreground);
+  }
+  .brand-home:hover { color: var(--primary); text-decoration: none; }
+  .brand-sep { color: var(--border); }
+  .brand-sub {
+    font-size: 0.85rem;
+    color: var(--muted-foreground);
+  }
+  .badge {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.03em;
+    padding: 0.15rem 0.45rem;
+    border-radius: 3px;
+    background: var(--mark-soft);
+    color: var(--mark);
+    border: 1px solid var(--mark-mid);
+  }
+  .hdr-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .btn-hdr {
+    font: inherit;
+    font-size: 0.8rem;
+    color: var(--muted-foreground);
+    background: transparent;
+    border: 1px solid var(--border-soft);
+    border-radius: 4px;
+    padding: 0.32rem 0.6rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+  }
+  .btn-hdr:hover {
+    color: var(--foreground);
+    border-color: var(--border);
+    background: var(--secondary);
+    text-decoration: none;
+  }
+  .btn-hdr.active {
+    color: var(--primary);
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+
+  /* Main layout */
+  main {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 1.35rem 1rem 3rem;
+  }
+
+  /* Cinema Stage */
+  .stage-card {
+    background: var(--content);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 2px 14px rgba(0, 0, 0, 0.04);
+  }
+  html.dark .stage-card {
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.32);
+  }
+
+  .canvas-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: var(--content);
+    overflow: hidden;
+    user-select: none;
+    cursor: pointer;
+  }
+  canvas#stage {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Subtle center play overlay when paused at t=0 */
+  .play-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding: 1.25rem;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+  .play-overlay.hidden { opacity: 0; }
+  .play-pill {
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    background: var(--primary);
+    color: var(--primary-foreground);
+    border: none;
+    border-radius: 999px;
+    padding: 0.55rem 1.1rem;
+    font-family: var(--font-sans);
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+    transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+  .play-pill:hover { transform: translateY(-1px); }
+
+  /* Caption bar below canvas */
+  .caption-bar {
+    border-top: 1px solid var(--border-soft);
+    background: var(--content);
+    padding: 1rem 1.35rem;
+    min-height: 5.1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.3rem;
+  }
+  .caption-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: 0.76rem;
+    color: var(--muted-foreground);
+    font-family: var(--font-mono);
+    letter-spacing: 0.02em;
+  }
+  .caption-act {
+    color: var(--primary);
+    font-weight: 600;
+  }
+  .caption-text {
+    font-family: var(--font-serif);
+    font-size: clamp(0.98rem, 1.5vw, 1.12rem);
+    line-height: 1.55;
+    color: var(--foreground);
+    margin: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  /* Controls bar */
+  .controls {
+    border-top: 1px solid var(--border-soft);
+    background: var(--secondary);
+    padding: 0.75rem 1.1rem 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  /* Scrubber */
+  .timeline-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .time-label {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--muted-foreground);
+    min-width: 3.1rem;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .scrubber {
+    position: relative;
+    flex: 1;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    touch-action: none;
+  }
+  .scrubber-track {
+    position: relative;
+    width: 100%;
+    height: 5px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: visible;
+  }
+  .scrubber-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    background: var(--primary);
+    border-radius: 3px;
+    width: 0%;
+  }
+  .scrubber-tick {
+    position: absolute;
+    top: -3px;
+    width: 1.5px;
+    height: 11px;
+    background: var(--content);
+    opacity: 0.85;
+    pointer-events: none;
+  }
+  .scrubber-tick.act-split {
+    top: -5px;
+    width: 2px;
+    height: 15px;
+    background: var(--mark);
+    opacity: 1;
+  }
+  .scrubber-thumb {
+    position: absolute;
+    top: 50%;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--primary);
+    border: 2px solid var(--content);
+    transform: translate(-50%, -50%);
+    left: 0%;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+    pointer-events: none;
+  }
+
+  /* Transport buttons */
+  .transport-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 0.85rem;
+  }
+  .transport-left, .transport-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .ctrl-btn {
+    font: inherit;
+    font-size: 0.8rem;
+    color: var(--foreground);
+    background: var(--content);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.35rem 0.65rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+  }
+  .ctrl-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .ctrl-btn.primary {
+    background: var(--primary);
+    color: var(--primary-foreground);
+    border-color: var(--primary);
+    font-weight: 600;
+    min-width: 5.5rem;
+    justify-content: center;
+  }
+  .ctrl-btn.primary:hover {
+    opacity: 0.92;
+    color: var(--primary-foreground);
+  }
+  .act-jump {
+    font-size: 0.78rem;
+    padding: 0.3rem 0.6rem;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    background: var(--content);
+    color: var(--muted-foreground);
+    cursor: pointer;
+    font-family: var(--font-sans);
+  }
+  .act-jump:hover {
+    color: var(--foreground);
+    border-color: var(--primary);
+  }
+  .act-jump.current {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  /* Storyboard section below player */
+  .storyboard {
+    margin-top: 2rem;
+  }
+  .storyboard-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin-bottom: 1rem;
+  }
+  .storyboard h2 {
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    font-weight: 600;
+    margin: 0;
+  }
+  .storyboard-sub {
+    font-size: 0.86rem;
+    color: var(--muted-foreground);
+    margin: 0;
+  }
+  .acts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(17.5rem, 1fr));
+    gap: 0.85rem;
+  }
+  .act-card {
+    background: var(--content);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.95rem 1.05rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .act-card.playable {
+    cursor: pointer;
+    border-color: var(--primary-mid);
+  }
+  .act-card.playable:hover, .act-card.active {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+  .act-card.planned {
+    border-style: dashed;
+    background: transparent;
+    opacity: 0.82;
+  }
+  .act-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+  }
+  .act-num { color: var(--primary); font-weight: 600; }
+  .act-card.planned .act-num { color: var(--muted-foreground); }
+  .act-era { color: var(--muted-foreground); }
+  .act-title {
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0.1rem 0 0;
+    color: var(--foreground);
+  }
+  .act-desc {
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--muted-foreground);
+    margin: 0;
+  }
+  .act-status {
+    margin-top: auto;
+    padding-top: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--primary);
+  }
+  .act-card.planned .act-status { color: var(--muted-foreground); }
+
+  .shortcuts {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-soft);
+    font-size: 0.8rem;
+    color: var(--muted-foreground);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1.2rem;
+  }
+  kbd {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    padding: 0.08rem 0.35rem;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    background: var(--content);
+    color: var(--foreground);
+  }
+
+  /* Export mode (pure 16:9 canvas for frame capture) */
+  body.export-mode {
+    background: var(--content);
+    overflow: hidden;
+  }
+  body.export-mode header.topbar,
+  body.export-mode .caption-bar,
+  body.export-mode .controls,
+  body.export-mode .play-overlay,
+  body.export-mode .storyboard,
+  body.export-mode .shortcuts {
+    display: none !important;
+  }
+  body.export-mode main {
+    max-width: none;
+    padding: 0;
+    margin: 0;
+  }
+  body.export-mode .stage-card {
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  body.export-mode .canvas-wrap {
+    width: 100vw;
+    height: 100vh;
+    aspect-ratio: auto;
+  }
+
+  @media (max-width: 600px) {
+    .caption-bar { padding: 0.85rem 1rem; min-height: 5.8rem; }
+    .controls { padding: 0.65rem 0.85rem; }
+    .topbar-inner { padding: 0.55rem 0.85rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <a class="brand-home" href="index.html" id="brandHome">Wittgenstein</a>
+      <span class="brand-sep" aria-hidden="true">/</span>
+      <span class="brand-sub" id="brandSub">Visual Story</span>
+      <span class="badge" id="protoBadge">ACTS I–II PROTOTYPE</span>
+    </div>
+    <div class="hdr-actions">
+      <a class="btn-hdr" id="essayLink" href="essay-en.html">Read essay</a>
+      <button type="button" class="btn-hdr" id="langBtn" aria-label="Switch language">EL</button>
+      <button type="button" class="btn-hdr" id="soundBtn" aria-pressed="false">Sound: Off</button>
+      <button type="button" class="btn-hdr" id="themeBtn">Dark theme</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="stage-card" aria-label="Animated story player">
+    <div class="canvas-wrap" id="canvasWrap">
+      <canvas id="stage" width="1280" height="720"></canvas>
+      <div class="play-overlay" id="playOverlay">
+        <button type="button" class="play-pill" id="overlayPlayBtn">
+          <span aria-hidden="true">▶</span>
+          <span id="overlayPlayLabel">Play Acts I–II</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="caption-bar" aria-live="polite">
+      <div class="caption-meta">
+        <span class="caption-act" id="captionAct">ACT I · THE DREAM OF CALCULATION</span>
+        <span id="captionBeat">Beat 1 / 10</span>
+      </div>
+      <p class="caption-text" id="captionText"></p>
+    </div>
+
+    <div class="controls">
+      <div class="timeline-row">
+        <span class="time-label" id="timeCur">0:00</span>
+        <div class="scrubber" id="scrubber" role="slider" tabindex="0" aria-label="Animation timeline" aria-valuemin="0" aria-valuemax="80" aria-valuenow="0">
+          <div class="scrubber-track" id="scrubberTrack">
+            <div class="scrubber-fill" id="scrubberFill"></div>
+            <div class="scrubber-thumb" id="scrubberThumb"></div>
+          </div>
+        </div>
+        <span class="time-label" id="timeDur">1:20</span>
+      </div>
+
+      <div class="transport-row">
+        <div class="transport-left">
+          <button type="button" class="ctrl-btn primary" id="playBtn">▶ Play</button>
+          <button type="button" class="ctrl-btn" id="prevBeatBtn" title="Previous beat (Left arrow)">‹ Beat</button>
+          <button type="button" class="ctrl-btn" id="nextBeatBtn" title="Next beat (Right arrow)">Beat ›</button>
+          <button type="button" class="ctrl-btn" id="restartBtn" title="Restart (R)">↺</button>
+          <button type="button" class="ctrl-btn" id="speedBtn" title="Playback speed">1×</button>
+        </div>
+        <div class="transport-right">
+          <button type="button" class="act-jump current" id="jumpAct1" data-t="0">I · Calculation</button>
+          <button type="button" class="act-jump" id="jumpAct2" data-t="38">II · The Letter</button>
+          <button type="button" class="ctrl-btn" id="fsBtn" title="Fullscreen (F)">⛶</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="storyboard" aria-labelledby="sbHeading">
+    <div class="storyboard-head">
+      <h2 id="sbHeading">Full 9-Act Storyboard</h2>
+      <p class="storyboard-sub" id="sbSub">Acts I–II are playable above; Acts III–IX complete the essay's arc from the Tractatus to the independent checker.</p>
+    </div>
+    <div class="acts-grid" id="actsGrid"></div>
+  </section>
+
+  <div class="shortcuts" id="shortcutsBar">
+    <span id="shortcutsText"></span>
+    <span id="exportHint"></span>
+  </div>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ==========================================================================
+     1. CONFIGURATION, BILINGUAL COPY & 9-ACT STORYBOARD
+     ========================================================================== */
+
+  var TOTAL_DURATION = 80.0;
+  var ACT2_START = 38.0;
+
+  var UI_TEXT = {
+    en: {
+      docTitle: 'Language, Logic, and Machines — Visual Story (Acts I–II Prototype)',
+      brandSub: 'Visual Story',
+      protoBadge: 'ACTS I–II PROTOTYPE',
+      essayLink: 'Read essay',
+      essayHref: 'essay-en.html',
+      langSwitch: 'EL',
+      soundOn: 'Sound: On',
+      soundOff: 'Sound: Off',
+      themeDark: 'Dark theme',
+      themeLight: 'Light theme',
+      play: '▶ Play',
+      pause: '❚❚ Pause',
+      overlayPlay: 'Play Acts I–II',
+      overlayResume: 'Resume',
+      overlayReplay: 'Replay Acts I–II',
+      prevBeat: '‹ Beat',
+      nextBeat: 'Beat ›',
+      jump1: 'I · Calculation',
+      jump2: 'II · The Letter',
+      beatWord: 'Beat',
+      sbHeading: 'Full 9-Act Storyboard',
+      sbSub: 'Acts I–II are playable above; Acts III–IX complete the arc from the Tractatus to the independent checker.',
+      statusLive: 'Playable prototype — click to jump',
+      statusPlanned: 'Planned next',
+      shortcuts: 'Shortcuts: <kbd>Space</kbd> play/pause · <kbd>←</kbd>/<kbd>→</kbd> step beats · <kbd>R</kbd> restart · <kbd>M</kbd> sound · <kbd>F</kbd> fullscreen',
+      exportHint: 'Deterministic clock: window.__STORY__.seek(t) for 60fps MP4 capture'
+    },
+    el: {
+      docTitle: 'Γλώσσα, λογική και μηχανές — Οπτική αφήγηση (Πρότυπο Πράξεων Α΄–Β΄)',
+      brandSub: 'Οπτική αφήγηση',
+      protoBadge: 'ΠΡΟΤΥΠΟ ΠΡΑΞΕΩΝ Α΄–Β΄',
+      essayLink: 'Ανάγνωση δοκιμίου',
+      essayHref: 'essay.html',
+      langSwitch: 'EN',
+      soundOn: 'Ήχος: Ναι',
+      soundOff: 'Ήχος: Όχι',
+      themeDark: 'Σκοτεινό θέμα',
+      themeLight: 'Φωτεινό θέμα',
+      play: '▶ Αναπαραγωγή',
+      pause: '❚❚ Παύση',
+      overlayPlay: 'Αναπαραγωγή Πράξεων Α΄–Β΄',
+      overlayResume: 'Συνέχεια',
+      overlayReplay: 'Επανάληψη',
+      prevBeat: '‹ Βήμα',
+      nextBeat: 'Βήμα ›',
+      jump1: 'Α΄ · Υπολογισμός',
+      jump2: 'Β΄ · Το γράμμα',
+      beatWord: 'Βήμα',
+      sbHeading: 'Σχέδιο 9 πράξεων',
+      sbSub: 'Οι Πράξεις Α΄–Β΄ παίζουν παραπάνω· οι Πράξεις Γ΄–Θ΄ ολοκληρώνουν το τόξο από το Tractatus ως τον ανεξάρτητο ελεγκτή.',
+      statusLive: 'Ενεργό πρότυπο — πατήστε για μετάβαση',
+      statusPlanned: 'Προγραμματισμένο',
+      shortcuts: 'Συντομεύσεις: <kbd>Space</kbd> αναπαραγωγή/παύση · <kbd>←</kbd>/<kbd>→</kbd> βήματα · <kbd>R</kbd> αρχή · <kbd>M</kbd> ήχος · <kbd>F</kbd> πλήρης οθόνη',
+      exportHint: 'Ντετερμινιστικό ρολόι: window.__STORY__.seek(t) για εξαγωγή MP4 στα 60fps'
+    }
+  };
+
+  var BEATS = [
+    {
+      act: 1, start: 0.0, end: 5.5, yearStart: 1666, yearEnd: 1666,
+      actLabel: { en: 'ACT I · THE DREAM OF CALCULATION', el: 'ΠΡΑΞΗ Α΄ · ΤΟ ΟΝΕΙΡΟ ΤΟΥ ΥΠΟΛΟΓΙΣΜΟΥ' },
+      caption: {
+        en: 'Behind modern machines lies a long question: can reasoning be written as rules applied mechanically?',
+        el: 'Πίσω από τις σημερινές μηχανές βρίσκεται ένα μακρύ ερώτημα: μπορεί ο συλλογισμός να γραφτεί ως κανόνες που εφαρμόζονται μηχανικά;'
+      }
+    },
+    {
+      act: 1, start: 5.5, end: 14.5, yearStart: -350, yearEnd: -250,
+      actLabel: { en: 'ACT I · THE DREAM OF CALCULATION', el: 'ΠΡΑΞΗ Α΄ · ΤΟ ΟΝΕΙΡΟ ΤΟΥ ΥΠΟΛΟΓΙΣΜΟΥ' },
+      caption: {
+        en: 'Aristotle put letters (A, B, C) in place of words: a valid conclusion depends on form, not subject matter. Separately, the Stoics studied whole propositions.',
+        el: 'Ο Αριστοτέλης έβαλε γράμματα (Α, Β, Γ) στη θέση των λέξεων: το ορθό συμπέρασμα εξαρτάται από τη μορφή, όχι από το θέμα. Χωριστά, οι Στωικοί μελέτησαν ολόκληρες προτάσεις.'
+      }
+    },
+    {
+      act: 1, start: 14.5, end: 21.5, yearStart: 1305, yearEnd: 1642,
+      actLabel: { en: 'ACT I · THE DREAM OF CALCULATION', el: 'ΠΡΑΞΗ Α΄ · ΤΟ ΟΝΕΙΡΟ ΤΟΥ ΥΠΟΛΟΓΙΣΜΟΥ' },
+      caption: {
+        en: 'Ramon Llull combined concepts on rotating circles; Blaise Pascal turned arithmetic into meshing toothed wheels.',
+        el: 'Ο Ramon Llull συνδύαζε έννοιες με περιστρεφόμενους κύκλους· ο Blaise Pascal μετέτρεψε την αριθμητική σε οδοντωτούς τροχούς.'
+      }
+    },
+    {
+      act: 1, start: 21.5, end: 31.0, yearStart: 1666, yearEnd: 1703,
+      actLabel: { en: 'ACT I · THE DREAM OF CALCULATION', el: 'ΠΡΑΞΗ Α΄ · ΤΟ ΟΝΕΙΡΟ ΤΟΥ ΥΠΟΛΟΓΙΣΜΟΥ' },
+      caption: {
+        en: 'Leibniz proposed a universal notation: assign prime numbers to simple concepts (2 × 3 = 6), check containment by division, and write all numbers with 0 and 1.',
+        el: 'Ο Leibniz πρότεινε μια καθολική γραφή: πρώτοι αριθμοί στις απλές έννοιες (2 × 3 = 6), έλεγχος με διαίρεση και γραφή κάθε αριθμού με 0 και 1.'
+      }
+    },
+    {
+      act: 1, start: 31.0, end: 38.0, yearStart: 1703, yearEnd: 1847,
+      actLabel: { en: 'ACT I · THE DREAM OF CALCULATION', el: 'ΠΡΑΞΗ Α΄ · ΤΟ ΟΝΕΙΡΟ ΤΟΥ ΥΠΟΛΟΓΙΣΜΟΥ' },
+      caption: {
+        en: 'A universal script, a calculus of reasoning, a calculating machine. Two centuries passed before logic took solid algebraic and formal shape.',
+        el: 'Μια καθολική γραφή, ένας λογισμός του συλλογισμού, μια υπολογιστική μηχανή. Πέρασαν δύο αιώνες ώσπου η λογική να πάρει στέρεη τυπική μορφή.'
+      }
+    },
+    {
+      act: 2, start: 38.0, end: 46.5, yearStart: 1847, yearEnd: 1854,
+      actLabel: { en: 'ACT II · THE EDIFICE AND THE LETTER', el: 'ΠΡΑΞΗ Β΄ · ΤΟ ΟΙΚΟΔΟΜΗΜΑ ΚΑΙ ΤΟ ΓΡΑΜΜΑ' },
+      caption: {
+        en: 'George Boole wrote logic as equations: x² = x is satisfied only by 0 and 1, and x(1 − x) = 0 turns non-contradiction into calculation.',
+        el: 'Ο George Boole έγραψε τη λογική με εξισώσεις: η x² = x ικανοποιείται μόνο από το 0 και το 1, και η x(1 − x) = 0 μετατρέπει τη μη αντίφαση σε υπολογισμό.'
+      }
+    },
+    {
+      act: 2, start: 46.5, end: 57.0, yearStart: 1879, yearEnd: 1893,
+      actLabel: { en: 'ACT II · THE EDIFICE AND THE LETTER', el: 'ΠΡΑΞΗ Β΄ · ΤΟ ΟΙΚΟΔΟΜΗΜΑ ΚΑΙ ΤΟ ΓΡΑΜΜΑ' },
+      caption: {
+        en: 'Gottlob Frege united both ancient traditions in a single notation and raised an edifice of arithmetic resting on explicit axioms — including Basic Law V.',
+        el: 'Ο Gottlob Frege ένωσε τις δύο αρχαίες παραδόσεις σε μία γραφή και ύψωσε το οικοδόμημα της αριθμητικής πάνω σε ρητά αξιώματα — ανάμεσά τους τον Βασικό Νόμο V.'
+      }
+    },
+    {
+      act: 2, start: 57.0, end: 64.0, yearStart: 1902, yearEnd: 1902,
+      actLabel: { en: 'ACT II · THE EDIFICE AND THE LETTER', el: 'ΠΡΑΞΗ Β΄ · ΤΟ ΟΙΚΟΔΟΜΗΜΑ ΚΑΙ ΤΟ ΓΡΑΜΜΑ' },
+      caption: {
+        en: 'On 16 June 1902, Bertrand Russell wrote a short letter to Frege: form the set R of all sets that are not members of themselves.',
+        el: 'Στις 16 Ιουνίου 1902, ο Bertrand Russell έστειλε στον Frege ένα σύντομο γράμμα: έστω το σύνολο R όλων των συνόλων που δεν είναι μέλη του εαυτού τους.'
+      }
+    },
+    {
+      act: 2, start: 64.0, end: 72.5, yearStart: 1902, yearEnd: 1903,
+      actLabel: { en: 'ACT II · THE EDIFICE AND THE LETTER', el: 'ΠΡΑΞΗ Β΄ · ΤΟ ΟΙΚΟΔΟΜΗΜΑ ΚΑΙ ΤΟ ΓΡΑΜΜΑ' },
+      caption: {
+        en: 'If R belongs to itself, it must not; if it does not, it must. Self-reference combined with negation shook Basic Law V — and in classical logic one contradiction proves anything.',
+        el: 'Αν το R ανήκει στον εαυτό του, δεν πρέπει· αν δεν ανήκει, πρέπει. Η αυτοαναφορά μαζί με την άρνηση κλόνισε τον Νόμο V — και στην κλασική λογική μία αντίφαση αποδεικνύει οτιδήποτε.'
+      }
+    },
+    {
+      act: 2, start: 72.5, end: 80.0, yearStart: 1903, yearEnd: 1921,
+      actLabel: { en: 'ACT II · THE EDIFICE AND THE LETTER', el: 'ΠΡΑΞΗ Β΄ · ΤΟ ΟΙΚΟΔΟΜΗΜΑ ΚΑΙ ΤΟ ΓΡΑΜΜΑ' },
+      caption: {
+        en: 'The pattern returns throughout the whole story: every attempt to enclose reasoning in rules yields a new tool — and precise knowledge of its limit.',
+        el: 'Το ίδιο σχήμα επανέρχεται σε όλη την ιστορία: κάθε προσπάθεια να κλειστεί ο συλλογισμός σε κανόνες δίνει ένα νέο εργαλείο — και την ακριβή γνώση του ορίου του.'
+      }
+    }
+  ];
+
+  var STORYBOARD_ACTS = [
+    {
+      num: 'I', era: '384 BC – 1703', playable: true, jumpT: 0,
+      title: { en: 'The Dream of Calculation', el: 'Το όνειρο του υπολογισμού' },
+      desc: {
+        en: 'Aristotle’s syllogism circles, Llull’s rotating disks, Pascal’s gears, and Leibniz’s universal script (primes & binary).',
+        el: 'Οι κύκλοι του Αριστοτέλη, οι τροχοί των Llull και Pascal, και η καθολική γραφή του Leibniz (πρώτοι αριθμοί και δυαδικό).'
+      }
+    },
+    {
+      num: 'II', era: '1847 – 1902', playable: true, jumpT: 38,
+      title: { en: 'The Edifice and the Letter', el: 'Το οικοδόμημα και το γράμμα' },
+      desc: {
+        en: 'Boole’s equations, Frege’s two-dimensional notation rising into a tower of arithmetic, and Russell’s 1902 paradox fracturing Basic Law V.',
+        el: 'Οι εξισώσεις του Boole, η δισδιάστατη γραφή του Frege και το γράμμα του Russell το 1902 που ραγίζει τον Βασικό Νόμο V.'
+      }
+    },
+    {
+      num: 'III', era: '1921', playable: false,
+      title: { en: 'The Picture and Its Limit', el: 'Η εικόνα και το όριό της' },
+      desc: {
+        en: 'Wittgenstein’s Tractatus: logical space, propositions mirroring states of affairs, truth-tables — and what language can show but not state.',
+        el: 'Το Tractatus του Wittgenstein: λογικός χώρος, προτάσεις ως εικόνες, πίνακες αληθείας — και όσα η γλώσσα δείχνει αλλά δεν λέει.'
+      }
+    },
+    {
+      num: 'IV', era: '1931 – 1936', playable: false,
+      title: { en: 'The Diagonal Trick: Gödel & Turing', el: 'Το διαγώνιο τέχνασμα: Gödel και Turing' },
+      desc: {
+        en: 'Cantor’s bit-flipping diagonal becomes Gödel’s self-referential formula and Turing’s tape colliding with the halting contradiction.',
+        el: 'Η διαγώνιος του Cantor γίνεται η αυτοαναφορική πρόταση του Gödel και η ταινία του Turing που προσκρούει στο πρόβλημα τερματισμού.'
+      }
+    },
+    {
+      num: 'V', era: '1938 – 1980s', playable: false,
+      title: { en: 'Circuits and Explicit Rules', el: 'Κυκλώματα και ρητοί κανόνες' },
+      desc: {
+        en: 'Shannon turns Boole’s algebra into electrical switches; symbolic AI encodes rules — and runs into combinatorial explosion and common sense.',
+        el: 'Ο Shannon μετατρέπει την άλγεβρα του Boole σε διακόπτες· η συμβολική ΤΝ γράφει κανόνες — και συναντά την εκρηκτική πολυπλοκότητα.'
+      }
+    },
+    {
+      num: 'VI', era: '1953', playable: false,
+      title: { en: 'Language as Use', el: 'Η γλώσσα ως χρήση' },
+      desc: {
+        en: 'The later Wittgenstein: overlapping threads of family resemblance, the +2 rule-following sequence, and meaning anchored in shared practice.',
+        el: 'Ο ύστερος Wittgenstein: νήματα οικογενειακών ομοιοτήτων, η ακολουθία +2 και το νόημα ριζωμένο στην κοινή πρακτική.'
+      }
+    },
+    {
+      num: 'VII', era: '1958 – 2020s', playable: false,
+      title: { en: 'Machines That Learn & Hume’s Limit', el: 'Μηχανές που μαθαίνουν και το όριο του Hume' },
+      desc: {
+        en: 'Neural weights, word-vector constellations, and attention — returning to Hume’s induction gap: pattern from past data is not proof.',
+        el: 'Νευρωνικά βάρη, αστερισμοί διανυσμάτων και προσοχή — επιστροφή στο όριο του Hume: το μοτίβο από το παρελθόν δεν είναι απόδειξη.'
+      }
+    },
+    {
+      num: 'VIII', era: '2005 – 2026', playable: false,
+      title: { en: 'Intuition Meets the Checker', el: 'Η διαίσθηση συναντά τον ελεγκτή' },
+      desc: {
+        en: 'Neuro-symbolic loops propose and formally verify vast proofs — splitting verification (“that”) from Wittgensteinian surveyability (“why”).',
+        el: 'Νευροσυμβολικοί βρόχοι προτείνουν και επαληθεύουν τεράστιες αποδείξεις — χωρίζοντας την επαλήθευση από την ευσύνοπτη κατανόηση.'
+      }
+    },
+    {
+      num: 'IX', era: 'Epilogue', playable: false,
+      title: { en: 'The Independent Check', el: 'Ο ανεξάρτητος έλεγχος' },
+      desc: {
+        en: 'Returning to Frege’s reply to Russell: proof checker, experiment, and institutions that can overturn a decision.',
+        el: 'Επιστροφή στην απάντηση του Frege στον Russell: ο ελεγκτής αποδείξεων, το πείραμα και οι θεσμοί που μπορούν να ανατρέψουν μια απόφαση.'
+      }
+    }
+  ];
+
+  /* ==========================================================================
+     2. STATE & URL PARAMETERS
+     ========================================================================== */
+
+  var params = new URLSearchParams(window.location.search);
+  var state = {
+    lang: params.get('lang') === 'el' ? 'el' : 'en',
+    t: Math.max(0, Math.min(TOTAL_DURATION, parseFloat(params.get('t')) || 0)),
+    playing: false,
+    speed: 1,
+    sound: false,
+    exportMode: params.get('export') === '1',
+    captionsInCanvas: params.get('captionsInCanvas') === '1' || params.get('export') === '1',
+    lastBeatIdx: -1,
+    lastRaf: null,
+    soundMarksFired: {}
+  };
+
+  if (state.exportMode) {
+    document.body.classList.add('export-mode');
+  }
+
+  /* ==========================================================================
+     3. PROCEDURAL WEB AUDIO ENGINE (OPTIONAL, SUBTLE EDITORIAL CUES)
+     ========================================================================== */
+
+  var audioCtx = null;
+
+  function ensureAudio() {
+    if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(function () {});
+    }
+  }
+
+  function playTone(freq, dur, gainPeak, type) {
+    if (!state.sound || !audioCtx) return;
+    var now = audioCtx.currentTime;
+    var osc = audioCtx.createOscillator();
+    var g = audioCtx.createGain();
+    osc.type = type || 'sine';
+    osc.frequency.setValueAtTime(freq, now);
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.exponentialRampToValueAtTime(gainPeak || 0.04, now + 0.025);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+    osc.connect(g);
+    g.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + dur + 0.02);
+  }
+
+  function playTick() {
+    if (!state.sound || !audioCtx) return;
+    var now = audioCtx.currentTime;
+    var osc = audioCtx.createOscillator();
+    var g = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(920, now);
+    osc.frequency.exponentialRampToValueAtTime(240, now + 0.03);
+    g.gain.setValueAtTime(0.028, now);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.035);
+    osc.connect(g);
+    g.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.04);
+  }
+
+  var SOUND_CUES = [
+    { id: 'intro', t: 0.2, fn: function () { playTone(220, 1.4, 0.032, 'sine'); playTone(330, 1.4, 0.022, 'sine'); } },
+    { id: 'aristotle', t: 5.6, fn: function () { playTone(261.6, 1.1, 0.028, 'sine'); } },
+    { id: 'vars', t: 9.6, fn: function () { playTone(392.0, 0.9, 0.025, 'sine'); } },
+    { id: 'llull1', t: 15.2, fn: playTick },
+    { id: 'llull2', t: 16.4, fn: playTick },
+    { id: 'llull3', t: 17.6, fn: playTick },
+    { id: 'pascal1', t: 18.8, fn: playTick },
+    { id: 'pascal2', t: 19.6, fn: playTick },
+    { id: 'pascal3', t: 20.4, fn: playTick },
+    { id: 'leibniz', t: 22.0, fn: function () { playTone(293.66, 1.2, 0.03, 'sine'); playTone(440, 1.2, 0.024, 'sine'); } },
+    { id: 'prime6', t: 25.0, fn: function () { playTone(587.33, 1.0, 0.028, 'sine'); } },
+    { id: 'pillars', t: 31.2, fn: function () { playTone(220, 1.3, 0.028, 'sine'); playTone(329.6, 1.3, 0.02, 'sine'); } },
+    { id: 'boole', t: 38.2, fn: function () { playTone(246.94, 1.1, 0.03, 'sine'); } },
+    { id: 'boole01', t: 42.2, fn: function () { playTone(369.99, 0.9, 0.024, 'triangle'); } },
+    { id: 'frege', t: 46.8, fn: function () { playTone(261.63, 1.4, 0.03, 'sine'); playTone(392.0, 1.4, 0.022, 'sine'); } },
+    { id: 'edifice', t: 51.8, fn: function () { playTone(523.25, 1.4, 0.024, 'sine'); } },
+    { id: 'letter', t: 57.4, fn: function () { playTone(311.13, 1.1, 0.026, 'sine'); } },
+    { id: 'paradox1', t: 64.5, fn: function () { playTone(277.18, 0.85, 0.03, 'triangle'); playTone(293.66, 0.85, 0.026, 'sine'); } },
+    { id: 'crack', t: 68.0, fn: function () { playTone(146.83, 1.4, 0.045, 'triangle'); playTone(155.56, 1.2, 0.03, 'sine'); } },
+    { id: 'thesis', t: 72.8, fn: function () { playTone(220, 1.9, 0.032, 'sine'); playTone(329.63, 1.9, 0.024, 'sine'); playTone(440, 1.9, 0.018, 'sine'); } }
+  ];
+
+  function checkSoundCues(prevT, nextT) {
+    if (!state.sound || !state.playing) return;
+    for (var i = 0; i < SOUND_CUES.length; i++) {
+      var c = SOUND_CUES[i];
+      if (c.t > prevT && c.t <= nextT && !state.soundMarksFired[c.id]) {
+        state.soundMarksFired[c.id] = true;
+        c.fn();
+      }
+    }
+  }
+
+  /* ==========================================================================
+     4. MATH, EASING & CANVAS PRIMITIVES
+     ========================================================================== */
+
+  function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
+  function lerp(a, b, u) { return a + (b - a) * u; }
+  function sub(t, a, b) { return clamp((t - a) / (b - a), 0, 1); }
+  function easeOutCubic(u) { return 1 - Math.pow(1 - clamp(u, 0, 1), 3); }
+  function easeInOutCubic(u) {
+    u = clamp(u, 0, 1);
+    return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+  }
+  function easeOutQuart(u) { return 1 - Math.pow(1 - clamp(u, 0, 1), 4); }
+  function easeOutBack(u) {
+    u = clamp(u, 0, 1);
+    var c1 = 1.45, c3 = c1 + 1;
+    return 1 + c3 * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2);
+  }
+  function fadeEnvelope(t, a, b, fadeIn, fadeOut) {
+    var fin = fadeIn > 0 ? easeOutCubic(sub(t, a, a + fadeIn)) : 1;
+    var fout = fadeOut > 0 ? 1 - easeInOutCubic(sub(t, b - fadeOut, b)) : 1;
+    return fin * fout;
+  }
+
+  function getPalette() {
+    var dark = document.documentElement.classList.contains('dark');
+    if (dark) {
+      return {
+        dark: true,
+        bg: '#1a1e20',
+        bgOuter: '#131618',
+        surface: '#23282b',
+        ink: '#e3e6e2',
+        muted: '#9aa4a2',
+        grid: 'rgba(227, 230, 226, 0.045)',
+        border: '#333a3d',
+        borderSoft: '#282f32',
+        primary: '#86cdb5',
+        primarySoft: 'rgba(134, 205, 181, 0.14)',
+        primaryMid: 'rgba(134, 205, 181, 0.34)',
+        mark: '#e2b45e',
+        markSoft: 'rgba(226, 180, 94, 0.15)',
+        markMid: 'rgba(226, 180, 94, 0.38)',
+        paper: '#252b2e',
+        paperStroke: '#465054',
+        danger: '#df7b68'
+      };
+    }
+    return {
+      dark: false,
+      bg: '#fbfbf9',
+      bgOuter: '#eff1ee',
+      surface: '#eceeea',
+      ink: '#1c2022',
+      muted: '#57605d',
+      grid: 'rgba(28, 32, 34, 0.045)',
+      border: '#cdd3cd',
+      borderSoft: '#e0e4df',
+      primary: '#1e5c4e',
+      primarySoft: 'rgba(30, 92, 78, 0.10)',
+      primaryMid: 'rgba(30, 92, 78, 0.28)',
+      mark: '#91590a',
+      markSoft: 'rgba(184, 128, 30, 0.13)',
+      markMid: 'rgba(184, 128, 30, 0.34)',
+      paper: '#f6f5f0',
+      paperStroke: '#b9bfb9',
+      danger: '#a83c2b'
+    };
+  }
+
+  var FONT_SERIF = "'Literata', Georgia, serif";
+  var FONT_SANS = "'Commissioner', 'Segoe UI', sans-serif";
+  var FONT_MONO = "'JetBrains Mono', Consolas, monospace";
+
+  function drawLineProg(ctx, x1, y1, x2, y2, prog) {
+    prog = clamp(prog, 0, 1);
+    if (prog <= 0) return;
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(lerp(x1, x2, prog), lerp(y1, y2, prog));
+    ctx.stroke();
+  }
+
+  function drawCircleProg(ctx, cx, cy, r, prog, startAngle) {
+    prog = clamp(prog, 0, 1);
+    if (prog <= 0 || r <= 0) return;
+    var a0 = startAngle !== undefined ? startAngle : -Math.PI / 2;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, a0, a0 + Math.PI * 2 * prog);
+    ctx.stroke();
+  }
+
+  function drawRoundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  function drawGear(ctx, cx, cy, outerR, innerR, teeth, angle, stroke, fill) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(angle);
+    ctx.beginPath();
+    var step = (Math.PI * 2) / teeth;
+    for (var i = 0; i < teeth; i++) {
+      var a0 = i * step;
+      var a1 = a0 + step * 0.29;
+      var a2 = a0 + step * 0.37;
+      var a3 = a0 + step * 0.63;
+      var a4 = a0 + step * 0.71;
+      if (i === 0) ctx.moveTo(Math.cos(a0) * innerR, Math.sin(a0) * innerR);
+      else ctx.lineTo(Math.cos(a0) * innerR, Math.sin(a0) * innerR);
+      ctx.lineTo(Math.cos(a1) * innerR, Math.sin(a1) * innerR);
+      ctx.lineTo(Math.cos(a2) * outerR, Math.sin(a2) * outerR);
+      ctx.lineTo(Math.cos(a3) * outerR, Math.sin(a3) * outerR);
+      ctx.lineTo(Math.cos(a4) * innerR, Math.sin(a4) * innerR);
+    }
+    ctx.closePath();
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke) { ctx.strokeStyle = stroke; ctx.stroke(); }
+
+    /* Inner hub & spokes */
+    ctx.beginPath();
+    ctx.arc(0, 0, innerR * 0.72, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(0, 0, innerR * 0.26, 0, Math.PI * 2);
+    ctx.stroke();
+    for (var s = 0; s < 6; s++) {
+      var sa = (s * Math.PI) / 3;
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(sa) * innerR * 0.26, Math.sin(sa) * innerR * 0.26);
+      ctx.lineTo(Math.cos(sa) * innerR * 0.72, Math.sin(sa) * innerR * 0.72);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function formatYear(y, lang) {
+    var yr = Math.round(y);
+    if (yr < 0) return Math.abs(yr) + (lang === 'el' ? ' π.Χ.' : ' BC');
+    return String(yr);
+  }
+
+  function currentBeatIndex(t) {
+    for (var i = BEATS.length - 1; i >= 0; i--) {
+      if (t >= BEATS[i].start) return i;
+    }
+    return 0;
+  }
+
+  /* ==========================================================================
+     5. EDITORIAL STAGE FRAME & BACKGROUND DRAFTING GRID
+     ========================================================================== */
+
+  function drawBackdrop(ctx, t, P, lang) {
+    var W = 1280, H = 720;
+    ctx.fillStyle = P.bg;
+    ctx.fillRect(0, 0, W, H);
+
+    /* Subtle architectural drafting grid */
+    ctx.save();
+    ctx.strokeStyle = P.grid;
+    ctx.lineWidth = 1;
+    var step = 64;
+    var driftX = (t * 2.5) % step;
+    for (var x = -step + driftX; x < W + step; x += step) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, H);
+      ctx.stroke();
+    }
+    for (var y = 0; y < H; y += step) {
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(W, y);
+      ctx.stroke();
+    }
+
+    /* Corner editorial registration marks */
+    ctx.strokeStyle = P.border;
+    ctx.lineWidth = 1.2;
+    var m = 28, L = 14;
+    var corners = [
+      [m, m, 1, 1], [W - m, m, -1, 1],
+      [m, H - m, 1, -1], [W - m, H - m, -1, -1]
+    ];
+    for (var i = 0; i < corners.length; i++) {
+      var c = corners[i];
+      ctx.beginPath();
+      ctx.moveTo(c[0], c[1] + c[3] * L);
+      ctx.lineTo(c[0], c[1]);
+      ctx.lineTo(c[0] + c[2] * L, c[1]);
+      ctx.stroke();
+    }
+
+    /* Top editorial header strip inside canvas */
+    var bi = currentBeatIndex(t);
+    var beat = BEATS[bi];
+    var beatProg = clamp((t - beat.start) / (beat.end - beat.start), 0, 1);
+    var yr = lerp(beat.yearStart, beat.yearEnd, easeInOutCubic(beatProg));
+
+    ctx.font = '600 13px ' + FONT_MONO;
+    ctx.fillStyle = P.primary;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(beat.actLabel[lang], 52, 46);
+
+    /* Right year indicator */
+    ctx.textAlign = 'right';
+    ctx.fillStyle = P.muted;
+    ctx.font = '500 14px ' + FONT_MONO;
+    var yearStr = bi === 0
+      ? (lang === 'el' ? 'ΑΡΧΑΙΟΤΗΤΑ → 1902' : 'ANTIQUITY → 1902')
+      : formatYear(yr, lang);
+    ctx.fillText(yearStr, W - 52, 46);
+
+    /* Fine hairline rule under header */
+    ctx.strokeStyle = P.borderSoft;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(52, 66);
+    ctx.lineTo(W - 52, 66);
+    ctx.stroke();
+
+    /* Subtle progress trace along that hairline */
+    ctx.strokeStyle = P.primary;
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(52, 66);
+    ctx.lineTo(52 + (W - 104) * clamp(t / TOTAL_DURATION, 0, 1), 66);
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  /* ==========================================================================
+     6. ACT I SCENES (0.0s – 38.0s)
+     ========================================================================== */
+
+  /* Beat 1.1: Title & Three Questions (0.0s – 5.5s) */
+  function renderBeat1_1(ctx, t, P, lang) {
+    var env = fadeEnvelope(t, 0.0, 5.5, 0.45, 0.7);
+    if (env <= 0.001) return;
+    ctx.save();
+    ctx.globalAlpha = env;
+
+    var cx = 640, cy = 315;
+    var lineP = easeOutCubic(sub(t, 0.1, 1.3));
+    var titleP = easeOutCubic(sub(t, 0.35, 1.45));
+    var subP = easeOutCubic(sub(t, 0.9, 1.9));
+    var qP = easeOutCubic(sub(t, 1.6, 3.1));
+
+    /* Central horizontal editorial rule */
+    ctx.strokeStyle = P.primary;
+    ctx.lineWidth = 2;
+    drawLineProg(ctx, cx, cy + 16, cx - 280, cy + 16, lineP);
+    drawLineProg(ctx, cx, cy + 16, cx + 280, cy + 16, lineP);
+
+    /* Main Title */
+    ctx.save();
+    ctx.globalAlpha = env * titleP;
+    ctx.fillStyle = P.ink;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'alphabetic';
+    ctx.font = '600 54px ' + FONT_SERIF;
+    var title = lang === 'el' ? 'Γλώσσα, λογική και μηχανές' : 'Language, Logic, and Machines';
+    ctx.fillText(title, cx, cy - 10 + (1 - titleP) * 14);
+    ctx.restore();
+
+    /* Subtitle */
+    ctx.save();
+    ctx.globalAlpha = env * subP;
+    ctx.fillStyle = P.muted;
+    ctx.textAlign = 'center';
+    ctx.font = 'italic 22px ' + FONT_SERIF;
+    var subtitle = lang === 'el'
+      ? 'Από τον Αριστοτέλη και τον Leibniz στο γράμμα του 1902'
+      : 'From Aristotle and Leibniz to the letter of 1902';
+    ctx.fillText(subtitle, cx, cy + 54 + (1 - subP) * 8);
+    ctx.restore();
+
+    /* Three sine-braided threads for the three questions */
+    var labels = lang === 'el'
+      ? ['1. Λέξεις και πράγματα', '2. Ορθός συλλογισμός', '3. Μηχανικοί κανόνες']
+      : ['1. Words and things', '2. Valid inference', '3. Mechanical rules'];
+    var colors = [P.primary, P.ink, P.mark];
+    var baseY = 475;
+
+    for (var i = 0; i < 3; i++) {
+      var ip = easeOutCubic(sub(t, 1.5 + i * 0.25, 2.7 + i * 0.25));
+      ctx.save();
+      ctx.globalAlpha = env * ip * 0.72;
+      ctx.strokeStyle = colors[i];
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      var xStart = 210, xEnd = lerp(210, 1070, ip);
+      for (var x = xStart; x <= xEnd; x += 8) {
+        var norm = (x - 210) / 860;
+        var wave = Math.sin(norm * Math.PI * 3 + t * 1.4 + i * 2.094) * 14 * Math.sin(norm * Math.PI);
+        var py = baseY + (i - 1) * 16 + wave;
+        if (x === xStart) ctx.moveTo(x, py);
+        else ctx.lineTo(x, py);
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      /* Pill label below */
+      var lx = 310 + i * 330;
+      ctx.save();
+      ctx.globalAlpha = env * qP;
+      ctx.fillStyle = colors[i];
+      ctx.beginPath();
+      ctx.arc(lx - 102, 558, 4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.font = '500 15px ' + FONT_SANS;
+      ctx.fillStyle = P.ink;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(labels[i], lx - 90, 558);
+      ctx.restore();
+    }
+
+    ctx.restore();
+  }
+
+  /* Beat 1.2: Aristotle's Syllogism Circles & Stoic Propositions (5.5s – 14.5s) */
+  function renderBeat1_2(ctx, t, P, lang) {
+    var env = fadeEnvelope(t, 5.5, 14.5, 0.65, 0.7);
+    if (env <= 0.001) return;
+    ctx.save();
+    ctx.globalAlpha = env;
+
+    var c1 = easeOutCubic(sub(t, 5.7, 7.2));
+    var c2 = easeOutCubic(sub(t, 6.4, 7.9));
+    var c3 = easeOutCubic(sub(t, 7.1, 8.6));
+    var absP = easeInOutCubic(sub(t, 9.2, 10.6)); /* words → variables A, B, C */
+    var stoicP = easeOutCubic(sub(t, 10.4, 12.2));
+
+    /* Left Panel: Aristotle's nested circles */
+    var cx = lerp(640, 410, easeInOutCubic(sub(t, 9.4, 11.0)));
+    var cy = 390;
+
+    /* Subtle compass ticks */
+    ctx.save();
+    ctx.strokeStyle = P.border;
+    ctx.lineWidth = 1;
+    ctx.setLineDash([4, 6]);
+    drawLineProg(ctx, cx - 220, cy, cx + 220, cy, c1);
+    drawLineProg(ctx, cx, cy - 220, cx, cy + 220, c1);
+    ctx.restore();
+
+    /* Three circles: A (outer), B (middle), C (inner) */
+    var shift = Math.sin(t * 0.9) * 8 * absP;
+    var rings = [
+      { r: 192, dx: 0, dy: 0, p: c1, fill: P.primarySoft, stroke: P.primary, word: lang === 'el' ? 'Θνητοί' : 'Mortals', letter: lang === 'el' ? 'Α' : 'A', labelY: -152 },
+      { r: 128, dx: shift * 0.8, dy: 16, p: c2, fill: P.primarySoft, stroke: P.primary, word: lang === 'el' ? 'Άνθρωποι' : 'Humans', letter: lang === 'el' ? 'Β' : 'B', labelY: -78 },
+      { r: 66, dx: shift * 1.4, dy: 30, p: c3, fill: P.markSoft, stroke: P.mark, word: lang === 'el' ? 'Έλληνες' : 'Greeks', letter: lang === 'el' ? 'Γ' : 'C', labelY: 30 }
+    ];
+
+    for (var i = 0; i < rings.length; i++) {
+      var rg = rings[i];
+      if (rg.p <= 0) continue;
+      ctx.save();
+      ctx.fillStyle = rg.fill;
+      ctx.globalAlpha = env * rg.p * 0.85;
+      ctx.beginPath();
+      ctx.arc(cx + rg.dx, cy + rg.dy, rg.r * rg.p, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.globalAlpha = env;
+      ctx.strokeStyle = rg.stroke;
+      ctx.lineWidth = i === 2 ? 2.4 : 1.9;
+      drawCircleProg(ctx, cx + rg.dx, cy + rg.dy, rg.r, rg.p);
+
+      /* Concrete word fading out into pure variable */
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      if (1 - absP > 0.02) {
+        ctx.globalAlpha = env * rg.p * (1 - absP);
+        ctx.font = '500 18px ' + FONT_SERIF;
+        ctx.fillStyle = i === 2 ? P.mark : P.ink;
+        ctx.fillText(rg.word, cx + rg.dx, cy + rg.labelY);
+      }
+      if (absP > 0.02) {
+        ctx.globalAlpha = env * absP;
+        ctx.font = '600 26px ' + FONT_MONO;
+        ctx.fillStyle = i === 2 ? P.mark : P.primary;
+        ctx.fillText(rg.letter, cx + rg.dx, cy + rg.labelY);
+      }
+      ctx.restore();
+    }
+
+    /* Section title above Aristotle */
+    ctx.save();
+    ctx.textAlign = 'center';
+    ctx.font = '600 17px ' + FONT_SERIF;
+    ctx.fillStyle = P.ink;
+    ctx.fillText(lang === 'el' ? 'Αριστοτέλης · Κατηγορικός συλλογισμός' : 'Aristotle · Categorical Syllogism', cx, 134);
+    ctx.font = '500 14px ' + FONT_MONO;
+    ctx.fillStyle = P.muted;
+    ctx.globalAlpha = env * (0.4 + 0.6 * absP);
+    var syl = lang === 'el' ? 'Κάθε Β είναι Α · Κάθε Γ είναι Β  ⊢  Κάθε Γ είναι Α' : 'Every B is A · Every C is B  ⊢  Every C is A';
+    ctx.fillText(syl, cx, 622);
+    ctx.restore();
+
+    /* Right Panel: Stoic Propositional Logic (separate tradition) */
+    if (stoicP > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = env * stoicP;
+
+      /* Dotted divider between the two ancient traditions */
+      ctx.strokeStyle = P.border;
+      ctx.lineWidth = 1.4;
+      ctx.setLineDash([5, 7]);
+      drawLineProg(ctx, 700, 145, 700, 610, stoicP);
+      ctx.setLineDash([]);
+
+      var sx = 965;
+      ctx.textAlign = 'center';
+      ctx.font = '600 17px ' + FONT_SERIF;
+      ctx.fillStyle = P.ink;
+      ctx.fillText(lang === 'el' ? 'Στωικοί · Λογική των προτάσεων' : 'Stoics · Propositional Logic', sx, 134);
+
+      /* Two propositional boxes connected by implication arrow */
+      var bx1 = 815, bx2 = 1015, by = 320;
+      drawRoundRect(ctx, bx1, by - 36, 120, 72, 6);
+      ctx.fillStyle = P.primarySoft;
+      ctx.fill();
+      ctx.strokeStyle = P.primary;
+      ctx.lineWidth = 1.8;
+      ctx.stroke();
+
+      drawRoundRect(ctx, bx2, by - 36, 120, 72, 6);
+      ctx.fillStyle = P.markSoft;
+      ctx.fill();
+      ctx.strokeStyle = P.mark;
+      ctx.lineWidth = 1.8;
+      ctx.stroke();
+
+      /* Arrow */
+      ctx.strokeStyle = P.ink;
+      ctx.lineWidth = 2;
+      drawLineProg(ctx, bx1 + 128, by, bx2 - 12, by, easeOutCubic(sub(t, 10.9, 12.0)));
+      if (t > 11.7) {
+        ctx.beginPath();
+        ctx.moveTo(bx2 - 20, by - 6);
+        ctx.lineTo(bx2 - 10, by);
+        ctx.lineTo(bx2 - 20, by + 6);
+        ctx.stroke();
+      }
+
+      ctx.font = '600 16px ' + FONT_MONO;
+      ctx.fillStyle = P.primary;
+      ctx.textBaseline = 'middle';
+      ctx.fillText(lang === 'el' ? '1ο' : '1st', bx1 + 60, by - 8);
+      ctx.font = 'italic 13px ' + FONT_SERIF;
+      ctx.fillStyle = P.muted;
+      ctx.fillText(lang === 'el' ? 'είναι μέρα' : 'it is day', bx1 + 60, by + 16);
+
+      ctx.font = '600 16px ' + FONT_MONO;
+      ctx.fillStyle = P.mark;
+      ctx.fillText(lang === 'el' ? '2ο' : '2nd', bx2 + 60, by - 8);
+      ctx.font = 'italic 13px ' + FONT_SERIF;
+      ctx.fillStyle = P.muted;
+      ctx.fillText(lang === 'el' ? 'υπάρχει φως' : 'it is light', bx2 + 60, by + 16);
+
+      /* Modus ponens schema */
+      ctx.font = '500 14px ' + FONT_MONO;
+      ctx.fillStyle = P.ink;
+      ctx.fillText(lang === 'el' ? 'Αν 1ο → 2ο · και 1ο  ⊢  2ο' : 'If 1st → 2nd · and 1st  ⊢  2nd', sx, 445);
+
+      ctx.font = 'italic 15px ' + FONT_SERIF;
+      ctx.fillStyle = P.muted;
+      ctx.fillText(
+        lang === 'el' ? 'Δύο χωριστές παραδόσεις — ως το 1879' : 'Two separate traditions — until 1879',
+        sx, 520
+      );
+
+      ctx.restore();
+    }
+
+    ctx.restore();
+  }
+
+  /* Beat 1.3: Llull's Rotating Disks & Pascal's Meshing Gears (14.5s – 21.5s) */
+  function renderBeat1_3(ctx, t, P, lang) {
+    var env = fadeEnvelope(t, 14.5, 21.5, 0.6, 0.65);
+    if (env <= 0.001) return;
+    ctx.save();
+    ctx.globalAlpha = env;
+
+    var llullP = easeOutCubic(sub(t, 14.6, 16.0));
+    var pascalP = easeOutCubic(sub(t, 17.5, 19.0));
+
+    /* Left: Ramon Llull's Ars combinatory wheels */
+    var lx = lerp(640, 390, pascalP);
+    var ly = 390;
+
+    /* Quantized detent rotation */
+    var rawSteps = Math.max(0, (t - 15.0) * 0.85);
+    var sIdx = Math.floor(rawSteps);
+    var sFrac = easeOutBack(clamp((rawSteps - sIdx) * 2.2, 0, 1));
+    var rotMid = (sIdx + sFrac) * (Math.PI * 2 / 9);
+    var rotIn = -(sIdx + sFrac) * (Math.PI * 2 / 9) * 1.5;
+
+    var letters = ['B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'K'];
+    var radii = [182, 134, 88];
+    var rots = [0, rotMid, rotIn];
+
+    ctx.save();
+    ctx.translate(lx, ly);
+    for (var ring = 0; ring < 3; ring++) {
+      var R = radii[ring] * llullP;
+      ctx.save();
+      ctx.rotate(rots[ring]);
+      ctx.fillStyle = ring === 1 ? P.primarySoft : ring === 2 ? P.markSoft : P.surface;
+      ctx.beginPath();
+      ctx.arc(0, 0, R, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = ring === 2 ? P.mark : P.primary;
+      ctx.lineWidth = ring === 0 ? 2 : 1.5;
+      ctx.stroke();
+
+      /* 9 radial dividers and letters */
+      var innerR = ring < 2 ? radii[ring + 1] * llullP : 34 * llullP;
+      for (var k = 0; k < 9; k++) {
+        var ang = (k * Math.PI * 2) / 9 - Math.PI / 2;
+        ctx.strokeStyle = P.border;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(ang) * innerR, Math.sin(ang) * innerR);
+        ctx.lineTo(Math.cos(ang) * R, Math.sin(ang) * R);
+        ctx.stroke();
+
+        var midA = ang + Math.PI / 9;
+        var textR = (R + innerR) * 0.5;
+        ctx.save();
+        ctx.translate(Math.cos(midA) * textR, Math.sin(midA) * textR);
+        ctx.rotate(midA + Math.PI / 2);
+        ctx.font = '600 ' + (15 - ring) + 'px ' + FONT_MONO;
+        ctx.fillStyle = ring === 2 ? P.mark : P.ink;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(letters[k], 0, 0);
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+
+    /* Center hub & top reading pointer */
+    ctx.fillStyle = P.bg;
+    ctx.beginPath();
+    ctx.arc(0, 0, 34 * llullP, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = P.primary;
+    ctx.lineWidth = 1.8;
+    ctx.stroke();
+    ctx.font = 'italic 14px ' + FONT_SERIF;
+    ctx.fillStyle = P.primary;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('Ars', 0, 1);
+
+    /* Index pointer at 12 o'clock */
+    ctx.fillStyle = P.mark;
+    ctx.beginPath();
+    ctx.moveTo(0, -196 * llullP);
+    ctx.lineTo(-8, -214 * llullP);
+    ctx.lineTo(8, -214 * llullP);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+
+    ctx.textAlign = 'center';
+    ctx.font = '600 17px ' + FONT_SERIF;
+    ctx.fillStyle = P.ink;
+    ctx.fillText(lang === 'el' ? 'Ramon Llull · Συνδυαστικοί κύκλοι (περ. 1305)' : 'Ramon Llull · Combinatorial Wheels (c. 1305)', lx, 134);
+
+    /* Right: Pascal's meshing gear wheels (1642) */
+    if (pascalP > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = env * pascalP;
+      var px = 895, py = 405;
+
+      var gearAngle = (t - 17.5) * 0.9;
+      /* Primary wheel (12 teeth) + carry wheel (12 teeth) meshing cleanly */
+      ctx.lineWidth = 1.8;
+      drawGear(ctx, px - 86, py, 91, 78, 12, gearAngle, P.primary, P.primarySoft);
+      drawGear(ctx, px + 86, py, 91, 78, 12, -gearAngle + Math.PI / 12, P.mark, P.markSoft);
+
+      /* Carry window strip above gears */
+      var digits = Math.floor(Math.max(0, (t - 17.5) * 3.8)) + 7;
+      var tens = Math.floor(digits / 10) % 10;
+      var ones = digits % 10;
+
+      drawRoundRect(ctx, px - 132, 200, 260, 62, 5);
+      ctx.fillStyle = P.surface;
+      ctx.fill();
+      ctx.strokeStyle = P.border;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      /* Two small digit windows */
+      var winX = [px - 62, px + 34];
+      var vals = [tens, ones];
+      for (var w = 0; w < 2; w++) {
+        drawRoundRect(ctx, winX[w], 212, 46, 38, 3);
+        ctx.fillStyle = P.bg;
+        ctx.fill();
+        ctx.strokeStyle = w === 1 ? P.mark : P.primary;
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+        ctx.font = '600 22px ' + FONT_MONO;
+        ctx.fillStyle = P.ink;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(String(vals[w]), winX[w] + 23, 232);
+      }
+
+      ctx.font = '600 17px ' + FONT_SERIF;
+      ctx.fillStyle = P.ink;
+      ctx.textAlign = 'center';
+      ctx.fillText(lang === 'el' ? 'Blaise Pascal · Μηχανικός υπολογισμός (1642)' : 'Blaise Pascal · Mechanical Calculation (1642)', px, 134);
+
+      ctx.font = '500 13px ' + FONT_MONO;
+      ctx.fillStyle = P.muted;
+      ctx.fillText(lang === 'el' ? 'μεταφορά κρατουμένου' : 'mechanical carry', px, 548);
+      ctx.restore();
+    }
+
+    ctx.restore();
+  }
+
+  /* Beat 1.4: Leibniz's Prime Calculus (2 × 3 = 6) & Binary Hexagrams (21.5s – 31.0s) */
+  function renderBeat1_4(ctx, t, P, lang) {
+    var env = fadeEnvelope(t, 21.5, 31.0, 0.6, 0.65);
+    if (env <= 0.001) return;
+    ctx.save();
+    ctx.globalAlpha = env;
+
+    var p1 = easeOutCubic(sub(t, 21.8, 23.1));
+    var p2 = easeOutCubic(sub(t, 23.0, 24.4));
+    var mergeP = easeInOutCubic(sub(t, 24.2, 25.6));
+    var divP = easeOutCubic(sub(t, 25.7, 27.2));
+    var failP = easeOutCubic(sub(t, 27.3, 28.8));
+    var binP = easeOutCubic(sub(t, 25.2, 27.4));
+
+    /* Left heading */
+    ctx.textAlign = 'left';
+    ctx.font = '600 21px ' + FONT_SERIF;
+    ctx.fillStyle = P.ink;
+    ctx.fillText('Gottfried Wilhelm Leibniz', 84, 126);
+    ctx.font = 'italic 15px ' + FONT_SERIF;
+    ctx.fillStyle = P.muted;
+    ctx.fillText('characteristica universalis · calculus ratiocinator (1666–1679)', 84, 152);
+
+    /* Prime nodes: 2 (animal) and 3 (rational) -> 6 (human) */
+    var n2x = 185, n2y = 285;
+    var n3x = 455, n3y = 285;
+    var n6x = 320, n6y = 430;
+
+    /* Connecting curves from 2 and 3 down to 6 */
+    if (mergeP > 0) {
+      ctx.save();
+      ctx.strokeStyle = P.primary;
+      ctx.lineWidth = 2;
+      ctx.globalAlpha = env * mergeP;
+      ctx.beginPath();
+      ctx.moveTo(n2x, n2y + 46);
+      ctx.quadraticCurveTo(n2x, 385, n6x - 36, n6y - 26);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(n3x, n3y + 46);
+      ctx.quadraticCurveTo(n3x, 385, n6x + 36, n6y - 26);
+      ctx.stroke();
+
+      ctx.font = '600 18px ' + FONT_MONO;
+      ctx.fillStyle = P.muted;
+      ctx.textAlign = 'center';
+      ctx.fillText('×', 320, 290);
+      ctx.restore();
+    }
+
+    function drawPrimeNode(x, y, num, label, prog, accent, soft) {
+      if (prog <= 0.01) return;
+      ctx.save();
+      ctx.globalAlpha = env * prog;
+      var r = 44 * easeOutBack(prog);
+      ctx.fillStyle = soft;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+      ctx.font = '600 28px ' + FONT_MONO;
+      ctx.fillStyle = accent;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(num, x, y + 1);
+      ctx.font = '500 15px ' + FONT_SERIF;
+      ctx.fillStyle = P.ink;
+      ctx.fillText(label, x, y - 62);
+      ctx.restore();
+    }
+
+    drawPrimeNode(n2x, n2y, '2', lang === 'el' ? 'ζώο' : 'animal', p1, P.primary, P.primarySoft);
+    drawPrimeNode(n3x, n3y, '3', lang === 'el' ? 'λογικός' : 'rational', p2, P.primary, P.primarySoft);
+
+    if (mergeP > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = env * mergeP;
+      var r6 = 52 * easeOutBack(mergeP);
+      ctx.fillStyle = P.primarySoft;
+      ctx.beginPath();
+      ctx.arc(n6x, n6y, r6, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = P.primary;
+      ctx.lineWidth = 2.6;
+      ctx.stroke();
+      ctx.font = '600 32px ' + FONT_MONO;
+      ctx.fillStyle = P.primary;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('6', n6x, n6y + 1);
+      ctx.font = '600 16px ' + FONT_SERIF;
+      ctx.fillStyle = P.ink;
+      ctx.fillText(lang === 'el' ? 'άνθρωπος = 2 × 3' : 'human = 2 × 3', n6x, n6y + 74);
+      ctx.restore();
+    }
+
+    /* Containment tests below */
+    if (divP > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = env * divP;
+      drawRoundRect(ctx, 84, 545, 255, 58, 5);
+      ctx.fillStyle = P.primarySoft;
+      ctx.fill();
+      ctx.strokeStyle = P.primary;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.font = '600 16px ' + FONT_MONO;
+      ctx.fillStyle = P.primary;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('6 ÷ 2 = 3   ✓', 104, 565);
+      ctx.font = '400 13px ' + FONT_SANS;
+      ctx.fillStyle = P.muted;
+      ctx.fillText(lang === 'el' ? 'Ο άνθρωπος είναι ζώο' : 'Every human is an animal', 104, 587);
+      ctx.restore();
+    }
+
+    if (failP > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = env * failP;
+      drawRoundRect(ctx, 358, 545, 265, 58, 5);
+      ctx.fillStyle = P.markSoft;
+      ctx.fill();
+      ctx.strokeStyle = P.mark;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.font = '600 16px ' + FONT_MONO;
+      ctx.fillStyle = P.mark;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('6 ÷ 5 = 1.2  ✕', 378, 565);
+      ctx.font = '400 13px ' + FONT_SANS;
+      ctx.fillStyle = P.muted;
+      ctx.fillText(lang === 'el' ? 'Δεν διαιρείται ακριβώς' : 'Remainder — not contained', 378, 587);
+      ctx.restore();
+    }
+
+    /* Right panel: Binary Arithmetic & Hexagrams (1703) */
+    if (binP > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = env * binP;
+
+      ctx.strokeStyle = P.borderSoft;
+      ctx.lineWidth = 1.2;
+      drawLineProg(ctx, 700, 120, 700, 610, binP);
+
+      var bx = 760;
+      ctx.textAlign = 'left';
+      ctx.font = '600 18px ' + FONT_SERIF;
+      ctx.fillStyle = P.ink;
+      ctx.fillText(lang === 'el' ? 'Δυαδική αριθμητική (1703)' : 'Binary Arithmetic (1703)', bx, 126);
+      ctx.font = 'italic 14px ' + FONT_SERIF;
+      ctx.fillStyle = P.muted;
+      ctx.fillText(lang === 'el' ? '0 και 1 · Εξάγραμμα I Ching (Bouvet, 1701)' : '0 and 1 · I Ching Hexagrams (Bouvet, 1701)', bx, 152);
+
+      /* Animated counter cycling numbers 0..15 with 6-line hexagram display */
+      var activeNum = Math.floor(lerp(0, 12, clamp((t - 25.4) / 4.8, 0, 1)));
+      if (t > 28.0) activeNum = 6; /* Lock onto 6 = 000110 to echo 2 × 3 = 6 */
+
+      for (var row = 0; row < 4; row++) {
+        var nVal = activeNum - 1 + row;
+        if (nVal < 0) nVal = 0;
+        var ry = 215 + row * 92;
+        var isFocus = (row === 1);
+
+        drawRoundRect(ctx, bx, ry - 26, 430, 72, 5);
+        ctx.fillStyle = isFocus ? P.primarySoft : P.surface;
+        ctx.fill();
+        ctx.strokeStyle = isFocus ? P.primary : P.borderSoft;
+        ctx.lineWidth = isFocus ? 1.8 : 1;
+        ctx.stroke();
+
+        /* Decimal number */
+        ctx.font = '600 22px ' + FONT_MONO;
+        ctx.fillStyle = isFocus ? P.primary : P.muted;
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(String(nVal), bx + 52, ry + 10);
+
+        /* Binary string */
+        var bits = nVal.toString(2);
+        while (bits.length < 6) bits = '0' + bits;
+        ctx.font = '500 18px ' + FONT_MONO;
+        ctx.fillStyle = isFocus ? P.ink : P.muted;
+        ctx.textAlign = 'left';
+        ctx.fillText(bits, bx + 84, ry + 10);
+
+        /* 6-bar hexagram (solid = 1, broken = 0) */
+        var hx = bx + 235;
+        for (var b = 0; b < 6; b++) {
+          var bit = bits[b] === '1';
+          var hy = ry - 12 + b * 8.5;
+          ctx.strokeStyle = isFocus ? (bit ? P.primary : P.mark) : P.muted;
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          if (bit) {
+            ctx.moveTo(hx, hy);
+            ctx.lineTo(hx + 76, hy);
+          } else {
+            ctx.moveTo(hx, hy);
+            ctx.lineTo(hx + 32, hy);
+            ctx.moveTo(hx + 44, hy);
+            ctx.lineTo(hx + 76, hy);
+          }
+          ctx.stroke();
+        }
+      }
+
+      ctx.font = '500 13px ' + FONT_MONO;
+      ctx.fillStyle = P.muted;
+      ctx.textAlign = 'left';
+      ctx.fillText(lang === 'el' ? '— = 1   ·   -- = 0' : '— = 1   ·   -- = 0', bx, 595);
+
+      ctx.restore();
+    }
+
+    ctx.restore();
+  }
+
+  /* Beat 1.5: The Three Pillars of Leibniz's Plan (31.0s – 38.0s) */
+  function renderBeat1_5(ctx, t, P, lang) {
+    var env = fadeEnvelope(t, 31.0, 38.0, 0.65, 0.7);
+    if (env <= 0.001) return;
+    ctx.save();
+    ctx.globalAlpha = env;
+
+    var pillars = [
+      {
+        sym: 'α, β, ∀',
+        title: lang === 'el' ? 'Καθολική γραφή' : 'Universal Notation',
+        sub: lang === 'el' ? 'Κάθε έννοια, ένα σύμβολο' : 'Every concept, one exact symbol',
+        color: P.primary, soft: P.primarySoft
+      },
+      {
+        sym: 'A ⊢ B',
+        title: lang === 'el' ? 'Λογισμός συλλογισμού' : 'Calculus of Reasoning',
+        sub: lang === 'el' ? 'Κανόνες χωρίς κενά' : 'Explicit rules of inference',
+        color: P.ink, soft: P.surface
+      },
+      {
+        sym: '0 · 1',
+        title: lang === 'el' ? 'Υπολογιστική μηχανή' : 'Calculating Machine',
+        sub: lang === 'el' ? 'Μηχανική εκτέλεση βήμα-βήμα' : 'Mechanical step-by-step execution',
+        color: P.mark, soft: P.markSoft
+      }
+    ];
+
+    ctx.textAlign = 'center';
+    ctx.font = '600 26px ' + FONT_SERIF;
+    ctx.fillStyle = P.ink;
+    ctx.fillText(
+      lang === 'el' ? 'Τα τρία μέρη του σχεδίου του Leibniz' : 'The Three Parts of Leibniz’s Plan',
+      640, 152
+    );
+
+    for (var i = 0; i < 3; i++) {
+      var p = easeOutCubic(sub(t, 31.4 + i * 0.45, 32.9 + i * 0.45));
+      var cardW = 310, cardH = 265;
+      var x = 140 + i * 345;
+      var y = 210 + (1 - p) * 28;
+
+      ctx.save();
+      ctx.globalAlpha = env * p;
+      drawRoundRect(ctx, x, y, cardW, cardH, 6);
+      ctx.fillStyle = pillars[i].soft;
+      ctx.fill();
+      ctx.strokeStyle = pillars[i].color;
+      ctx.lineWidth = 1.8;
+      ctx.stroke();
+
+      /* Top accent bar */
+      ctx.fillStyle = pillars[i].color;
+      ctx.fillRect(x, y, cardW, 4);
+
+      /* Large symbol */
+      ctx.font = '600 40px ' + FONT_MONO;
+      ctx.fillStyle = pillars[i].color;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(pillars[i].sym, x + cardW / 2, y + 92);
+
+      /* Title & sub */
+      ctx.font = '600 20px ' + FONT_SERIF;
+      ctx.fillStyle = P.ink;
+      ctx.fillText(pillars[i].title, x + cardW / 2, y + 168);
+
+      ctx.font = '400 14px ' + FONT_SANS;
+      ctx.fillStyle = P.muted;
+      ctx.fillText(pillars[i].sub, x + cardW / 2, y + 206);
+      ctx.restore();
+    }
+
+    /* Timeline bridge sweep 1703 -> 1847 */
+    var bridgeP = easeInOutCubic(sub(t, 33.8, 36.8));
+    if (bridgeP > 0) {
+      ctx.save();
+      ctx.globalAlpha = env;
+      var by = 562;
+      ctx.strokeStyle = P.border;
+      ctx.lineWidth = 1.5;
+      drawLineProg(ctx, 160, by, 1120, by, 1);
+      ctx.strokeStyle = P.mark;
+      ctx.lineWidth = 2.6;
+      drawLineProg(ctx, 160, by, 1120, by, bridgeP);
+
+      ctx.font = '600 14px ' + FONT_MONO;
+      ctx.fillStyle = P.muted;
+      ctx.textAlign = 'left';
+      ctx.fillText('1703', 160, by + 26);
+      ctx.textAlign = 'right';
+      ctx.fillStyle = bridgeP > 0.85 ? P.mark : P.muted;
+      ctx.fillText('1847 · Boole', 1120, by + 26);
+
+      /* Moving pulse dot */
+      var dx = lerp(160, 1120, bridgeP);
+      ctx.fillStyle = P.mark;
+      ctx.beginPath();
+      ctx.arc(dx, by, 5.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    ctx.restore();
+  }
+
+  /* ==========================================================================
+     7. ACT II SCENES (38.0s – 80.0s)
+     ========================================================================== */
+
+  /* Beat 2.1: George Boole's Algebra (38.0s – 46.5s) */
+  function renderBeat2_1(ctx, t, P, lang) {
+    var env = fadeEnvelope(t, 38.0, 46.5, 0.65, 0.65);
+    if (env <= 0.001) return;
+    ctx.save();
+    ctx.globalAlpha = env;
+
+    var vennP = easeOutCubic(sub(t, 38.2, 39.8));
+    var interP = easeOutCubic(sub(t, 39.8, 41.2));
+    var eqP = easeOutCubic(sub(t, 41.4, 43.2));
+    var ncP = easeOutCubic(sub(t, 43.5, 45.2));
+
+    ctx.textAlign = 'center';
+    ctx.font = '600 22px ' + FONT_SERIF;
+    ctx.fillStyle = P.ink;
+    ctx.fillText(lang === 'el' ? 'George Boole · Η άλγεβρα της λογικής (1847–1854)' : 'George Boole · The Algebra of Logic (1847–1854)', 640, 122);
+
+    /* Left: Venn intersection xy */
+    var vx = 340, vy = 325, vr = 112, sep = 66;
+    drawRoundRect(ctx, 120, 175, 440, 295, 6);
+    ctx.fillStyle = P.surface;
+    ctx.fill();
+    ctx.strokeStyle = P.border;
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+
+    /* Universe 1 label */
+    ctx.font = '600 14px ' + FONT_MONO;
+    ctx.fillStyle = P.muted;
+    ctx.textAlign = 'right';
+    ctx.fillText('1', 544, 198);
+
+    /* Clipped intersection fill xy */
+    if (interP > 0) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(vx - sep, vy, vr, 0, Math.PI * 2);
+      ctx.clip();
+      ctx.fillStyle = P.primaryMid;
+      ctx.globalAlpha = env * interP;
+      ctx.beginPath();
+      ctx.arc(vx + sep, vy, vr, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    ctx.strokeStyle = P.primary;
+    ctx.lineWidth = 2.2;
+    drawCircleProg(ctx, vx - sep, vy, vr, vennP);
+    ctx.strokeStyle = P.mark;
+    drawCircleProg(ctx, vx + sep, vy, vr, vennP);
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = '600 20px ' + FONT_MONO;
+    ctx.fillStyle = P.primary;
+    ctx.fillText('x', vx - sep - 48, vy);
+    ctx.fillStyle = P.mark;
+    ctx.fillText('y', vx + sep + 48, vy);
+    if (interP > 0.2) {
+      ctx.globalAlpha = env * interP;
+      ctx.fillStyle = P.ink;
+      ctx.fillText('xy', vx, vy);
+      ctx.font = '400 14px ' + FONT_SERIF;
+      ctx.fillStyle = P.muted;
+      ctx.fillText(lang === 'el' ? 'λευκά πρόβατα (x και y)' : 'white sheep (x and y)', vx, 448);
+    }
+
+    /* Right: Fundamental law x² = x -> {0, 1} and x(1 − x) = 0 */
+    ctx.globalAlpha = env * eqP;
+    var rx = 910;
+    drawRoundRect(ctx, 640, 175, 520, 295, 6);
+    ctx.fillStyle = P.surface;
+    ctx.fill();
+    ctx.strokeStyle = P.border;
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+
+    ctx.font = '600 48px ' + FONT_MONO;
+    ctx.fillStyle = P.primary;
+    ctx.textAlign = 'center';
+    ctx.fillText('x² = x', rx, 260);
+
+    /* Two roots 0 and 1 crystallizing */
+    var rootP = easeOutBack(sub(t, 42.0, 43.3));
+    if (rootP > 0) {
+      var roots = [
+        { val: '0', sub: lang === 'el' ? 'ψευδές / κενό' : 'false / empty', x: rx - 110, col: P.muted, bg: P.bg },
+        { val: '1', sub: lang === 'el' ? 'αληθές / σύμπαν' : 'true / universe', x: rx + 110, col: P.primary, bg: P.primarySoft }
+      ];
+      for (var k = 0; k < 2; k++) {
+        var rt = roots[k];
+        ctx.save();
+        ctx.globalAlpha = env * clamp(rootP, 0, 1);
+        drawRoundRect(ctx, rt.x - 84, 326, 168, 92, 5);
+        ctx.fillStyle = rt.bg;
+        ctx.fill();
+        ctx.strokeStyle = rt.col;
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+        ctx.font = '600 32px ' + FONT_MONO;
+        ctx.fillStyle = rt.col;
+        ctx.fillText(rt.val, rt.x, 360);
+        ctx.font = '400 13px ' + FONT_SANS;
+        ctx.fillStyle = P.muted;
+        ctx.fillText(rt.sub, rt.x, 396);
+        ctx.restore();
+      }
+    }
+
+    /* Bottom banner: x(1 - x) = 0 */
+    if (ncP > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = env * ncP;
+      drawRoundRect(ctx, 250, 515, 780, 74, 5);
+      ctx.fillStyle = P.primarySoft;
+      ctx.fill();
+      ctx.strokeStyle = P.primary;
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+
+      ctx.font = '600 22px ' + FONT_MONO;
+      ctx.fillStyle = P.primary;
+      ctx.textAlign = 'center';
+      ctx.fillText('x(1 − x) = 0', 430, 553);
+
+      ctx.font = 'italic 16px ' + FONT_SERIF;
+      ctx.fillStyle = P.ink;
+      ctx.textAlign = 'left';
+      ctx.fillText(
+        lang === 'el' ? 'Η αρχή της μη αντίφασης ως αποτέλεσμα υπολογισμού' : 'Non-contradiction as a result of calculation',
+        560, 553
+      );
+      ctx.restore();
+    }
+
+    ctx.restore();
+  }
+
+  /* Reusable helper: draws Frege's towering geometric Begriffsschrift edifice */
+  function drawFregeEdifice(ctx, cx, baseY, scale, buildP, crackP, P, lang) {
+    ctx.save();
+    ctx.translate(cx, baseY);
+    ctx.scale(scale, scale);
+
+    /* Foundation plinth: Basic Law V (solid before fracture, split into two tilting halves on crack) */
+    var plinthW = 540, plinthH = 68;
+    var split = crackP * 11;
+
+    if (crackP <= 0.01) {
+      ctx.fillStyle = P.primarySoft;
+      ctx.strokeStyle = P.primary;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.rect(-plinthW / 2, -plinthH, plinthW, plinthH);
+      ctx.fill();
+      ctx.stroke();
+    } else {
+      /* Left half of plinth */
+      ctx.save();
+      ctx.translate(-split, crackP * 3);
+      ctx.rotate(-crackP * 0.018);
+      ctx.fillStyle = P.markSoft;
+      ctx.strokeStyle = P.mark;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.rect(-plinthW / 2, -plinthH, plinthW / 2 - 2, plinthH);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      /* Right half of plinth */
+      ctx.save();
+      ctx.translate(split, crackP * 4);
+      ctx.rotate(crackP * 0.02);
+      ctx.fillStyle = P.markSoft;
+      ctx.strokeStyle = P.mark;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.rect(2, -plinthH, plinthW / 2 - 2, plinthH);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    /* Plinth label */
+    ctx.font = '600 17px ' + FONT_MONO;
+    ctx.fillStyle = crackP > 0.05 ? P.mark : P.primary;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(lang === 'el' ? 'ΒΑΣΙΚΟΣ ΝΟΜΟΣ V' : 'BASIC LAW V', 0, -42);
+    ctx.font = 'italic 13px ' + FONT_SERIF;
+    ctx.fillStyle = P.muted;
+    ctx.fillText(
+      lang === 'el' ? 'Κάθε ιδιότητα ορίζει ένα σύνολο' : 'To every property corresponds a set',
+      0, -18
+    );
+
+    /* Three rising tiers of Begriffsschrift 2D girders */
+    var tiers = [
+      { y: -158, w: 460, nodes: 3, p0: 0.15, p1: 0.50 },
+      { y: -252, w: 360, nodes: 2, p0: 0.35, p1: 0.72 },
+      { y: -346, w: 240, nodes: 1, p0: 0.55, p1: 0.92 }
+    ];
+
+    for (var ti = 0; ti < tiers.length; ti++) {
+      var tr = tiers[ti];
+      var tp = easeOutCubic(clamp((buildP - tr.p0) / (tr.p1 - tr.p0), 0, 1));
+      if (tp <= 0) continue;
+
+      ctx.save();
+      var driftX = (ti % 2 === 0 ? -1 : 1) * crackP * (8 + ti * 5);
+      var driftRot = (ti % 2 === 0 ? -1 : 1) * crackP * (0.015 + ti * 0.012);
+      ctx.translate(driftX, -crackP * ti * 4);
+      ctx.rotate(driftRot);
+      ctx.globalAlpha *= tp;
+
+      /* Vertical support pillars from tier below */
+      var belowY = ti === 0 ? -plinthH : tiers[ti - 1].y;
+      ctx.strokeStyle = P.border;
+      ctx.lineWidth = 1.6;
+      drawLineProg(ctx, -tr.w / 2 + 28, belowY, -tr.w / 2 + 28, tr.y + 44, tp);
+      drawLineProg(ctx, tr.w / 2 - 28, belowY, tr.w / 2 - 28, tr.y + 44, tp);
+
+      /* Begriffsschrift horizontal girder */
+      var xL = -tr.w / 2, xR = tr.w / 2;
+      ctx.strokeStyle = P.ink;
+      ctx.lineWidth = 2.4;
+      /* Judgement stroke */
+      drawLineProg(ctx, xL, tr.y - 14, xL, tr.y + 18, tp);
+      /* Content stroke + concavity */
+      var concX = xL + 48;
+      drawLineProg(ctx, xL, tr.y + 2, concX, tr.y + 2, tp);
+      ctx.beginPath();
+      ctx.moveTo(concX, tr.y + 2);
+      ctx.quadraticCurveTo(concX + 16, tr.y + 18, concX + 32, tr.y + 2);
+      ctx.stroke();
+      ctx.font = 'italic 600 13px ' + FONT_SERIF;
+      ctx.fillStyle = P.primary;
+      ctx.fillText(['a', 'x', 'n'][ti], concX + 16, tr.y - 7);
+
+      /* Main horizontal bar */
+      drawLineProg(ctx, concX + 32, tr.y + 2, xR, tr.y + 2, tp);
+      /* Conditional drop */
+      var dropX = lerp(concX + 54, xR - 46, 0.45);
+      drawLineProg(ctx, dropX, tr.y + 2, dropX, tr.y + 42, tp);
+      drawLineProg(ctx, dropX, tr.y + 42, xR - 14, tr.y + 42, tp);
+
+      /* Formula markers at ends */
+      ctx.font = '600 13px ' + FONT_MONO;
+      ctx.fillStyle = P.muted;
+      ctx.textAlign = 'left';
+      var labelsTop = ['G(a)', '∀x P(x)', '0, 1, 2, 3, …'];
+      var labelsBot = ['F(a)', 'Q(x)', 'ℕ'];
+      ctx.fillText(labelsTop[ti], xR + 10, tr.y + 3);
+      ctx.fillText(labelsBot[ti], xR - 4, tr.y + 43);
+
+      ctx.restore();
+    }
+
+    /* Jagged hairline fracture shooting up from Basic Law V */
+    if (crackP > 0.01) {
+      ctx.save();
+      ctx.strokeStyle = P.mark;
+      ctx.lineWidth = 2.4;
+      var pts = [
+        [0, 6], [-4, -22], [8, -46], [-10, -78], [14, -124],
+        [-6, -172], [18, -226], [-4, -278], [10, -338]
+      ];
+      var segs = pts.length - 1;
+      var totalLen = crackP * segs;
+      ctx.beginPath();
+      ctx.moveTo(pts[0][0], pts[0][1]);
+      for (var s = 0; s < segs; s++) {
+        var sp = clamp(totalLen - s, 0, 1);
+        if (sp <= 0) break;
+        ctx.lineTo(lerp(pts[s][0], pts[s + 1][0], sp), lerp(pts[s][1], pts[s + 1][1], sp));
+      }
+      ctx.stroke();
+
+      /* Secondary branch crack */
+      if (crackP > 0.45) {
+        var bp = clamp((crackP - 0.45) / 0.55, 0, 1);
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(-10, -78);
+        ctx.lineTo(lerp(-10, -82, bp), lerp(-78, -148, bp));
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(14, -124);
+        ctx.lineTo(lerp(14, 96, bp), lerp(-124, -196, bp));
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    ctx.restore();
+  }
+
+  /* Beat 2.2: Frege's Begriffsschrift & Rising Edifice (46.5s – 57.0s) */
+  function renderBeat2_2(ctx, t, P, lang) {
+    var env = fadeEnvelope(t, 46.5, 57.0, 0.65, 0.0); /* flows directly into Beat 2.3 */
+    if (env <= 0.001) return;
+    ctx.save();
+    ctx.globalAlpha = env;
+
+    var drawF = easeOutCubic(sub(t, 46.8, 50.2));
+    var zoomOut = easeInOutCubic(sub(t, 51.0, 53.2));
+    var towerBuild = easeOutCubic(sub(t, 51.6, 56.2));
+
+    /* Phase A (46.5–52.0): Close-up of Frege's 1879 Begriffsschrift uniting Aristotle & Stoics */
+    if (zoomOut < 0.98) {
+      ctx.save();
+      ctx.globalAlpha = env * (1 - zoomOut);
+
+      ctx.textAlign = 'center';
+      ctx.font = '600 22px ' + FONT_SERIF;
+      ctx.fillStyle = P.ink;
+      ctx.fillText('Gottlob Frege · Begriffsschrift (1879)', 640, 126);
+
+      /* Two ancient ribbons merging */
+      ctx.font = '500 13px ' + FONT_MONO;
+      ctx.fillStyle = P.primary;
+      ctx.fillText(lang === 'el' ? 'Αριστοτέλης (κατηγορήματα)  +  Στωικοί (σύνδεσμοι)' : 'Aristotle (predicates)  +  Stoics (connectives)', 640, 158);
+
+      /* Large architectural Begriffsschrift diagram */
+      var bx = 260, by = 320;
+      ctx.strokeStyle = P.ink;
+      ctx.lineWidth = 3.2;
+      /* Judgement stroke */
+      drawLineProg(ctx, bx, by - 36, bx, by + 36, clamp(drawF * 3, 0, 1));
+      /* Content stroke */
+      ctx.lineWidth = 2.4;
+      drawLineProg(ctx, bx, by, bx + 95, by, clamp((drawF - 0.15) * 3, 0, 1));
+      /* Quantifier concavity */
+      if (drawF > 0.3) {
+        var qp = clamp((drawF - 0.3) * 3, 0, 1);
+        ctx.beginPath();
+        ctx.moveTo(bx + 95, by);
+        ctx.quadraticCurveTo(bx + 126, by + 32 * qp, bx + 158, by);
+        ctx.stroke();
+        ctx.font = 'italic 700 24px ' + FONT_SERIF;
+        ctx.fillStyle = P.primary;
+        ctx.textAlign = 'center';
+        ctx.fillText('a', bx + 126, by - 12);
+      }
+      /* Main line to G(a) */
+      drawLineProg(ctx, bx + 158, by, bx + 380, by, clamp((drawF - 0.45) * 3, 0, 1));
+      /* Vertical conditional branch down to F(a) */
+      drawLineProg(ctx, bx + 260, by, bx + 260, by + 110, clamp((drawF - 0.6) * 3.5, 0, 1));
+      drawLineProg(ctx, bx + 260, by + 110, bx + 380, by + 110, clamp((drawF - 0.72) * 3.5, 0, 1));
+
+      if (drawF > 0.75) {
+        var lp = clamp((drawF - 0.75) * 4, 0, 1);
+        ctx.globalAlpha = env * (1 - zoomOut) * lp;
+        ctx.font = '600 28px ' + FONT_MONO;
+        ctx.fillStyle = P.ink;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('G(a)', bx + 398, by);
+        ctx.fillText('F(a)', bx + 398, by + 110);
+
+        /* Modern linear equivalent badge */
+        drawRoundRect(ctx, 795, 290, 345, 76, 6);
+        ctx.fillStyle = P.primarySoft;
+        ctx.fill();
+        ctx.strokeStyle = P.primary;
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+        ctx.font = '600 24px ' + FONT_MONO;
+        ctx.fillStyle = P.primary;
+        ctx.textAlign = 'center';
+        ctx.fillText('∀a (F(a) → G(a))', 967, 329);
+
+        ctx.font = 'italic 15px ' + FONT_SERIF;
+        ctx.fillStyle = P.muted;
+        ctx.fillText(
+          lang === 'el' ? '«Για κάθε a, αν το a είναι F, τότε είναι G»' : '“For every a, if a is F, then a is G”',
+          967, 398
+        );
+      }
+
+      ctx.restore();
+    }
+
+    /* Phase B (51.0–57.0): Pull back to reveal Frege's towering edifice of arithmetic */
+    if (zoomOut > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = env * zoomOut;
+      var edificeX = lerp(640, 880, easeInOutCubic(sub(t, 56.0, 57.0)));
+      drawFregeEdifice(ctx, edificeX, 610, lerp(1.18, 1.0, zoomOut), towerBuild, 0, P, lang);
+
+      ctx.textAlign = 'center';
+      ctx.font = '600 20px ' + FONT_SERIF;
+      ctx.fillStyle = P.ink;
+      ctx.fillText(
+        lang === 'el' ? 'Θεμελιώδεις Νόμοι της Αριθμητικής (1893)' : 'Basic Laws of Arithmetic (1893)',
+        edificeX, 134
+      );
+      ctx.restore();
+    }
+
+    ctx.restore();
+  }
+
+  /* Beat 2.3 & 2.4: Russell's 1902 Letter, Paradox Loop & Fracture (57.0s – 72.5s) */
+  function renderBeat2_3_and_4(ctx, t, P, lang) {
+    if (t < 57.0 || t > 73.2) return;
+    var env = fadeEnvelope(t, 57.0, 72.8, 0.0, 0.7);
+    if (env <= 0.001) return;
+    ctx.save();
+    ctx.globalAlpha = env;
+
+    var letterFlight = easeOutCubic(sub(t, 57.2, 59.4));
+    var unfoldP = easeOutCubic(sub(t, 59.4, 61.2));
+    var paradoxEnter = easeOutCubic(sub(t, 64.0, 65.5));
+    var crackP = easeInOutCubic(sub(t, 67.6, 71.2));
+
+    /* Right side: Frege's Edifice standing, then fracturing under Basic Law V */
+    drawFregeEdifice(ctx, 880, 610, 0.96, 1.0, crackP, P, lang);
+
+    /* Subtle ex falso note after fracture */
+    if (crackP > 0.65) {
+      var efP = easeOutCubic(clamp((crackP - 0.65) / 0.35, 0, 1));
+      ctx.save();
+      ctx.globalAlpha = env * efP;
+      drawRoundRect(ctx, 680, 118, 400, 48, 5);
+      ctx.fillStyle = P.markSoft;
+      ctx.fill();
+      ctx.strokeStyle = P.mark;
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+      ctx.font = '600 14px ' + FONT_MONO;
+      ctx.fillStyle = P.mark;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(
+        lang === 'el' ? 'P ∧ ¬P  ⊢  οτιδήποτε (κρίση των θεμελίων)' : 'P ∧ ¬P  ⊢  anything (crisis in the foundations)',
+        880, 142
+      );
+      ctx.restore();
+    }
+
+    /* Left side Phase 1 (57.0–64.8): Russell's 16 June 1902 Letter arriving & unfolding */
+    var letterFadeOut = 1 - easeInOutCubic(sub(t, 63.8, 65.0));
+    if (letterFadeOut > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = env * letterFadeOut;
+
+      var lx = lerp(-120, 315, letterFlight);
+      var ly = lerp(180, 365, letterFlight) - Math.sin(letterFlight * Math.PI) * 55;
+      var tilt = lerp(-0.14, 0, letterFlight);
+
+      ctx.translate(lx, ly);
+      ctx.rotate(tilt);
+
+      var cardW = lerp(190, 420, unfoldP);
+      var cardH = lerp(120, 290, unfoldP);
+
+      /* Paper sheet */
+      drawRoundRect(ctx, -cardW / 2, -cardH / 2, cardW, cardH, 5);
+      ctx.fillStyle = P.paper;
+      ctx.fill();
+      ctx.strokeStyle = P.paperStroke;
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+
+      /* Envelope flap folding open */
+      if (unfoldP < 0.85) {
+        ctx.save();
+        ctx.globalAlpha *= (1 - unfoldP / 0.85);
+        ctx.beginPath();
+        ctx.moveTo(-cardW / 2, -cardH / 2);
+        ctx.lineTo(0, lerp(10, -cardH * 0.7, unfoldP));
+        ctx.lineTo(cardW / 2, -cardH / 2);
+        ctx.strokeStyle = P.paperStroke;
+        ctx.stroke();
+        /* Ochre wax seal */
+        ctx.fillStyle = P.mark;
+        ctx.beginPath();
+        ctx.arc(0, 8, 9, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      /* Letter text once unfolded */
+      if (unfoldP > 0.45) {
+        var tp = clamp((unfoldP - 0.45) / 0.55, 0, 1);
+        ctx.save();
+        ctx.globalAlpha *= tp;
+
+        ctx.font = '600 13px ' + FONT_MONO;
+        ctx.fillStyle = P.mark;
+        ctx.textAlign = 'left';
+        ctx.fillText('16 JUNE 1902', -cardW / 2 + 28, -cardH / 2 + 34);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = P.muted;
+        ctx.fillText('B. Russell → G. Frege', cardW / 2 - 28, -cardH / 2 + 34);
+
+        ctx.strokeStyle = P.borderSoft;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(-cardW / 2 + 28, -cardH / 2 + 52);
+        ctx.lineTo(cardW / 2 - 28, -cardH / 2 + 52);
+        ctx.stroke();
+
+        ctx.textAlign = 'center';
+        ctx.font = '600 30px ' + FONT_MONO;
+        ctx.fillStyle = P.ink;
+        ctx.fillText('R = { x | x ∉ x }', 0, -4);
+
+        ctx.font = 'italic 16px ' + FONT_SERIF;
+        ctx.fillStyle = P.muted;
+        var q1 = lang === 'el' ? 'Το σύνολο των συνόλων' : 'The set of all sets';
+        var q2 = lang === 'el' ? 'που δεν ανήκουν στον εαυτό τους.' : 'that do not belong to themselves.';
+        ctx.fillText(q1, 0, 48);
+        ctx.fillText(q2, 0, 72);
+
+        ctx.font = '600 18px ' + FONT_MONO;
+        ctx.fillStyle = P.mark;
+        ctx.fillText('R ∈ R ?', 0, 114);
+
+        ctx.restore();
+      }
+
+      ctx.restore();
+    }
+
+    /* Left side Phase 2 (64.0–72.5): The Self-Reference + Negation Oscillation Loop */
+    if (paradoxEnter > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = env * paradoxEnter;
+      var px = 315, py = 365;
+
+      /* Outer set boundary R */
+      var pulse = Math.sin((t - 64.0) * 5.2);
+      var isIn = pulse >= 0;
+
+      ctx.fillStyle = isIn ? P.primarySoft : P.markSoft;
+      ctx.beginPath();
+      ctx.arc(px, py, 132, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = isIn ? P.primary : P.mark;
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.arc(px, py, 132, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.font = '600 18px ' + FONT_MONO;
+      ctx.fillStyle = P.muted;
+      ctx.textAlign = 'center';
+      ctx.fillText('R = { x | x ∉ x }', px, py - 156);
+
+      /* Orbiting self-referential figure-eight / ejection path */
+      var phase = (t - 64.0) * 2.6;
+      var dotX = px + Math.cos(phase) * 162;
+      var dotY = py + Math.sin(phase * 2) * 52;
+
+      /* Trace the self-referential negation loop */
+      ctx.strokeStyle = P.mark;
+      ctx.lineWidth = 1.6;
+      ctx.setLineDash([5, 5]);
+      ctx.beginPath();
+      for (var a = 0; a <= Math.PI * 2 + 0.05; a += 0.1) {
+        var tx = px + Math.cos(a) * 162;
+        var ty = py + Math.sin(a * 2) * 52;
+        if (a === 0) ctx.moveTo(tx, ty);
+        else ctx.lineTo(tx, ty);
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      /* Moving element R itself */
+      var insideNow = Math.hypot(dotX - px, dotY - py) < 132;
+      ctx.fillStyle = insideNow ? P.primary : P.mark;
+      ctx.beginPath();
+      ctx.arc(dotX, dotY, 22, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.font = '600 18px ' + FONT_MONO;
+      ctx.fillStyle = P.bg;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('R', dotX, dotY + 1);
+
+      /* Oscillating logical readout */
+      drawRoundRect(ctx, px - 145, 535, 290, 56, 5);
+      ctx.fillStyle = P.surface;
+      ctx.fill();
+      ctx.strokeStyle = P.mark;
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+
+      ctx.font = '600 22px ' + FONT_MONO;
+      ctx.fillStyle = insideNow ? P.primary : P.mark;
+      ctx.fillText(insideNow ? 'R ∈ R  ⇒  R ∉ R' : 'R ∉ R  ⇒  R ∈ R', px, 564);
+
+      /* Energy beam linking the paradox loop to Basic Law V when fracture begins */
+      if (crackP > 0.01) {
+        ctx.save();
+        ctx.strokeStyle = P.mark;
+        ctx.lineWidth = 2;
+        ctx.setLineDash([6, 4]);
+        drawLineProg(ctx, px + 148, 564, 620, 576, clamp(crackP * 3, 0, 1));
+        ctx.restore();
+      }
+
+      ctx.restore();
+    }
+
+    ctx.restore();
+  }
+
+  /* Beat 2.5: The Core Pattern (Tool & Limit) + 9-Act Horizon (72.5s – 80.0s) */
+  function renderBeat2_5(ctx, t, P, lang) {
+    var env = fadeEnvelope(t, 72.5, 80.0, 0.7, 0.0);
+    if (env <= 0.001) return;
+    ctx.save();
+    ctx.globalAlpha = env;
+
+    var leftP = easeOutCubic(sub(t, 72.8, 74.2));
+    var rightP = easeOutCubic(sub(t, 73.5, 74.9));
+    var arcP = easeOutCubic(sub(t, 75.0, 77.2));
+
+    ctx.textAlign = 'center';
+    ctx.font = '600 28px ' + FONT_SERIF;
+    ctx.fillStyle = P.ink;
+    ctx.fillText(
+      lang === 'el' ? 'Το επαναλαμβανόμενο σχήμα' : 'The Recurring Pattern',
+      640, 148
+    );
+
+    /* Two balanced cards: Tool vs Limit */
+    var cards = [
+      {
+        x: 165, p: leftP, color: P.primary, soft: P.primarySoft,
+        kicker: lang === 'el' ? 'ΕΡΓΑΛΕΙΟ' : 'NEW TOOL',
+        title: lang === 'el' ? 'Ακριβής τυπική λογική' : 'Precise Formal Logic',
+        lines: lang === 'el'
+          ? ['Ποσοδείκτες, συναρτήσεις, απόδειξη χωρίς κενά', 'Βάση για τον υπολογισμό και τους ελεγκτές']
+          : ['Quantifiers, functions, gapless deduction', 'Foundation for computation and proof checkers']
+      },
+      {
+        x: 685, p: rightP, color: P.mark, soft: P.markSoft,
+        kicker: lang === 'el' ? 'ΑΚΡΙΒΕΣ ΟΡΙΟ' : 'EXACT LIMIT',
+        title: lang === 'el' ? 'Αυτοαναφορά + άρνηση' : 'Self-Reference + Negation',
+        lines: lang === 'el'
+          ? ['Russell (1902) · Gödel (1931) · Turing (1936)', 'Κάθε πλήρες σύστημα συναντά το δικό του όριο']
+          : ['Russell (1902) · Gödel (1931) · Turing (1936)', 'Every complete system meets its own boundary']
+      }
+    ];
+
+    for (var i = 0; i < 2; i++) {
+      var c = cards[i];
+      ctx.save();
+      ctx.globalAlpha = env * c.p;
+      var cy = 196 + (1 - c.p) * 20;
+      drawRoundRect(ctx, c.x, cy, 430, 210, 6);
+      ctx.fillStyle = c.soft;
+      ctx.fill();
+      ctx.strokeStyle = c.color;
+      ctx.lineWidth = 1.8;
+      ctx.stroke();
+
+      ctx.textAlign = 'left';
+      ctx.font = '600 12px ' + FONT_MONO;
+      ctx.fillStyle = c.color;
+      ctx.fillText(c.kicker, c.x + 28, cy + 36);
+
+      ctx.font = '600 23px ' + FONT_SERIF;
+      ctx.fillStyle = P.ink;
+      ctx.fillText(c.title, c.x + 28, cy + 78);
+
+      ctx.font = '400 15px ' + FONT_SANS;
+      ctx.fillStyle = P.muted;
+      ctx.fillText(c.lines[0], c.x + 28, cy + 124);
+      ctx.fillText(c.lines[1], c.x + 28, cy + 154);
+      ctx.restore();
+    }
+
+    /* Connecting emblem between the two cards */
+    ctx.save();
+    ctx.globalAlpha = env * rightP;
+    ctx.font = '600 24px ' + FONT_MONO;
+    ctx.fillStyle = P.muted;
+    ctx.textAlign = 'center';
+    ctx.fillText('⇄', 640, 302);
+    ctx.restore();
+
+    /* 9-Act Horizon Rail at bottom */
+    if (arcP > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = env * arcP;
+      var railY = 518;
+      var startX = 140, endX = 1140;
+
+      ctx.strokeStyle = P.border;
+      ctx.lineWidth = 1.6;
+      drawLineProg(ctx, startX, railY, endX, railY, arcP);
+
+      /* Lit segment for Acts I–II */
+      ctx.strokeStyle = P.primary;
+      ctx.lineWidth = 3;
+      drawLineProg(ctx, startX, railY, startX + (endX - startX) * (1 / 8), railY, arcP);
+
+      var roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'];
+      var shortNames = lang === 'el'
+        ? ['Leibniz', 'Russell', 'Tractatus', 'Gödel/Turing', 'Κυκλώματα', 'Έρευνες', 'Μάθηση', 'Επαλήθευση', 'Επίλογος']
+        : ['Leibniz', 'Russell', 'Tractatus', 'Gödel/Turing', 'Circuits', 'Use', 'Learning', 'Proofs', 'Epilogue'];
+
+      for (var k = 0; k < 9; k++) {
+        var nx = lerp(startX, endX, k / 8);
+        var done = k < 2;
+        var next = k === 2;
+        ctx.beginPath();
+        ctx.arc(nx, railY, done ? 8 : next ? 7 : 5, 0, Math.PI * 2);
+        ctx.fillStyle = done ? P.primary : next ? P.mark : P.bg;
+        ctx.fill();
+        ctx.strokeStyle = done ? P.primary : next ? P.mark : P.border;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.font = '600 12px ' + FONT_MONO;
+        ctx.fillStyle = done ? P.primary : next ? P.mark : P.muted;
+        ctx.textAlign = 'center';
+        ctx.fillText(roman[k], nx, railY - 18);
+
+        ctx.font = '400 12px ' + FONT_SANS;
+        ctx.fillStyle = done || next ? P.ink : P.muted;
+        ctx.fillText(shortNames[k], nx, railY + 24);
+      }
+
+      ctx.font = 'italic 15px ' + FONT_SERIF;
+      ctx.fillStyle = P.muted;
+      ctx.textAlign = 'center';
+      ctx.fillText(
+        lang === 'el' ? 'Επόμενη πράξη: Πράξη Γ΄ — Ο πρώιμος Wittgenstein και το Tractatus (1921)' : 'Next: Act III — The Early Wittgenstein and the Tractatus (1921)',
+        640, 594
+      );
+      ctx.restore();
+    }
+
+    ctx.restore();
+  }
+
+  /* Optional in-canvas subtitles for MP4 export mode */
+  function drawExportCaption(ctx, t, P, lang) {
+    if (!state.captionsInCanvas) return;
+    var beat = BEATS[currentBeatIndex(t)];
+    var text = beat.caption[lang];
+    ctx.save();
+    ctx.fillStyle = P.dark ? 'rgba(19, 22, 24, 0.86)' : 'rgba(251, 251, 249, 0.90)';
+    ctx.fillRect(0, 646, 1280, 74);
+    ctx.strokeStyle = P.borderSoft;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(0, 646);
+    ctx.lineTo(1280, 646);
+    ctx.stroke();
+
+    ctx.font = '400 18px ' + FONT_SERIF;
+    ctx.fillStyle = P.ink;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, 640, 684, 1180);
+    ctx.restore();
+  }
+
+  /* ==========================================================================
+     8. MASTER DETERMINISTIC RENDER FUNCTION
+     ========================================================================== */
+
+  var canvas = document.getElementById('stage');
+  var ctx = canvas.getContext('2d');
+
+  function resizeCanvas() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    var rect = canvas.getBoundingClientRect();
+    var targetW = Math.max(640, Math.round(rect.width * dpr));
+    var targetH = Math.max(360, Math.round(rect.height * dpr));
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW;
+      canvas.height = targetH;
+    }
+  }
+
+  function renderFrame(t) {
+    resizeCanvas();
+    var P = getPalette();
+    var scaleX = canvas.width / 1280;
+    var scaleY = canvas.height / 720;
+
+    ctx.save();
+    ctx.setTransform(scaleX, 0, 0, scaleY, 0, 0);
+
+    drawBackdrop(ctx, t, P, state.lang);
+
+    /* Act I */
+    if (t <= 6.0) renderBeat1_1(ctx, t, P, state.lang);
+    if (t >= 5.2 && t <= 15.0) renderBeat1_2(ctx, t, P, state.lang);
+    if (t >= 14.2 && t <= 22.0) renderBeat1_3(ctx, t, P, state.lang);
+    if (t >= 21.2 && t <= 31.5) renderBeat1_4(ctx, t, P, state.lang);
+    if (t >= 30.8 && t <= 38.5) renderBeat1_5(ctx, t, P, state.lang);
+
+    /* Act II */
+    if (t >= 37.8 && t <= 47.0) renderBeat2_1(ctx, t, P, state.lang);
+    if (t >= 46.3 && t <= 57.2) renderBeat2_2(ctx, t, P, state.lang);
+    if (t >= 56.9 && t <= 73.2) renderBeat2_3_and_4(ctx, t, P, state.lang);
+    if (t >= 72.3) renderBeat2_5(ctx, t, P, state.lang);
+
+    drawExportCaption(ctx, t, P, state.lang);
+
+    ctx.restore();
+    updateHUD(t);
+  }
+
+  /* ==========================================================================
+     9. PLAYER UI, SCRUBBER, STORYBOARD CARDS & CONTROLS
+     ========================================================================== */
+
+  var els = {
+    brandSub: document.getElementById('brandSub'),
+    protoBadge: document.getElementById('protoBadge'),
+    essayLink: document.getElementById('essayLink'),
+    langBtn: document.getElementById('langBtn'),
+    soundBtn: document.getElementById('soundBtn'),
+    themeBtn: document.getElementById('themeBtn'),
+    canvasWrap: document.getElementById('canvasWrap'),
+    playOverlay: document.getElementById('playOverlay'),
+    overlayPlayBtn: document.getElementById('overlayPlayBtn'),
+    overlayPlayLabel: document.getElementById('overlayPlayLabel'),
+    captionAct: document.getElementById('captionAct'),
+    captionBeat: document.getElementById('captionBeat'),
+    captionText: document.getElementById('captionText'),
+    timeCur: document.getElementById('timeCur'),
+    timeDur: document.getElementById('timeDur'),
+    scrubber: document.getElementById('scrubber'),
+    scrubberTrack: document.getElementById('scrubberTrack'),
+    scrubberFill: document.getElementById('scrubberFill'),
+    scrubberThumb: document.getElementById('scrubberThumb'),
+    playBtn: document.getElementById('playBtn'),
+    prevBeatBtn: document.getElementById('prevBeatBtn'),
+    nextBeatBtn: document.getElementById('nextBeatBtn'),
+    restartBtn: document.getElementById('restartBtn'),
+    speedBtn: document.getElementById('speedBtn'),
+    jumpAct1: document.getElementById('jumpAct1'),
+    jumpAct2: document.getElementById('jumpAct2'),
+    fsBtn: document.getElementById('fsBtn'),
+    sbHeading: document.getElementById('sbHeading'),
+    sbSub: document.getElementById('sbSub'),
+    actsGrid: document.getElementById('actsGrid'),
+    shortcutsText: document.getElementById('shortcutsText'),
+    exportHint: document.getElementById('exportHint')
+  };
+
+  function fmtTime(sec) {
+    var s = Math.max(0, Math.floor(sec + 0.001));
+    var m = Math.floor(s / 60);
+    var r = s % 60;
+    return m + ':' + (r < 10 ? '0' : '') + r;
+  }
+
+  function buildScrubberTicks() {
+    for (var i = 1; i < BEATS.length; i++) {
+      var tick = document.createElement('span');
+      tick.className = 'scrubber-tick' + (BEATS[i].start === ACT2_START ? ' act-split' : '');
+      tick.style.left = ((BEATS[i].start / TOTAL_DURATION) * 100).toFixed(3) + '%';
+      els.scrubberTrack.appendChild(tick);
+    }
+  }
+
+  function buildStoryboardCards() {
+    var tr = UI_TEXT[state.lang];
+    els.actsGrid.innerHTML = '';
+    for (var i = 0; i < STORYBOARD_ACTS.length; i++) {
+      var a = STORYBOARD_ACTS[i];
+      var card = document.createElement(a.playable ? 'button' : 'div');
+      if (a.playable) card.type = 'button';
+      card.className = 'act-card ' + (a.playable ? 'playable' : 'planned');
+      card.dataset.actIdx = String(i);
+      card.style.textAlign = 'left';
+      card.innerHTML =
+        '<div class="act-card-top">' +
+          '<span class="act-num">' + (state.lang === 'el' ? 'ΠΡΑΞΗ ' : 'ACT ') + a.num + '</span>' +
+          '<span class="act-era">' + a.era + '</span>' +
+        '</div>' +
+        '<h3 class="act-title">' + a.title[state.lang] + '</h3>' +
+        '<p class="act-desc">' + a.desc[state.lang] + '</p>' +
+        '<div class="act-status">' + (a.playable ? tr.statusLive : tr.statusPlanned) + '</div>';
+      if (a.playable) {
+        (function (jumpT) {
+          card.addEventListener('click', function () {
+            seek(jumpT);
+            startPlayback();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        })(a.jumpT);
+      }
+      els.actsGrid.appendChild(card);
+    }
+  }
+
+  function applyLanguage() {
+    var tr = UI_TEXT[state.lang];
+    document.documentElement.lang = state.lang;
+    document.title = tr.docTitle;
+    els.brandSub.textContent = tr.brandSub;
+    els.protoBadge.textContent = tr.protoBadge;
+    els.essayLink.textContent = tr.essayLink;
+    els.essayLink.href = tr.essayHref;
+    els.langBtn.textContent = tr.langSwitch;
+    els.prevBeatBtn.textContent = tr.prevBeat;
+    els.nextBeatBtn.textContent = tr.nextBeat;
+    els.jumpAct1.textContent = tr.jump1;
+    els.jumpAct2.textContent = tr.jump2;
+    els.sbHeading.textContent = tr.sbHeading;
+    els.sbSub.textContent = tr.sbSub;
+    els.shortcutsText.innerHTML = tr.shortcuts;
+    els.exportHint.textContent = tr.exportHint;
+    els.timeDur.textContent = fmtTime(TOTAL_DURATION);
+    buildStoryboardCards();
+    updateButtons();
+    state.lastBeatIdx = -1;
+    renderFrame(state.t);
+  }
+
+  function updateButtons() {
+    var tr = UI_TEXT[state.lang];
+    var isDark = document.documentElement.classList.contains('dark');
+    els.themeBtn.textContent = isDark ? tr.themeLight : tr.themeDark;
+    els.soundBtn.textContent = state.sound ? tr.soundOn : tr.soundOff;
+    els.soundBtn.setAttribute('aria-pressed', state.sound ? 'true' : 'false');
+    els.soundBtn.classList.toggle('active', state.sound);
+    els.playBtn.textContent = state.playing ? tr.pause : tr.play;
+    els.playOverlay.classList.toggle('hidden', state.playing);
+    if (!state.playing) {
+      els.overlayPlayLabel.textContent =
+        state.t >= TOTAL_DURATION - 0.1 ? tr.overlayReplay :
+        state.t > 0.2 ? tr.overlayResume : tr.overlayPlay;
+    }
+  }
+
+  function updateHUD(t) {
+    var pct = clamp((t / TOTAL_DURATION) * 100, 0, 100);
+    els.scrubberFill.style.width = pct.toFixed(3) + '%';
+    els.scrubberThumb.style.left = pct.toFixed(3) + '%';
+    els.scrubber.setAttribute('aria-valuenow', t.toFixed(1));
+    els.timeCur.textContent = fmtTime(t);
+
+    var bi = currentBeatIndex(t);
+    var beat = BEATS[bi];
+    if (bi !== state.lastBeatIdx) {
+      state.lastBeatIdx = bi;
+      var tr = UI_TEXT[state.lang];
+      els.captionAct.textContent = beat.actLabel[state.lang];
+      els.captionBeat.textContent = tr.beatWord + ' ' + (bi + 1) + ' / ' + BEATS.length;
+      els.captionText.textContent = beat.caption[state.lang];
+      els.jumpAct1.classList.toggle('current', beat.act === 1);
+      els.jumpAct2.classList.toggle('current', beat.act === 2);
+      var cards = els.actsGrid.querySelectorAll('.act-card.playable');
+      cards.forEach(function (c) {
+        c.classList.toggle('active', Number(c.dataset.actIdx) === beat.act - 1);
+      });
+    }
+  }
+
+  function resetSoundMarksAfter(t) {
+    for (var i = 0; i < SOUND_CUES.length; i++) {
+      if (SOUND_CUES[i].t >= t) {
+        delete state.soundMarksFired[SOUND_CUES[i].id];
+      } else {
+        state.soundMarksFired[SOUND_CUES[i].id] = true;
+      }
+    }
+  }
+
+  function seek(t) {
+    state.t = clamp(t, 0, TOTAL_DURATION);
+    resetSoundMarksAfter(state.t);
+    renderFrame(state.t);
+    updateButtons();
+  }
+
+  function startPlayback() {
+    if (state.t >= TOTAL_DURATION - 0.05) {
+      state.t = 0;
+      resetSoundMarksAfter(0);
+    }
+    if (state.sound) ensureAudio();
+    state.playing = true;
+    state.lastRaf = performance.now();
+    updateButtons();
+    requestAnimationFrame(tick);
+  }
+
+  function pausePlayback() {
+    state.playing = false;
+    state.lastRaf = null;
+    updateButtons();
+  }
+
+  function togglePlayback() {
+    if (state.playing) pausePlayback();
+    else startPlayback();
+  }
+
+  function tick(now) {
+    if (!state.playing) return;
+    var dt = Math.min(0.08, (now - (state.lastRaf || now)) / 1000) * state.speed;
+    state.lastRaf = now;
+    var prevT = state.t;
+    state.t = Math.min(TOTAL_DURATION, state.t + dt);
+    checkSoundCues(prevT, state.t);
+    renderFrame(state.t);
+    if (state.t >= TOTAL_DURATION) {
+      pausePlayback();
+      return;
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function stepBeat(delta) {
+    var bi = currentBeatIndex(state.t);
+    var target;
+    if (delta < 0 && state.t - BEATS[bi].start > 1.2) {
+      target = bi;
+    } else {
+      target = clamp(bi + delta, 0, BEATS.length - 1);
+    }
+    seek(BEATS[target].start + 0.01);
+  }
+
+  /* Event listeners */
+  els.playBtn.addEventListener('click', togglePlayback);
+  els.overlayPlayBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    startPlayback();
+  });
+  els.canvasWrap.addEventListener('click', togglePlayback);
+  els.prevBeatBtn.addEventListener('click', function () { stepBeat(-1); });
+  els.nextBeatBtn.addEventListener('click', function () { stepBeat(1); });
+  els.restartBtn.addEventListener('click', function () { seek(0); startPlayback(); });
+
+  var SPEEDS = [0.75, 1, 1.25];
+  els.speedBtn.addEventListener('click', function () {
+    var idx = (SPEEDS.indexOf(state.speed) + 1) % SPEEDS.length;
+    state.speed = SPEEDS[idx];
+    els.speedBtn.textContent = state.speed + '×';
+  });
+
+  els.jumpAct1.addEventListener('click', function () { seek(0); });
+  els.jumpAct2.addEventListener('click', function () { seek(ACT2_START); });
+
+  els.langBtn.addEventListener('click', function () {
+    state.lang = state.lang === 'en' ? 'el' : 'en';
+    applyLanguage();
+  });
+
+  els.soundBtn.addEventListener('click', function () {
+    state.sound = !state.sound;
+    if (state.sound) {
+      ensureAudio();
+      playTone(330, 0.28, 0.025, 'sine');
+    }
+    updateButtons();
+  });
+
+  els.themeBtn.addEventListener('click', function () {
+    var isDark = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('hw-tlp-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    updateButtons();
+    renderFrame(state.t);
+  });
+
+  els.fsBtn.addEventListener('click', function () {
+    var card = document.querySelector('.stage-card');
+    if (!document.fullscreenElement) {
+      if (card.requestFullscreen) card.requestFullscreen();
+    } else if (document.exitFullscreen) {
+      document.exitFullscreen();
+    }
+  });
+
+  /* Scrubber pointer dragging */
+  var dragging = false;
+  function scrubFromClientX(clientX) {
+    var r = els.scrubberTrack.getBoundingClientRect();
+    var u = clamp((clientX - r.left) / r.width, 0, 1);
+    seek(u * TOTAL_DURATION);
+  }
+  els.scrubber.addEventListener('pointerdown', function (e) {
+    dragging = true;
+    els.scrubber.setPointerCapture(e.pointerId);
+    scrubFromClientX(e.clientX);
+  });
+  els.scrubber.addEventListener('pointermove', function (e) {
+    if (dragging) scrubFromClientX(e.clientX);
+  });
+  els.scrubber.addEventListener('pointerup', function () { dragging = false; });
+  els.scrubber.addEventListener('pointercancel', function () { dragging = false; });
+
+  /* Keyboard shortcuts */
+  window.addEventListener('keydown', function (e) {
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+    if (e.code === 'Space') { e.preventDefault(); togglePlayback(); }
+    else if (e.code === 'ArrowRight') { e.preventDefault(); stepBeat(1); }
+    else if (e.code === 'ArrowLeft') { e.preventDefault(); stepBeat(-1); }
+    else if (e.key === 'r' || e.key === 'R') { seek(0); }
+    else if (e.key === 'm' || e.key === 'M') { els.soundBtn.click(); }
+    else if (e.key === 'f' || e.key === 'F') { els.fsBtn.click(); }
+  });
+
+  window.addEventListener('resize', function () { renderFrame(state.t); });
+
+  /* ==========================================================================
+     10. DETERMINISTIC EXPORT API (FOR HEADLESS CHROME -> 60FPS MP4)
+     ========================================================================== */
+
+  window.__STORY__ = {
+    duration: TOTAL_DURATION,
+    beats: BEATS,
+    seek: function (t) {
+      pausePlayback();
+      seek(t);
+    },
+    setLang: function (lang) {
+      if (lang === 'en' || lang === 'el') {
+        state.lang = lang;
+        applyLanguage();
+      }
+    },
+    setTheme: function (mode) {
+      document.documentElement.classList.toggle('dark', mode === 'dark');
+      updateButtons();
+      renderFrame(state.t);
+    },
+    getState: function () {
+      return { t: state.t, lang: state.lang, beat: currentBeatIndex(state.t), duration: TOTAL_DURATION };
+    }
+  };
+
+  /* Boot */
+  buildScrubberTicks();
+  applyLanguage();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { renderFrame(state.t); });
+  }
+  if (params.get('autoplay') === '1') {
+    startPlayback();
+  }
+})();
+</script>
+</body>
+</html>

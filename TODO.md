@@ -6,20 +6,23 @@ item is finished, move it to `DONE.md` with the date.
 
 ## Status
 
-- As of the close of the session of 2026-12-17. **Two local commits wait
+- As of the close of the session of 2026-12-17. **Three local commits wait
   for a push**: (1) `5c171cf` — four minor consistency fixes in
   `Logiki_Glossa_Michanes.md`, the full parallel English edition
   (`Language_Logic_Machines.md`, 18 English SVG diagrams in `docs/images/en/`
   and PNGs in `docs/images/en/png/`, `docs/essay-en.html`,
   `docs/Language_Logic_Machines.docx`), `EN`/`EL` switchers and initial
-  `docs/index.html` update (`DONE.md`); (2) updated essay card on
+  `docs/index.html` update (`DONE.md`); (2) `fe89b92` — updated essay card on
   `docs/index.html` (16-section scope, 18 diagrams/photos/bibliography,
   direct Greek and English links in the card footer) and publishing-plan
-  pointer below. Both editions and `docs/index.html` are built and checked
+  pointer below; (3) unlinked interactive 2D animation prototype (`docs/story.html`,
+  Acts I–II of the planned 9-act visual narrative, bilingual EL/EN, light/dark
+  site tokens, deterministic clock for MP4 export) and its next-session notes
+  below. Both essay editions and `docs/index.html` are built and checked
   (`tools/build_all.py --check` exits 0; `tools/check_page.py` finds no fault
-  across `essay-en.html`, `essay.html`, and `index.html`). Note: an untracked
-  local file `Tractatus Logico-Philosophicus/Tractatus Logico-Philosophicus (English).md`
-  was left untouched.
+  across `essay-en.html`, `essay.html`, and `index.html`). Note: untracked
+  local files `Tractatus Logico-Philosophicus/Tractatus Logico-Philosophicus (English).md`
+  and `docs/Logiki_Glossa_Michanes.pdf` were left untouched.
 - Earlier push (2026-12-09, owner): everything up to `3da7b68` is live.
 - Next session: the owner to read the new English edition (`docs/essay-en.html`
   / `Language_Logic_Machines.md`) and the 7–9 December Greek changes on the
@@ -250,6 +253,29 @@ Stages, one commit each:
 
 Not published until the owner says so: stages may be committed and kept
 local, or pushed with the page not yet linked from the cover.
+
+## Visual story: 2D animated companion (prototype)
+
+Started 2026-12-17 as an unlinked prototype at `docs/story.html` (bilingual
+EL/EN HTML5 Canvas animation using the site's light/dark design tokens and a
+deterministic clock `window.__STORY__.seek(t)` for future 60fps MP4 capture).
+Covers Acts I–II (Antiquity/Leibniz and Boole/Frege/Russell's 1902 letter) of a
+planned 9-act narrative matching the Introduction-to-Epilogue arc.
+
+Owner review (2026-12-17) — work for a future session before integrating into
+the site:
+
+1. **Slower pacing**: give viewers noticeably more time on each beat to read
+   the captions and absorb the schematics.
+2. **Richer visual craft**: deepen the animation choreography and transitions
+   in Acts I–II before expanding to Acts III–IX.
+3. **More creative sound design**: replace the basic Web Audio cues with a more
+   expressive procedural soundscape.
+4. **Voice-over narration**: plan and add synced spoken narration (EL and EN)
+   at a later stage.
+5. **Site integration**: once refined and expanded, link from `docs/index.html`
+   and the essay pages, and add `story.html` to `tools/check_page.py` (or
+   modularise under `tools/story/`).
 
 ## For the owner to decide
 
