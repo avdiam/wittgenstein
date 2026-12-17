@@ -9,6 +9,11 @@ Noted by the owner on 2026-11-14. Items 1, 2 and 3 were done on 2026-11-14 and
 reviewed by the owner on 2026-11-15 (site on a phone, in Firefox and in Word);
 the two readings that were open were confirmed by the owner on 2026-11-14.
 
+**Session of 2026-12-17, later: review of the Gemini work; how the English edition quotes translations.**
+
+- Claude reviewed the three local commits made with Gemini (`5c171cf`, `fe89b92`, `fce52bf`) at the owner's request: the English edition against the Greek, sentence by sentence (six readers; the main findings checked by hand against the ledger and the sources), the builders, the cover page, the publishing plan and the story prototype. Findings, with line numbers and proposed fixes, in the local untracked file `REVIEW_EN_EDITION_2026-12-17.md`: the structure, hedges, interpretive notes and dated lines are faithful; about 14 errors, mostly quotations of English-language authors translated back from the Greek; two owner decisions undone (Ω8, F22).
+- Copyright decision (owner): the English edition quotes the later Wittgenstein in Anscombe's translation, with credit, as the site quotes Pears–McGuinness. Applied in six items, each approved by the owner (ledger, EN1–EN4): «without sense» for *sinnlos* (text and glossary); proposition 4 paraphrased in the edition's own words; the remark on surveyable proof translated from MS 122 («surveyable»); the sources note and the entries of the two *Remarks* name the translators; `LICENSE` §3 covers Anscombe's translation. Rebuilt; `tools/build_all.py --check` exits 0; `tools/check_page.py essay-en.html` finds no fault. Not pushed.
+
 **Session of 2026-12-17: full read-through of the Greek essay and full English edition.**
 
 - Read the entire Greek essay (`Logiki_Glossa_Michanes.md`, 1,214 lines) and applied four minor consistency fixes approved by the owner: Timeline `γύρω στο 1945` → `1945` for EDVAC/ACE; Glossary «Θεωρία των τύπων» `(ενότητες 5, 6 και 14)` and «Διαγώνιο επιχείρημα» `(ενότητες 5, 7 και 8)`; Sources Popper (1945) placed chronologically after Ayer (1936). Also updated `docs/index.html` from «Δεκαπέντε» to «Δεκαέξι ενότητες».

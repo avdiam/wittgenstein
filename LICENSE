@@ -45,8 +45,16 @@ This repository contains texts and code under two different licences.
      the European Union since 2022. In the United States they remain under
      copyright for 95 years from first publication (the Untersuchungen to
      the end of 2048). Short passages are quoted, in German or in our own
-     Greek translation, with credit, for commentary; the CC BY 4.0 licence
-     of section 1 does not cover them.
+     Greek or English translation, with credit, for commentary; the CC BY
+     4.0 licence of section 1 does not cover them.
+   - The English edition of the essay (Language_Logic_Machines.md,
+     docs/essay-en.html, docs/Language_Logic_Machines.docx) quotes short
+     passages of the Philosophical Investigations (1953) and one remark of
+     the Remarks on the Philosophy of Psychology, vol. I (1980), in the
+     English translation of G. E. M. Anscombe (Blackwell), a few hundred
+     words in all. Her translation is still under copyright, which remains
+     with its owners. The passages are quoted with credit, for commentary;
+     the CC BY 4.0 licence of section 1 does not cover them.
    - The Tractatus page (docs/tractatus.html) quotes the translation of
      D. F. Pears and B. F. McGuinness (Routledge & Kegan Paul, 1961) for 65
      propositions, about 1,200 words in all, next to the German text and

@@ -23,6 +23,7 @@ item is finished, move it to `DONE.md` with the date.
   across `essay-en.html`, `essay.html`, and `index.html`). Note: untracked
   local files `Tractatus Logico-Philosophicus/Tractatus Logico-Philosophicus (English).md`
   and `docs/Logiki_Glossa_Michanes.pdf` were left untouched.
+- Later the same day (Claude): the Gemini work was reviewed (`REVIEW_EN_EDITION_2026-12-17.md`, local, untracked) and the copyright decision applied (`DONE.md`; ledger, EN1–EN4). **Still to do before the English edition is pushed:** the remaining errors of §2 of that file (Wolpert, «toy cars», Tarski's quotation marks, Hardy, Floyd, «Another turning point», Dreyfus, the Riemann certificate, Alsup, Dijkstra), one at a time with the owner, then the losses of nuance and the style points as the owner decides; and its §5, four points on the Greek side. The story prototype is the last commit (`fce52bf`), so the commits before it can be pushed without it.
 - Earlier push (2026-12-09, owner): everything up to `3da7b68` is live.
 - Next session: the owner to read the new English edition (`docs/essay-en.html`
   / `Language_Logic_Machines.md`) and the 7–9 December Greek changes on the
