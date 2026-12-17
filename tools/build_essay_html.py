@@ -23,34 +23,148 @@ from pathlib import Path
 from markdown_it import MarkdownIt
 
 ROOT = Path(__file__).resolve().parent.parent
-MD_PATH = ROOT / "Logiki_Glossa_Michanes.md"
-HTML_PATH = ROOT / "docs" / "essay.html"
-DOCX_NAME = "Logiki_Glossa_Michanes.docx"  # built into docs/ by build_docx.py
 REPO_URL = "https://github.com/avdiam/wittgenstein"
 
-TABS = [
-    # (id, label, tooltip)
-    ("text", "Κείμενο", "Το δοκίμιο, σε δεκαέξι ενότητες"),
-    ("timeline", "Χρονολόγιο", "Τα κύρια σημεία της ιστορίας, με τη σειρά"),
-    ("glossary", "Γλωσσάρι", "Οι όροι που εξηγεί το κείμενο"),
-    ("sources", "Πηγές", "Πηγές και περαιτέρω ανάγνωση"),
+EDITIONS = [
+    {
+        "lang": "el",
+        "md": ROOT / "Logiki_Glossa_Michanes.md",
+        "html": ROOT / "docs" / "essay.html",
+        "docx": "Logiki_Glossa_Michanes.docx",
+        "other_href": "essay-en.html",
+        "other_label": "EN",
+        "other_title": "English edition of the essay",
+        "other_footer": "English edition",
+        "tabs": [
+            ("text", "Κείμενο", "Το δοκίμιο, σε δεκαέξι ενότητες"),
+            ("timeline", "Χρονολόγιο", "Τα κύρια σημεία της ιστορίας, με τη σειρά"),
+            ("glossary", "Γλωσσάρι", "Οι όροι που εξηγεί το κείμενο"),
+            ("sources", "Πηγές", "Πηγές και περαιτέρω ανάγνωση"),
+        ],
+        "intro_prefix": "Εισαγωγή",
+        "timeline_prefix": "Χρονολόγιο",
+        "glossary_prefix": "Γλωσσάρι",
+        "sources_prefix": "Πηγές",
+        "note_prefix": "**Ερμηνευτική σημείωση",
+        "xref": re.compile(r"(ενότητ(?:α|ας|ες|ων|ών) )(\d{1,2}(?:(?:, | και )\d{1,2})*)"),
+        "truth_t": "Α",
+        "truth_f": "Ψ",
+        "zoom_aria": "Μεγέθυνση διαγράμματος",
+        "zoom_title": "Μεγέθυνση",
+        "glossary_label": "Αναζήτηση όρου",
+        "glossary_placeholder": "π.χ. ταυτολογία",
+        "toc_label": "Περιεχόμενα",
+        "toc_fold_title": "Δίπλωμα των περιεχομένων (πλήκτρο [)",
+        "toc_nonum": "Ε",
+        "skip_text": "Μετάβαση στο κείμενο",
+        "open_toc_aria": "Άνοιγμα περιεχομένων",
+        "home_title": "Αρχική σελίδα",
+        "brand_sub": "Δοκίμιο",
+        "tabs_aria": "Μέρη της σελίδας",
+        "search_placeholder": "Αναζήτηση: Frege, αλγόριθμος",
+        "search_aria": "Αναζήτηση στο δοκίμιο",
+        "search_clear_title": "Καθαρισμός (Esc)",
+        "search_clear_aria": "Καθαρισμός αναζήτησης",
+        "tractatus_title": "Η ανάλυση του Tractatus",
+        "docx_title": "Το δοκίμιο ως αρχείο Word",
+        "theme_dark": "Σκοτεινό θέμα",
+        "theme_light": "Φωτεινό θέμα",
+        "prev_title": "Προηγούμενο εύρημα (Shift+Enter)",
+        "prev_label": "‹ Προηγ.",
+        "next_title": "Επόμενο εύρημα (Enter)",
+        "next_label": "Επόμ. ›",
+        "zoom_dialog_aria": "Μεγεθυμένο διάγραμμα",
+        "zoom_hint": "Σύρετε για να δείτε όλο το σχήμα",
+        "zoom_close": "Κλείσιμο",
+        "tap_zoom": "Πατήστε για μεγέθυνση",
+        "min_chars": "Γράψτε τουλάχιστον δύο χαρακτήρες",
+        "no_hits": "Κανένα εύρημα",
+        "one_hit": "1 εύρημα",
+        "many_hits": " ευρήματα",
+        "of_word": " από ",
+        "cc_url": "https://creativecommons.org/licenses/by/4.0/deed.el",
+        "footer_line1": 'Το κείμενο διατίθεται με την άδεια <a href="https://creativecommons.org/licenses/by/4.0/deed.el">CC BY 4.0</a>. Η σελίδα παράγεται αυτόματα από το αρχείο <a href="{repo}/blob/main/Logiki_Glossa_Michanes.md">Logiki_Glossa_Michanes.md</a>· οι πηγές κάθε ισχυρισμού καταγράφονται στο <a href="{repo}/blob/main/CROSSCHECK_DONE.md">CROSSCHECK_DONE.md</a>.',
+        "home_label": "Αρχική",
+        "repo_label": "Αποθετήριο στο GitHub",
+    },
+    {
+        "lang": "en",
+        "md": ROOT / "Language_Logic_Machines.md",
+        "html": ROOT / "docs" / "essay-en.html",
+        "docx": "Language_Logic_Machines.docx",
+        "other_href": "essay.html",
+        "other_label": "EL",
+        "other_title": "Ελληνική έκδοση του δοκιμίου",
+        "other_footer": "Ελληνική έκδοση",
+        "tabs": [
+            ("text", "Essay", "The essay, in sixteen sections"),
+            ("timeline", "Timeline", "The main milestones of the story, in order"),
+            ("glossary", "Glossary", "The terms explained in the text"),
+            ("sources", "Sources", "Sources and further reading"),
+        ],
+        "intro_prefix": "Introduction",
+        "timeline_prefix": "Timeline",
+        "glossary_prefix": "Glossary",
+        "sources_prefix": "Sources",
+        "note_prefix": "**Interpretive note",
+        "xref": re.compile(r"([Ss]ections? )(\d{1,2}(?:(?:, | and |, and | through )\d{1,2})*)"),
+        "truth_t": "T",
+        "truth_f": "F",
+        "zoom_aria": "Enlarge diagram",
+        "zoom_title": "Enlarge",
+        "glossary_label": "Search terms",
+        "glossary_placeholder": "e.g. tautology",
+        "toc_label": "Contents",
+        "toc_fold_title": "Fold contents pane ([ key)",
+        "toc_nonum": "I",
+        "skip_text": "Skip to text",
+        "open_toc_aria": "Open contents",
+        "home_title": "Home page",
+        "brand_sub": "Essay",
+        "tabs_aria": "Parts of the page",
+        "search_placeholder": "Search: Frege, algorithm",
+        "search_aria": "Search the essay",
+        "search_clear_title": "Clear (Esc)",
+        "search_clear_aria": "Clear search",
+        "tractatus_title": "Tractatus analysis (Greek)",
+        "docx_title": "Download the essay as a Word file",
+        "theme_dark": "Dark theme",
+        "theme_light": "Light theme",
+        "prev_title": "Previous match (Shift+Enter)",
+        "prev_label": "‹ Prev",
+        "next_title": "Next match (Enter)",
+        "next_label": "Next ›",
+        "zoom_dialog_aria": "Enlarged diagram",
+        "zoom_hint": "Scroll to view the full diagram",
+        "zoom_close": "Close",
+        "tap_zoom": "Tap to enlarge",
+        "min_chars": "Type at least two characters",
+        "no_hits": "No matches",
+        "one_hit": "1 match",
+        "many_hits": " matches",
+        "of_word": " of ",
+        "cc_url": "https://creativecommons.org/licenses/by/4.0/",
+        "footer_line1": 'This text is available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The page is generated automatically from <a href="{repo}/blob/main/Language_Logic_Machines.md">Language_Logic_Machines.md</a>; the sources for every claim are recorded in <a href="{repo}/blob/main/CROSSCHECK_DONE.md">CROSSCHECK_DONE.md</a>.',
+        "home_label": "Home",
+        "repo_label": "GitHub repository",
+    },
 ]
 
 
 # --------------------------------------------------------------------------
 # 1. Markdown sections -> tabs
 # --------------------------------------------------------------------------
-def tab_for(heading):
+def tab_for(heading, ed):
     """Which tab a `##` heading of the Markdown belongs to."""
     if re.match(r"\d+\.\s", heading):
         return "text"
-    if heading.startswith("Εισαγωγή"):  # the one unnumbered heading of the text
+    if heading.startswith(ed["intro_prefix"]):  # the one unnumbered heading of the text
         return "text"
-    if heading.startswith("Χρονολόγιο"):
+    if heading.startswith(ed["timeline_prefix"]):
         return "timeline"
-    if heading.startswith("Γλωσσάρι"):
+    if heading.startswith(ed["glossary_prefix"]):
         return "glossary"
-    if heading.startswith("Πηγές"):
+    if heading.startswith(ed["sources_prefix"]):
         return "sources"
     raise SystemExit(f"build_essay_html: no tab for the heading '## {heading}'; add it to tab_for()")
 
@@ -98,7 +212,7 @@ def section_number(heading):
     return int(m.group(1)) if m else None
 
 
-def prepare(tokens, sec_id, glossary=False):
+def prepare(tokens, sec_id, ed, glossary=False):
     """Give ids to ### headings, classes to notes, tables and the glossary list.
     Returns the list of (id, heading text) for the ### headings."""
     subs = []
@@ -114,7 +228,7 @@ def prepare(tokens, sec_id, glossary=False):
             # first inline token inside the quote
             for j in range(i + 1, min(i + 4, len(tokens))):
                 if tokens[j].type == "inline":
-                    if tokens[j].content.startswith("**Ερμηνευτική σημείωση"):
+                    if tokens[j].content.startswith(ed["note_prefix"]):
                         t.attrSet("class", "note")
                     break
         elif t.type == "table_open":
@@ -146,11 +260,8 @@ def prepare(tokens, sec_id, glossary=False):
     return subs
 
 
-XREF = re.compile(r"(ενότητ(?:α|ας|ες|ων|ών) )(\d{1,2}(?:(?:, | και )\d{1,2})*)")
-
-
-def link_sections(fragment, valid):
-    """Turn «ενότητα 8» / «ενότητες 5, 7 και 8» into links to the sections."""
+def link_sections(fragment, valid, ed):
+    """Turn section references into links to the sections."""
     def numbers(m):
         def one(n):
             k = int(n.group(0))
@@ -168,65 +279,66 @@ def link_sections(fragment, valid):
                 inside_a -= 1
             continue
         if not inside_a:
-            parts[idx] = XREF.sub(numbers, p)
+            parts[idx] = ed["xref"].sub(numbers, p)
     return "".join(parts)
 
 
 FIG_RE = re.compile(r'<p><img src="([^"]+)" alt="([^"]*)"(?: title="([^"]*)")?\s*/?></p>')
 
 
-def render_figure(m):
+def render_figure(m, ed):
     src, alt, title = m.group(1), m.group(2), m.group(3) or m.group(2)
     # an image title is plain text for Markdown: set its *titles* in italics here
     title = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", title)
     caption = f"<figcaption>{title}</figcaption>" if title else ""
     if src.endswith(".svg"):
-        svg_path = HTML_PATH.parent / src
+        svg_path = ed["html"].parent / src
         if not svg_path.exists():
             raise SystemExit(f"build_essay_html: missing SVG file '{svg_path}'")
         svg_body = svg_path.read_text(encoding="utf-8").strip()
         return (f'<figure class="essay-figure essay-diagram"><div class="figure-svg" role="button" tabindex="0" '
-                f'aria-label="Μεγέθυνση διαγράμματος: {alt}" title="Μεγέθυνση">{svg_body}</div>{caption}</figure>')
-    img_path = HTML_PATH.parent / src
+                f'aria-label="{ed["zoom_aria"]}: {alt}" title="{ed["zoom_title"]}">{svg_body}</div>{caption}</figure>')
+    img_path = ed["html"].parent / src
     if not img_path.exists():
         raise SystemExit(f"build_essay_html: missing image file '{img_path}'")
     return f'<figure class="essay-figure essay-photo"><img src="{src}" alt="{alt}" loading="lazy">{caption}</figure>'
 
 
-def polish(fragment):
+def polish(fragment, ed):
     """Small presentational touches on rendered HTML."""
-    fragment = FIG_RE.sub(render_figure, fragment)
+    fragment = FIG_RE.sub(lambda m: render_figure(m, ed), fragment)
     fragment = fragment.replace("<table", '<div class="table-wrap"><table').replace("</table>", "</table></div>")
     # truth-table cells: true / false
-    fragment = fragment.replace('<td style="text-align:center">Α</td>', '<td style="text-align:center" class="t">Α</td>')
-    fragment = fragment.replace('<td style="text-align:center">Ψ</td>', '<td style="text-align:center" class="f">Ψ</td>')
+    t, f_ = ed["truth_t"], ed["truth_f"]
+    fragment = fragment.replace(f'<td style="text-align:center">{t}</td>', f'<td style="text-align:center" class="t">{t}</td>')
+    fragment = fragment.replace(f'<td style="text-align:center">{f_}</td>', f'<td style="text-align:center" class="f">{f_}</td>')
     return fragment
 
 
-def render_page():
+def render_page(ed):
     md = make_md()
-    source = MD_PATH.read_text(encoding="utf-8")
+    source = ed["md"].read_text(encoding="utf-8")
     tokens = md.parse(source)
     title, subtitle, intro, sections = split_sections(tokens)
     if not title:
         raise SystemExit("build_essay_html: the Markdown has no '# ' title")
 
     valid = {section_number(h) for h, _ in sections if section_number(h)}
-    panels = {tab: [] for tab, _, _ in TABS}
+    panels = {tab: [] for tab, _, _ in ed["tabs"]}
     toc = []  # (id, number or None, text, [(sub id, text)])
 
     if intro:
         body = md.renderer.render(intro, md.options, {})
-        panels["text"].append(f'<div class="lede" id="intro">{polish(link_sections(body, valid))}</div>')
+        panels["text"].append(f'<div class="lede" id="intro">{polish(link_sections(body, valid, ed), ed)}</div>')
 
     for heading, toks in sections:
-        tab = tab_for(heading)
+        tab = tab_for(heading, ed)
         n = section_number(heading)
         # not the tab name: avoids the browser's own jump
         sec_id = f"sec-{n}" if n else ("intro" if tab == "text" else f"part-{tab}")
-        subs = prepare(toks, sec_id, glossary=(tab == "glossary"))
+        subs = prepare(toks, sec_id, ed, glossary=(tab == "glossary"))
         body = md.renderer.render(toks, md.options, {})
-        body = polish(link_sections(body, valid))
+        body = polish(link_sections(body, valid, ed), ed)
         head = md.renderInline(heading)
         if tab == "text":
             head_text = md.renderInline(re.sub(r"^\d+\.\s*", "", heading))
@@ -242,18 +354,18 @@ def render_page():
             extra = ""
             if tab == "glossary":
                 extra = (
-                    '<div class="filter"><label for="glossaryFilter">Αναζήτηση όρου</label>'
+                    f'<div class="filter"><label for="glossaryFilter">{ed["glossary_label"]}</label>'
                     '<input id="glossaryFilter" type="search" autocomplete="off" '
-                    'placeholder="π.χ. ταυτολογία" oninput="filterGlossary(this.value)">'
+                    f'placeholder="{ed["glossary_placeholder"]}" oninput="filterGlossary(this.value)">'
                     '<span id="glossaryCount" aria-live="polite"></span></div>\n'
                 )
             panels[tab].append(f'<section class="essay-section" id="{sec_id}">\n<h2>{head}</h2>\n{extra}{body}</section>')
 
-    for tab, label, _ in TABS:
+    for tab, label, _ in ed["tabs"]:
         if not panels[tab]:
             raise SystemExit(f"build_essay_html: the tab '{label}' would be empty")
 
-    return assemble(md.renderInline(title), md.renderInline(subtitle), title, toc, panels)
+    return assemble(md.renderInline(title), md.renderInline(subtitle), title, toc, panels, ed)
 
 
 def toc_html(toc):
@@ -272,12 +384,12 @@ def toc_html(toc):
     return '<ol class="toc">' + "".join(items) + "</ol>"
 
 
-def assemble(title_html, subtitle_html, title_plain, toc, panels):
+def assemble(title_html, subtitle_html, title_plain, toc, panels, ed):
     tab_buttons = "".join(
         f'<button type="button" role="tab" id="tab-btn-{tid}" aria-controls="panel-{tid}" '
         f'aria-selected="{"true" if k == 0 else "false"}" class="tab{" active" if k == 0 else ""}" '
         f'title="{html.escape(tip)}" onclick="showTab(\'{tid}\', true)">{label}</button>'
-        for k, (tid, label, tip) in enumerate(TABS)
+        for k, (tid, label, tip) in enumerate(ed["tabs"])
     )
     title_block = (
         f'<div class="page-head">\n'
@@ -286,16 +398,16 @@ def assemble(title_html, subtitle_html, title_plain, toc, panels):
         f'</div>\n'
     )
     panel_html = []
-    for k, (tid, label, _) in enumerate(TABS):
+    for k, (tid, label, _) in enumerate(ed["tabs"]):
         hidden = "" if k == 0 else " hidden"
         inner = "\n".join(panels[tid])
         if tid == "text":
             inner = (
                 '<div class="text-layout">\n'
-                '<aside id="toc" class="toc-pane" aria-label="Περιεχόμενα">\n'
-                '<div class="toc-head"><span class="toc-label">Περιεχόμενα</span>'
+                f'<aside id="toc" class="toc-pane" aria-label="{ed["toc_label"]}">\n'
+                f'<div class="toc-head"><span class="toc-label">{ed["toc_label"]}</span>'
                 '<button type="button" id="tocFold" class="icon-btn" onclick="toggleToc()" '
-                'aria-expanded="true" aria-controls="tocBody" title="Δίπλωμα των περιεχομένων (πλήκτρο [)">'
+                f'aria-expanded="true" aria-controls="tocBody" title="{ed["toc_fold_title"]}">'
                 '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3 5 8l5 5" '
                 'fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
                 '</button></div>\n'
@@ -308,26 +420,70 @@ def assemble(title_html, subtitle_html, title_plain, toc, panels):
             f'<div role="tabpanel" id="panel-{tid}" aria-labelledby="tab-btn-{tid}" class="panel"{hidden}>\n{inner}\n</div>'
         )
 
-    return TEMPLATE.format(
+    tab_labels_js = ", ".join(f"{tid}: '{label}'" for tid, label, _ in ed["tabs"])
+    css_out = CSS.replace('content: "Ε";', f'content: "{ed["toc_nonum"]}";').replace(
+        "content: 'Πατήστε για μεγέθυνση';", f"content: '{ed['tap_zoom']}';"
+    )
+    js_out = (
+        JS.replace("__THEME_LIGHT__", ed["theme_light"])
+        .replace("__THEME_DARK__", ed["theme_dark"])
+        .replace("__TAB_LABELS__", tab_labels_js)
+        .replace("__MIN_CHARS__", ed["min_chars"])
+        .replace("__NO_HITS__", ed["no_hits"])
+        .replace("__ONE_HIT__", ed["one_hit"])
+        .replace("__MANY_HITS__", ed["many_hits"])
+        .replace("__OF_WORD__", ed["of_word"])
+    )
+
+    page = TEMPLATE.format(
+        lang=ed["lang"],
+        md_name=ed["md"].name,
         title_plain=html.escape(title_plain),
         title_html=title_html,
         subtitle_html=subtitle_html,
         description=html.escape(re.sub(r"<[^>]+>", "", subtitle_html)),
         tab_buttons=tab_buttons,
         panels="\n".join(panel_html),
-        docx=DOCX_NAME,
+        docx=ed["docx"],
         repo=REPO_URL,
-        css=CSS,
-        js=JS,
+        css=css_out,
+        js=js_out,
+        skip_text=ed["skip_text"],
+        open_toc_aria=ed["open_toc_aria"],
+        home_title=ed["home_title"],
+        brand_sub=ed["brand_sub"],
+        tabs_aria=ed["tabs_aria"],
+        search_placeholder=ed["search_placeholder"],
+        search_aria=ed["search_aria"],
+        search_clear_title=ed["search_clear_title"],
+        search_clear_aria=ed["search_clear_aria"],
+        other_href=ed["other_href"],
+        other_label=ed["other_label"],
+        other_title=ed["other_title"],
+        other_footer=ed["other_footer"],
+        tractatus_title=ed["tractatus_title"],
+        docx_title=ed["docx_title"],
+        theme_dark=ed["theme_dark"],
+        prev_title=ed["prev_title"],
+        prev_label=ed["prev_label"],
+        next_title=ed["next_title"],
+        next_label=ed["next_label"],
+        zoom_dialog_aria=ed["zoom_dialog_aria"],
+        zoom_hint=ed["zoom_hint"],
+        zoom_close=ed["zoom_close"],
+        footer_line1=ed["footer_line1"].format(repo=REPO_URL),
+        home_label=ed["home_label"],
+        repo_label=ed["repo_label"],
     )
+    return page.replace("\r\n", "\n")
 
 
 # --------------------------------------------------------------------------
 # 4. Page template, styles and behaviour
 # --------------------------------------------------------------------------
 TEMPLATE = """<!DOCTYPE html>
-<!-- GENERATED by tools/build_essay_html.py from Logiki_Glossa_Michanes.md. Do not edit by hand. -->
-<html lang="el">
+<!-- GENERATED by tools/build_essay_html.py from {md_name}. Do not edit by hand. -->
+<html lang="{lang}">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -349,52 +505,51 @@ TEMPLATE = """<!DOCTYPE html>
 </style>
 </head>
 <body data-tab="text">
-<a class="skip" href="#panel-text">Μετάβαση στο κείμενο</a>
+<a class="skip" href="#panel-text">{skip_text}</a>
 <header class="site-header">
   <div class="hdr">
-    <button type="button" class="icon-btn only-narrow" onclick="openDrawer()" aria-label="Άνοιγμα περιεχομένων">
+    <button type="button" class="icon-btn only-narrow" onclick="openDrawer()" aria-label="{open_toc_aria}">
       <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
     </button>
-    <a class="brand" href="index.html" title="Αρχική σελίδα">
+    <a class="brand" href="index.html" title="{home_title}">
       <span class="brand-main">{title_html}</span>
-      <span class="brand-sub">Δοκίμιο</span>
+      <span class="brand-sub">{brand_sub}</span>
     </a>
-    <div class="tabs" role="tablist" aria-label="Μέρη της σελίδας">{tab_buttons}</div>
+    <div class="tabs" role="tablist" aria-label="{tabs_aria}">{tab_buttons}</div>
     <div class="hdr-search" role="search">
-      <input id="searchInput" type="search" placeholder="Αναζήτηση: Frege, αλγόριθμος"
-        aria-label="Αναζήτηση στο δοκίμιο" autocomplete="off" spellcheck="false">
+      <input id="searchInput" type="search" placeholder="{search_placeholder}"
+        aria-label="{search_aria}" autocomplete="off" spellcheck="false">
       <kbd class="hdr-kbd" aria-hidden="true">/</kbd>
-      <button type="button" id="searchClear" class="search-clear" hidden onclick="clearSearch(true)" title="Καθαρισμός (Esc)" aria-label="Καθαρισμός αναζήτησης">✕</button>
+      <button type="button" id="searchClear" class="search-clear" hidden onclick="clearSearch(true)" title="{search_clear_title}" aria-label="{search_clear_aria}">✕</button>
     </div>
     <div class="hdr-actions">
-      <a class="hdr-link" href="tractatus.html" title="Η ανάλυση του Tractatus">Tractatus</a>
-      <a class="hdr-link" href="{docx}" download title="Το δοκίμιο ως αρχείο Word">.docx</a>
-      <button type="button" id="themeBtn" class="hdr-link" onclick="toggleTheme()">Σκοτεινό θέμα</button>
+      <a class="hdr-link" href="{other_href}" title="{other_title}">{other_label}</a>
+      <a class="hdr-link" href="tractatus.html" title="{tractatus_title}">Tractatus</a>
+      <a class="hdr-link" href="{docx}" download title="{docx_title}">.docx</a>
+      <button type="button" id="themeBtn" class="hdr-link" onclick="toggleTheme()">{theme_dark}</button>
     </div>
   </div>
   <div id="searchBar" class="search-bar" hidden>
     <span id="searchCount" class="search-count" aria-live="polite"></span>
     <span id="searchStep" class="search-step" hidden>
-      <button type="button" class="hdr-link" onclick="stepSearch(-1)" title="Προηγούμενο εύρημα (Shift+Enter)">‹ Προηγ.</button>
+      <button type="button" class="hdr-link" onclick="stepSearch(-1)" title="{prev_title}">{prev_label}</button>
       <span id="searchPos" class="search-pos"></span>
-      <button type="button" class="hdr-link" onclick="stepSearch(1)" title="Επόμενο εύρημα (Enter)">Επόμ. ›</button>
+      <button type="button" class="hdr-link" onclick="stepSearch(1)" title="{next_title}">{next_label}</button>
     </span>
     <span id="searchTabs" class="search-tabs"></span>
   </div>
 </header>
 <div id="drawerBackdrop" class="backdrop" hidden onclick="closeDrawer()"></div>
-<dialog id="figZoom" class="fig-zoom" aria-label="Μεγεθυμένο διάγραμμα">
-  <div class="fig-zoom-bar"><span class="fig-zoom-hint">Σύρετε για να δείτε όλο το σχήμα</span><button type="button" class="hdr-link" id="figZoomClose">Κλείσιμο</button></div>
+<dialog id="figZoom" class="fig-zoom" aria-label="{zoom_dialog_aria}">
+  <div class="fig-zoom-bar"><span class="fig-zoom-hint">{zoom_hint}</span><button type="button" class="hdr-link" id="figZoomClose">{zoom_close}</button></div>
   <div class="fig-zoom-body"></div>
 </dialog>
 <main id="main">
 {panels}
 </main>
 <footer class="site-footer">
-  <p>Το κείμενο διατίθεται με την άδεια <a href="https://creativecommons.org/licenses/by/4.0/deed.el">CC BY 4.0</a>.
-  Η σελίδα παράγεται αυτόματα από το αρχείο <a href="{repo}/blob/main/Logiki_Glossa_Michanes.md">Logiki_Glossa_Michanes.md</a>·
-  οι πηγές κάθε ισχυρισμού καταγράφονται στο <a href="{repo}/blob/main/CROSSCHECK_DONE.md">CROSSCHECK_DONE.md</a>.</p>
-  <p><a href="index.html">Αρχική</a> · <a href="tractatus.html">Tractatus Logico-Philosophicus</a> · <a href="{repo}">Αποθετήριο στο GitHub</a></p>
+  <p>{footer_line1}</p>
+  <p><a href="index.html">{home_label}</a> · <a href="{other_href}">{other_footer}</a> · <a href="tractatus.html">Tractatus Logico-Philosophicus</a> · <a href="{repo}">{repo_label}</a></p>
 </footer>
 <script>
 {js}
@@ -681,7 +836,7 @@ function openFromHashWhenSettled() {
 /* Theme: shared key with the Tractatus page */
 function setThemeLabel() {
   var dark = document.documentElement.classList.contains('dark');
-  document.getElementById('themeBtn').textContent = dark ? 'Φωτεινό θέμα' : 'Σκοτεινό θέμα';
+  document.getElementById('themeBtn').textContent = dark ? '__THEME_LIGHT__' : '__THEME_DARK__';
 }
 function toggleTheme() {
   var dark = document.documentElement.classList.toggle('dark');
@@ -723,7 +878,7 @@ function setHeaderHeight() {
    Accents, case and final sigma are ignored. Diagrams (inline SVG) are left
    alone, since a <mark> inside SVG text would break them. */
 var searchHits = [], searchIdx = -1, searchShown = false, searchTimer = null;
-var TAB_LABELS = { text: 'Κείμενο', timeline: 'Χρονολόγιο', glossary: 'Γλωσσάρι', sources: 'Πηγές' };
+var TAB_LABELS = { __TAB_LABELS__ };
 function foldChar(c) { return c.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/ς/g, 'σ'); }
 function foldQuery(s) { return Array.from(s).map(foldChar).join(''); }
 function clearMarks() {
@@ -802,7 +957,7 @@ function runSearch() {
   document.getElementById('searchClear').hidden = !input.value;
   if (q.length < 2) {
     bar.hidden = !raw;
-    document.getElementById('searchCount').textContent = raw ? 'Γράψτε τουλάχιστον δύο χαρακτήρες' : '';
+    document.getElementById('searchCount').textContent = raw ? '__MIN_CHARS__' : '';
     document.getElementById('searchStep').hidden = true;
     document.getElementById('searchTabs').innerHTML = '';
     setHeaderHeight();
@@ -815,7 +970,7 @@ function runSearch() {
   var n = searchHits.length, counts = {};
   searchHits.forEach(function (m) { var t = hitTab(m); counts[t] = (counts[t] || 0) + 1; });
   bar.hidden = false;
-  document.getElementById('searchCount').textContent = n === 0 ? 'Κανένα εύρημα' : n === 1 ? '1 εύρημα' : n + ' ευρήματα';
+  document.getElementById('searchCount').textContent = n === 0 ? '__NO_HITS__' : n === 1 ? '__ONE_HIT__' : n + '__MANY_HITS__';
   document.getElementById('searchStep').hidden = n === 0;
   document.getElementById('searchTabs').innerHTML = TABS.filter(function (t) { return counts[t]; }).map(function (t) {
     return '<button type="button" class="hdr-link" data-tab="' + t + '" onclick="jumpToTabHits(\'' + t + '\')">' + TAB_LABELS[t] + ' ' + counts[t] + '</button>';
@@ -898,7 +1053,7 @@ function fold(s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase
 function filterGlossary(q) {
   var f = fold(q.trim()), shown = 0, items = document.querySelectorAll('#glossaryList > li');
   items.forEach(function (li) { var hit = !f || fold(li.textContent).indexOf(f) >= 0; li.hidden = !hit; if (hit) shown++; });
-  document.getElementById('glossaryCount').textContent = f ? shown + ' από ' + items.length : '';
+  document.getElementById('glossaryCount').textContent = f ? shown + '__OF_WORD__' + items.length : '';
 }
 
 (function init() {
@@ -922,16 +1077,24 @@ function filterGlossary(q) {
 # 5. Main
 # --------------------------------------------------------------------------
 def main():
-    page = render_page()
-    if "--check" in sys.argv:
-        if not HTML_PATH.exists() or HTML_PATH.read_text(encoding="utf-8") != page:
-            print(f"OUT OF DATE: {HTML_PATH.relative_to(ROOT)} does not match {MD_PATH.name}")
-            sys.exit(1)
-        print(f"up to date: {HTML_PATH.relative_to(ROOT)}")
-        return
-    HTML_PATH.parent.mkdir(exist_ok=True)
-    HTML_PATH.write_bytes(page.encode("utf-8"))
-    print(f"wrote {HTML_PATH.relative_to(ROOT)} ({len(page):,} characters)")
+    failed = False
+    for ed in EDITIONS:
+        if not ed["md"].exists():
+            continue
+        page = render_page(ed)
+        html_path = ed["html"]
+        if "--check" in sys.argv:
+            if not html_path.exists() or html_path.read_text(encoding="utf-8") != page:
+                print(f"OUT OF DATE: {html_path.relative_to(ROOT)} does not match {ed['md'].name}")
+                failed = True
+            else:
+                print(f"up to date: {html_path.relative_to(ROOT)}")
+            continue
+        html_path.parent.mkdir(exist_ok=True)
+        html_path.write_bytes(page.encode("utf-8"))
+        print(f"wrote {html_path.relative_to(ROOT)} ({len(page):,} characters)")
+    if failed:
+        sys.exit(1)
 
 
 if __name__ == "__main__":

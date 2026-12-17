@@ -44,9 +44,9 @@ def sha256(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def load_manifest():
-    if MANIFEST.exists():
-        return json.loads(MANIFEST.read_text(encoding="utf-8"))
+def load_manifest(manifest_path):
+    if manifest_path.exists():
+        return json.loads(manifest_path.read_text(encoding="utf-8"))
     return {}
 
 
@@ -98,16 +98,17 @@ def render(chrome, svg_path, out_path, workdir):
         raise SystemExit(f"render_figures: Chrome wrote no {out_path.name}")
 
 
-def main():
-    PNG_DIR.mkdir(exist_ok=True)
-    manifest = load_manifest()
-    chrome = None
+def render_dir(svg_dir, chrome=None):
+    png_dir = svg_dir / "png"
+    manifest_path = png_dir / "manifest.json"
+    png_dir.mkdir(exist_ok=True)
+    manifest = load_manifest(manifest_path)
     changed = 0
-    svgs = sorted(IMAGES.glob("*.svg"))
+    svgs = sorted(svg_dir.glob("*.svg"))
     with tempfile.TemporaryDirectory() as workdir:
         for svg_path in svgs:
             digest = sha256(svg_path)
-            out_path = PNG_DIR / (svg_path.stem + ".png")
+            out_path = png_dir / (svg_path.stem + ".png")
             if "--all" not in sys.argv and manifest.get(svg_path.name) == digest and out_path.exists():
                 continue
             chrome = chrome or find_chrome()
@@ -119,12 +120,20 @@ def main():
     names = {p.name for p in svgs}
     for name in [n for n in manifest if n not in names]:
         del manifest[name]
-        stale = PNG_DIR / (Path(name).stem + ".png")
+        stale = png_dir / (Path(name).stem + ".png")
         if stale.exists():
             stale.unlink()
             print(f"removed {stale.relative_to(ROOT)}")
-    MANIFEST.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    print(f"{changed} rendered, {len(svgs) - changed} up to date")
+    manifest_path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+    print(f"{svg_dir.relative_to(ROOT)}: {changed} rendered, {len(svgs) - changed} up to date")
+    return chrome
+
+
+def main():
+    chrome = render_dir(IMAGES)
+    en_dir = IMAGES / "en"
+    if en_dir.is_dir():
+        render_dir(en_dir, chrome=chrome)
 
 
 if __name__ == "__main__":

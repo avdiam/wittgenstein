@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 336" role="img" aria-label="The attention mechanism: in three sentences the word 'bank' connects with lines of varying thickness to the other words; the words with the thickest lines show whether it means a river edge, a financial institution, or tilting in flight">
+  <defs><marker id="att-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 8 5 L 0 9 z" fill="var(--muted-foreground, #57605d)"/></marker></defs>
+  <text x="380.0" y="30.0" text-anchor="middle" font-family="var(--font-sans, sans-serif)" font-size="13.5" font-weight="700" fill="var(--foreground, #1c2022)">The attention mechanism (2017)</text>
+  <text x="380.0" y="49.0" text-anchor="middle" font-family="var(--font-sans, sans-serif)" font-size="11.5" fill="var(--muted-foreground, #57605d)">Context shows which "bank" is meant</text>
+  <path d="M 224.0 111 Q 162.9 69.4 101.8 111" fill="none" stroke="var(--mark, #91590a)" stroke-width="1.0" stroke-dasharray="3 3" stroke-linecap="round"/>
+  <path d="M 224.0 111 Q 192.4 78.9 160.8 111" fill="none" stroke="var(--mark, #91590a)" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M 224.0 111 Q 249.2 80.9 274.5 111" fill="none" stroke="var(--mark, #91590a)" stroke-width="1.0" stroke-dasharray="3 3" stroke-linecap="round"/>
+  <path d="M 224.0 111 Q 272.4 73.5 320.8 111" fill="none" stroke="var(--mark, #91590a)" stroke-width="1.0" stroke-dasharray="3 3" stroke-linecap="round"/>
+  <path d="M 224.0 111 Q 301.9 64.1 379.8 111" fill="none" stroke="var(--mark, #91590a)" stroke-width="3.4" stroke-linecap="round"/>
+  <rect x="80.0" y="111" width="43.5" height="26" rx="4" fill="var(--content, #fbfbf9)" stroke="var(--border, #cdd3cd)" stroke-width="1.4"/>
+  <text x="101.8" y="128.5" text-anchor="middle" font-family="var(--font-serif, serif)" font-size="13" fill="var(--foreground, #1c2022)">The</text>
+  <rect x="130.5" y="111" width="60.5" height="26" rx="4" fill="var(--primary-soft, rgba(30, 92, 78, 0.10))" stroke="var(--primary, #1e5c4e)" stroke-width="1.4"/>
+  <text x="160.8" y="128.5" text-anchor="middle" font-family="var(--font-serif, serif)" font-size="13" font-weight="600" fill="var(--primary, #1e5c4e)">muddy</text>
+  <rect x="198.0" y="111" width="52.0" height="26" rx="4" fill="var(--mark-soft, rgba(184, 128, 30, 0.12))" stroke="var(--mark, #91590a)" stroke-width="1.4"/>
+  <text x="224.0" y="128.5" text-anchor="middle" font-family="var(--font-serif, serif)" font-size="13" font-weight="700" fill="var(--mark, #91590a)">bank</text>
+  <rect x="257.0" y="111" width="35.0" height="26" rx="4" fill="var(--content, #fbfbf9)" stroke="var(--border, #cdd3cd)" stroke-width="1.4"/>
+  <text x="274.5" y="128.5" text-anchor="middle" font-family="var(--font-serif, serif)" font-size="13" fill="var(--foreground, #1c2022)">of</text>
+  <rect x="299.0" y="111" width="43.5" height="26" rx="4" fill="var(--content, #fbfbf9)" stroke="var(--border, #cdd3cd)" stroke-width="1.4"/>
+  <text x="320.8" y="128.5" text-anchor="middle" font-family="var(--font-serif, serif)" font-size="13" fill="var(--foreground, #1c2022)">the</text>
+  <rect x="349.5" y="111" width="60.5" height="26" rx="4" fill="var(--primary-soft, rgba(30, 92, 78, 0.10))" stroke="var(--primary, #1e5c4e)" stroke-width="1.4"/>
+  <text x="379.8" y="128.5" text-anchor="middle" font-family="var(--font-serif, serif)" font-size="13" font-weight="600" fill="var(--primary, #1e5c4e)">river</text>
+  <line x1="423.0" y1="124" x2="451.0" y2="124" stroke="var(--muted-foreground, #57605d)" stroke-width="1.4" marker-end="url(#att-arr)"/>
+  <text x="459.0" y="128.5" text-anchor="start" font-family="var(--font-sans, sans-serif)" font-size="12" fill="var(--foreground, #1c2022)">the edge of a river</text>
+  <path d="M 156.5 189 Q 129.1 158.2 101.8 189" fill="none" stroke="var(--mark, #91590a)" stroke-width="1.0" stroke-dasharray="3 3" stroke-linecap="round"/>
+  <path d="M 156.5 189 Q 194.5 154.8 232.5 189" fill="none" stroke="var(--mark, #91590a)" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M 156.5 189 Q 230.4 143.4 304.2 189" fill="none" stroke="var(--mark, #91590a)" stroke-width="1.0" stroke-dasharray="3 3" stroke-linecap="round"/>
+  <path d="M 156.5 189 Q 257.8 134.6 359.0 189" fill="none" stroke="var(--mark, #91590a)" stroke-width="3.4" stroke-linecap="round"/>
+  <rect x="80.0" y="189" width="43.5" height="26" rx="4" fill="var(--content, #fbfbf9)" stroke="var(--border, #cdd3cd)" stroke-width="1.4"/>
+  <text x="101.8" y="206.5" text-anchor="middle" font-family="var(--font-serif, serif)" font-size="13" fill="var(--foreground, #1c2022)">The</text>
+  <rect x="130.5" y="189" width="52.0" height="26" rx="4" fill="var(--mark-soft, rgba(184, 128, 30, 0.12))" stroke="var(--mark, #91590a)" stroke-width="1.4"/>
+  <text x="156.5" y="206.5" text-anchor="middle" font-family="var(--font-serif, serif)" font-size="13" font-weight="700" fill="var(--mark, #91590a)">bank</text>
+  <rect x="189.5" y="189" width="86.0" height="26" rx="4" fill="var(--primary-soft, rgba(30, 92, 78, 0.10))" stroke="var(--primary, #1e5c4e)" stroke-width="1.4"/>
+  <text x="232.5" y="206.5" text-anchor="middle" font-family="var(--font-serif, serif)" font-size="13" font-weight="600" fill="var(--primary, #1e5c4e)">approved</text>
+  <rect x="282.5" y="189" width="43.5" height="26" rx="4" fill="var(--content, #fbfbf9)" stroke="var(--border, #cdd3cd)" stroke-width="1.4"/>
+  <text x="304.2" y="206.5" text-anchor="middle" font-family="var(--font-serif, serif)" font-size="13" fill="var(--foreground, #1c2022)">his</text>
+  <rect x="333.0" y="189" width="52.0" height="26" rx="4" fill="var(--primary-soft, rgba(30, 92, 78, 0.10))" stroke="var(--primary, #1e5c4e)" stroke-width="1.4"/>
+  <text x="359.0" y="206.5" text-anchor="middle" font-family="var(--font-serif, serif)" font-size="13" font-weight="600" fill="var(--primary, #1e5c4e)">loan</text>
+  <line x1="398.0" y1="202" x2="426.0" y2="202" stroke="var(--muted-foreground, #57605d)" stroke-width="1.4" marker-end="url(#att-arr)"/>
+  <text x="434.0" y="206.5" text-anchor="start" font-family="var(--font-sans, sans-serif)" font-size="12" fill="var(--foreground, #1c2022)">the financial institution</text>
+  <path d="M 333.5 267 Q 217.6 207.9 101.8 267" fill="none" stroke="var(--mark, #91590a)" stroke-width="1.0" stroke-dasharray="3 3" stroke-linecap="round"/>
+  <path d="M 333.5 267 Q 247.1 217.4 160.8 267" fill="none" stroke="var(--mark, #91590a)" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M 333.5 267 Q 280.9 228.2 228.2 267" fill="none" stroke="var(--mark, #91590a)" stroke-width="1.9" stroke-linecap="round"/>
+  <path d="M 333.5 267 Q 308.2 236.9 283.0 267" fill="none" stroke="var(--mark, #91590a)" stroke-width="1.0" stroke-dasharray="3 3" stroke-linecap="round"/>
+  <path d="M 333.5 267 Q 363.0 235.6 392.5 267" fill="none" stroke="var(--mark, #91590a)" stroke-width="3.4" stroke-linecap="round"/>
+  <rect x="80.0" y="267" width="43.5" height="26" rx="4" fill="var(--content, #fbfbf9)" stroke="var(--border, #cdd3cd)" stroke-width="1.4"/>
+  <text x="101.8" y="284.5" text-anchor="middle" font-family="var(--font-serif, serif)" font-size="13" fill="var(--foreground, #1c2022)">The</text>
+  <rect x="130.5" y="267" width="60.5" height="26" rx="4" fill="var(--primary-soft, rgba(30, 92, 78, 0.10))" stroke="var(--primary, #1e5c4e)" stroke-width="1.4"/>
+  <text x="160.8" y="284.5" text-anchor="middle" font-family="var(--font-serif, serif)" font-size="13" font-weight="600" fill="var(--primary, #1e5c4e)">plane</text>
+  <rect x="198.0" y="267" width="60.5" height="26" rx="4" fill="var(--content, #fbfbf9)" stroke="var(--border, #cdd3cd)" stroke-width="1.4"/>
+  <text x="228.2" y="284.5" text-anchor="middle" font-family="var(--font-serif, serif)" font-size="13" fill="var(--foreground, #1c2022)">began</text>
+  <rect x="265.5" y="267" width="35.0" height="26" rx="4" fill="var(--content, #fbfbf9)" stroke="var(--border, #cdd3cd)" stroke-width="1.4"/>
+  <text x="283.0" y="284.5" text-anchor="middle" font-family="var(--font-serif, serif)" font-size="13" fill="var(--foreground, #1c2022)">to</text>
+  <rect x="307.5" y="267" width="52.0" height="26" rx="4" fill="var(--mark-soft, rgba(184, 128, 30, 0.12))" stroke="var(--mark, #91590a)" stroke-width="1.4"/>
+  <text x="333.5" y="284.5" text-anchor="middle" font-family="var(--font-serif, serif)" font-size="13" font-weight="700" fill="var(--mark, #91590a)">bank</text>
+  <rect x="366.5" y="267" width="52.0" height="26" rx="4" fill="var(--primary-soft, rgba(30, 92, 78, 0.10))" stroke="var(--primary, #1e5c4e)" stroke-width="1.4"/>
+  <text x="392.5" y="284.5" text-anchor="middle" font-family="var(--font-serif, serif)" font-size="13" font-weight="600" fill="var(--primary, #1e5c4e)">left</text>
+  <line x1="431.5" y1="280" x2="459.5" y2="280" stroke="var(--muted-foreground, #57605d)" stroke-width="1.4" marker-end="url(#att-arr)"/>
+  <text x="467.5" y="284.5" text-anchor="start" font-family="var(--font-sans, sans-serif)" font-size="12" fill="var(--foreground, #1c2022)">to tilt in flight</text>
+  <text x="380.0" y="320.0" text-anchor="middle" font-family="var(--font-serif, serif)" font-size="11.5" font-style="italic" fill="var(--muted-foreground, #57605d)">Line thickness shows how much "attention" the word "bank" pays to each other word</text>
+</svg>

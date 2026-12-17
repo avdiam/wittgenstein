@@ -38,16 +38,19 @@ computer, and it is never published.
 - `docs/` is published as is by GitHub Pages at https://avdiam.github.io/wittgenstein/.
   `docs/index.html` (the cover page) is hand-written.
 
-- `Logiki_Glossa_Michanes.md` is the source of the essay on the history of
-  logic. `docs/essay.html` (built by `tools/build_essay_html.py`) and
-  `docs/Logiki_Glossa_Michanes.docx` (built by `tools/build_docx.py`) are
-  generated from it in full: never edit them by hand. Each `##` section of the
-  essay goes to a tab of the page, as mapped in `tab_for()`. Figures written in
-  Markdown as `![alt](images/file.ext "caption")` are stored in `docs/images/`:
-  `build_essay_html.py` inlines `.svg` diagrams into `<figure>` (so they share
-  the page's fonts and light/dark CSS tokens) and wraps raster photos in
-  `<figure>`. `build_docx.py` embeds the photos and, for each diagram, the PNG
-  copy in `docs/images/png/`: after changing an SVG, run
+- `Logiki_Glossa_Michanes.md` is the source of the Greek essay on the history of
+  logic, and `Language_Logic_Machines.md` is its parallel English edition.
+  `docs/essay.html` and `docs/essay-en.html` (built by `tools/build_essay_html.py`)
+  and `docs/Logiki_Glossa_Michanes.docx` and `docs/Language_Logic_Machines.docx`
+  (built by `tools/build_docx.py`) are generated from them in full: never edit
+  them by hand. Each `##` section of the essay goes to a tab of the page, as
+  mapped in `tab_for()`. Figures written in Markdown as
+  `![alt](images/file.ext "caption")` (or `images/en/file.svg` in English) are
+  stored in `docs/images/` and `docs/images/en/`: `build_essay_html.py` inlines
+  `.svg` diagrams into `<figure>` (so they share the page's fonts and light/dark
+  CSS tokens) and wraps raster photos in `<figure>`. `build_docx.py` embeds the
+  photos and, for each diagram, the PNG copy in `docs/images/png/` (or
+  `docs/images/en/png/`): after changing an SVG, run
   `python tools/render_figures.py` (needs Chrome), or the build stops.
   `docs/essay.html` does not load KaTeX, so write mathematical and
   logical notation in plain Unicode (`2 × 3 = 6`, `x² = x`, `¬`, `∧`, `∨`,

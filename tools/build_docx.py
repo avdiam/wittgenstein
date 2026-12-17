@@ -36,10 +36,22 @@ from xml.sax.saxutils import escape
 from markdown_it import MarkdownIt
 
 ROOT = Path(__file__).resolve().parent.parent
-MD_PATH = ROOT / "Logiki_Glossa_Michanes.md"
-DOCX_PATH = ROOT / "docs" / "Logiki_Glossa_Michanes.docx"  # offered for download on the essay page
 DOCS = ROOT / "docs"  # image paths in the Markdown are relative to docs/
-PNG_MANIFEST = DOCS / "images" / "png" / "manifest.json"
+
+EDITIONS = [
+    {
+        "md": ROOT / "Logiki_Glossa_Michanes.md",
+        "docx": DOCS / "Logiki_Glossa_Michanes.docx",
+        "lang": "el-GR",
+        "fig_label": "Εικόνα",
+    },
+    {
+        "md": ROOT / "Language_Logic_Machines.md",
+        "docx": DOCS / "Language_Logic_Machines.docx",
+        "lang": "en-GB",
+        "fig_label": "Figure",
+    },
+]
 
 W_NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
 R_NS = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
@@ -146,9 +158,10 @@ def pixel_size(data, name):
 class Media:
     """The pictures of the document, in order of appearance."""
 
-    def __init__(self):
+    def __init__(self, fig_label="Εικόνα"):
         self.items = []  # (relationship id, part name, bytes)
-        self.manifest = None
+        self.manifests = {}
+        self.fig_label = fig_label
 
     def source(self, src):
         """The file to embed for an image path of the Markdown."""
@@ -157,12 +170,14 @@ class Media:
             raise SystemExit(f"build_docx: missing image '{path}'")
         if path.suffix.lower() != ".svg":
             return path, False
-        if self.manifest is None:
-            self.manifest = json.loads(PNG_MANIFEST.read_text(encoding="utf-8")) if PNG_MANIFEST.exists() else {}
-        png = path.parent / "png" / (path.stem + ".png")
+        png_dir = path.parent / "png"
+        if png_dir not in self.manifests:
+            mp = png_dir / "manifest.json"
+            self.manifests[png_dir] = json.loads(mp.read_text(encoding="utf-8")) if mp.exists() else {}
+        png = png_dir / (path.stem + ".png")
         digest = hashlib.sha256(path.read_bytes()).hexdigest()
-        if not png.exists() or self.manifest.get(path.name) != digest:
-            raise SystemExit(f"build_docx: the PNG copy of {path.name} is missing or out of date; "
+        if not png.exists() or self.manifests[png_dir].get(path.name) != digest:
+            raise SystemExit(f"build_docx: the PNG copy of {path.relative_to(DOCS)} is missing or out of date; "
                              "run python tools/render_figures.py")
         return png, True
 
@@ -190,7 +205,7 @@ def figure(image, media):
     n = len(media.items)
     drawing = (
         f'<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0">'
-        f'<wp:extent cx="{cx}" cy="{cy}"/><wp:docPr id="{n}" name="Εικόνα {n}" descr="{escape(alt, {chr(34): "&quot;"})}"/>'
+        f'<wp:extent cx="{cx}" cy="{cy}"/><wp:docPr id="{n}" name="{media.fig_label} {n}" descr="{escape(alt, {chr(34): "&quot;"})}"/>'
         '<wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr>'
         f'<a:graphic><a:graphicData uri="{PIC_NS}"><pic:pic>'
         f'<pic:nvPicPr><pic:cNvPr id="{n}" name="{path.name}"/><pic:cNvPicPr/></pic:nvPicPr>'
@@ -384,14 +399,14 @@ def heading_fonts(size, colour="1F2A33"):
     )
 
 
-def styles_xml():
+def styles_xml(lang="el-GR"):
     border = '<w:{0} w:val="single" w:sz="4" w:space="0" w:color="999999"/>'
     parts = [
         '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',
         f'<w:styles xmlns:w="{W_NS}">',
         "<w:docDefaults><w:rPrDefault><w:rPr>",
         f'<w:rFonts w:ascii="{BODY_FONT}" w:hAnsi="{BODY_FONT}" w:cs="{BODY_FONT}" w:eastAsia="{BODY_FONT}"/>',
-        '<w:sz w:val="23"/><w:szCs w:val="23"/><w:lang w:val="el-GR" w:eastAsia="el-GR" w:bidi="ar-SA"/>',
+        f'<w:sz w:val="23"/><w:szCs w:val="23"/><w:lang w:val="{lang}" w:eastAsia="{lang}" w:bidi="ar-SA"/>',
         "</w:rPr></w:rPrDefault><w:pPrDefault><w:pPr>",
         '<w:spacing w:after="160" w:line="288" w:lineRule="auto"/>',
         "</w:pPr></w:pPrDefault></w:docDefaults>",
@@ -486,18 +501,18 @@ def document_xml(body):
 # --------------------------------------------------------------------------
 # 4. Build
 # --------------------------------------------------------------------------
-def build():
+def build(edition):
     """Return the bytes of the .docx. The output is the same on every run."""
     md = MarkdownIt("commonmark").enable("table")
-    tokens = md.parse(MD_PATH.read_text(encoding="utf-8"))
-    media = Media()
+    tokens = md.parse(edition["md"].read_text(encoding="utf-8"))
+    media = Media(fig_label=edition["fig_label"])
     body, ordered_count = render_body(tokens, media)
     files = [
         ("[Content_Types].xml", CONTENT_TYPES),
         ("_rels/.rels", PACKAGE_RELS),
         ("word/document.xml", document_xml(body)),
         ("word/_rels/document.xml.rels", document_rels(media)),
-        ("word/styles.xml", styles_xml()),
+        ("word/styles.xml", styles_xml(edition["lang"])),
         ("word/numbering.xml", numbering_xml(ordered_count)),
         ("word/footer1.xml", FOOTER),
         ("word/settings.xml", SETTINGS),
@@ -526,19 +541,27 @@ def same_contents(path, data):
 
 
 def main():
-    data = build()
-    current = same_contents(DOCX_PATH, data)
-    if "--check" in sys.argv:
-        if not current:
-            print(f"OUT OF DATE: {DOCX_PATH.name} does not match {MD_PATH.name}")
-            sys.exit(1)
-        print(f"up to date: {DOCX_PATH.name}")
-        return
-    if current:  # do not rewrite: a different zlib would only change the packing
-        print(f"up to date: {DOCX_PATH.name}")
-        return
-    DOCX_PATH.write_bytes(data)
-    print(f"wrote {DOCX_PATH.name} ({len(data):,} bytes)")
+    failed = False
+    for ed in EDITIONS:
+        if not ed["md"].exists():
+            continue
+        data = build(ed)
+        docx_path = ed["docx"]
+        current = same_contents(docx_path, data)
+        if "--check" in sys.argv:
+            if not current:
+                print(f"OUT OF DATE: {docx_path.name} does not match {ed['md'].name}")
+                failed = True
+            else:
+                print(f"up to date: {docx_path.name}")
+            continue
+        if current:  # do not rewrite: a different zlib would only change the packing
+            print(f"up to date: {docx_path.name}")
+            continue
+        docx_path.write_bytes(data)
+        print(f"wrote {docx_path.name} ({len(data):,} bytes)")
+    if failed:
+        sys.exit(1)
 
 
 if __name__ == "__main__":

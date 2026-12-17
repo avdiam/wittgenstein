@@ -9,6 +9,14 @@ Noted by the owner on 2026-11-14. Items 1, 2 and 3 were done on 2026-11-14 and
 reviewed by the owner on 2026-11-15 (site on a phone, in Firefox and in Word);
 the two readings that were open were confirmed by the owner on 2026-11-14.
 
+**Session of 2026-12-17: full read-through of the Greek essay and full English edition.**
+
+- Read the entire Greek essay (`Logiki_Glossa_Michanes.md`, 1,214 lines) and applied four minor consistency fixes approved by the owner: Timeline `γύρω στο 1945` → `1945` for EDVAC/ACE; Glossary «Θεωρία των τύπων» `(ενότητες 5, 6 και 14)` and «Διαγώνιο επιχείρημα» `(ενότητες 5, 7 και 8)`; Sources Popper (1945) placed chronologically after Ayer (1936). Also updated `docs/index.html` from «Δεκαπέντε» to «Δεκαέξι ενότητες».
+- Created the full parallel English edition: `Language_Logic_Machines.md` (16 sections, introduction, author's note, timeline, 63-term glossary re-sorted alphabetically, sources with Ogden's 1922 *Tractatus* quotations) and adapted language-specific examples (attention / `attention.svg` using "bank"; Grelling–Nelson using "polysyllabic"/"English" vs "monosyllabic"/"French"; §6 truth table `T`/`F`; Fodor & Pylyshyn "John loves the girl").
+- Created English versions of all 18 SVG diagrams in `docs/images/en/` and rendered their 2× PNG copies into `docs/images/en/png/` via `tools/render_figures.py` (historical `.jpg` photos remain shared from `docs/images/`).
+- Extended `tools/build_essay_html.py`, `tools/build_docx.py`, `tools/render_figures.py`, and `tools/check_page.py` to build and verify both editions (`docs/essay.html` + `docs/essay-en.html`, `docs/Logiki_Glossa_Michanes.docx` + `docs/Language_Logic_Machines.docx`), with `EN`/`EL` switchers in the header and footer and an `Essay in English` link on `docs/index.html`.
+- Built and checked (`python tools/build_all.py --check` exits 0; `python tools/check_page.py essay-en.html essay.html index.html` finds no fault at 320, 390, 820 and 1280 px across all tabs). Committed locally; not pushed.
+
 **Session of 2026-12-09, late night, close: pushed (owner).**
 
 On the owner's word the two commits made after the day's earlier push were pushed to `main`, this record with them: the lab widths of the Tractatus page (`15439aa`) and the paragraph of §15 on the written reasoning of models and «neuralese» (`3da7b68`). Before the push `tools/build_all.py --check` exits 0 and `tools/check_page.py` finds no fault in any of the three pages. The glossary entry «Συλλογισμός βήμα προς βήμα (*chain of thought*) και *neuralese*» was shown to the owner in the report before the push; the owner had not yet read the new paragraph, or the whole essay, on the page.

@@ -62,6 +62,7 @@ HARNESS_PATH = "/__check_page__.html"
 PAGES = {
     "index.html": {"tabs": [], "switch": None},
     "essay.html": {"tabs": ["text", "timeline", "glossary", "sources"], "switch": "showTab"},
+    "essay-en.html": {"tabs": ["text", "timeline", "glossary", "sources"], "switch": "showTab"},
     "tractatus.html": {"tabs": ["master", "tree", "logic", "visual", "science", "philosophers"],
                        "switch": "switchMainTab",
                        "routes": r"(phil-|concept-|tab=)",

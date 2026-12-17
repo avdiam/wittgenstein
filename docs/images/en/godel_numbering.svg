@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 372" role="img" aria-label="Gödel numbering and the construction of G: on the left, '0 = 0' becomes 2,430; on the right, a phrase with a blank slot receives its own number">
+  <defs>
+    <marker id="gn-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="var(--foreground, #1c2022)"/>
+    </marker>
+    <marker id="gn-arr-mark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="var(--mark, #91590a)"/>
+    </marker>
+  </defs>
+
+  <!-- ============ Left panel: from a sentence to a number ============ -->
+  <text x="190" y="26" text-anchor="middle" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="700" fill="var(--foreground, #1c2022)">1. From a formula to a number</text>
+
+  <text x="24" y="58" font-family="var(--font-serif, serif)" font-size="12.5" fill="var(--foreground, #1c2022)">Each symbol gets a number:</text>
+  <rect x="230" y="42" width="58" height="24" rx="4" fill="var(--secondary, #eceeea)" stroke="var(--border, #cdd3cd)" stroke-width="1.5"/>
+  <text x="259" y="59" text-anchor="middle" font-family="var(--font-mono, monospace)" font-size="13" fill="var(--foreground, #1c2022)">0 → 1</text>
+  <rect x="296" y="42" width="58" height="24" rx="4" fill="var(--secondary, #eceeea)" stroke="var(--border, #cdd3cd)" stroke-width="1.5"/>
+  <text x="325" y="59" text-anchor="middle" font-family="var(--font-mono, monospace)" font-size="13" fill="var(--foreground, #1c2022)">= → 5</text>
+
+  <!-- Row labels -->
+  <text x="24" y="113" font-family="var(--font-sans, sans-serif)" font-size="12" font-weight="700" fill="var(--foreground, #1c2022)">The formula</text>
+  <text x="24" y="173" font-family="var(--font-sans, sans-serif)" font-size="12" font-weight="700" fill="var(--foreground, #1c2022)">Symbol</text>
+  <text x="24" y="188" font-family="var(--font-serif, serif)" font-size="11.5" fill="var(--muted-foreground, #5a6462)">numbers</text>
+  <text x="24" y="238" font-family="var(--font-sans, sans-serif)" font-size="12" font-weight="700" fill="var(--foreground, #1c2022)">Exponents on</text>
+  <text x="24" y="253" font-family="var(--font-serif, serif)" font-size="11.5" fill="var(--muted-foreground, #5a6462)">primes 2, 3, 5</text>
+
+  <!-- The sentence 0 = 0 -->
+  <rect x="150" y="90" width="48" height="36" rx="4" fill="var(--content, #fbfbf9)" stroke="var(--foreground, #1c2022)" stroke-width="1.6"/>
+  <text x="174" y="115" text-anchor="middle" font-family="var(--font-mono, monospace)" font-size="19" fill="var(--foreground, #1c2022)">0</text>
+  <rect x="222" y="90" width="48" height="36" rx="4" fill="var(--content, #fbfbf9)" stroke="var(--foreground, #1c2022)" stroke-width="1.6"/>
+  <text x="246" y="115" text-anchor="middle" font-family="var(--font-mono, monospace)" font-size="19" fill="var(--foreground, #1c2022)">=</text>
+  <rect x="294" y="90" width="48" height="36" rx="4" fill="var(--content, #fbfbf9)" stroke="var(--foreground, #1c2022)" stroke-width="1.6"/>
+  <text x="318" y="115" text-anchor="middle" font-family="var(--font-mono, monospace)" font-size="19" fill="var(--foreground, #1c2022)">0</text>
+
+  <line x1="174" y1="128" x2="174" y2="156" stroke="var(--foreground, #1c2022)" stroke-width="1.5" marker-end="url(#gn-arr)"/>
+  <line x1="246" y1="128" x2="246" y2="156" stroke="var(--foreground, #1c2022)" stroke-width="1.5" marker-end="url(#gn-arr)"/>
+  <line x1="318" y1="128" x2="318" y2="156" stroke="var(--foreground, #1c2022)" stroke-width="1.5" marker-end="url(#gn-arr)"/>
+
+  <!-- Symbol numbers 1, 5, 1 -->
+  <text x="174" y="181" text-anchor="middle" font-family="var(--font-mono, monospace)" font-size="18" font-weight="600" fill="var(--mark, #91590a)">1</text>
+  <text x="246" y="181" text-anchor="middle" font-family="var(--font-mono, monospace)" font-size="18" font-weight="600" fill="var(--mark, #91590a)">5</text>
+  <text x="318" y="181" text-anchor="middle" font-family="var(--font-mono, monospace)" font-size="18" font-weight="600" fill="var(--mark, #91590a)">1</text>
+
+  <line x1="174" y1="190" x2="174" y2="218" stroke="var(--foreground, #1c2022)" stroke-width="1.5" marker-end="url(#gn-arr)"/>
+  <line x1="246" y1="190" x2="246" y2="218" stroke="var(--foreground, #1c2022)" stroke-width="1.5" marker-end="url(#gn-arr)"/>
+  <line x1="318" y1="190" x2="318" y2="218" stroke="var(--foreground, #1c2022)" stroke-width="1.5" marker-end="url(#gn-arr)"/>
+
+  <!-- Prime powers -->
+  <rect x="150" y="222" width="48" height="36" rx="4" fill="var(--secondary, #eceeea)" stroke="var(--border, #cdd3cd)" stroke-width="1.5"/>
+  <text x="170" y="248" text-anchor="middle" font-family="var(--font-mono, monospace)" font-size="18" fill="var(--foreground, #1c2022)">2</text>
+  <text x="182" y="238" text-anchor="middle" font-family="var(--font-mono, monospace)" font-size="12.5" font-weight="600" fill="var(--mark, #91590a)">1</text>
+  <text x="210" y="246" text-anchor="middle" font-family="var(--font-mono, monospace)" font-size="15" fill="var(--foreground, #1c2022)">×</text>
+  <rect x="222" y="222" width="48" height="36" rx="4" fill="var(--secondary, #eceeea)" stroke="var(--border, #cdd3cd)" stroke-width="1.5"/>
+  <text x="242" y="248" text-anchor="middle" font-family="var(--font-mono, monospace)" font-size="18" fill="var(--foreground, #1c2022)">3</text>
+  <text x="254" y="238" text-anchor="middle" font-family="var(--font-mono, monospace)" font-size="12.5" font-weight="600" fill="var(--mark, #91590a)">5</text>
+  <text x="282" y="246" text-anchor="middle" font-family="var(--font-mono, monospace)" font-size="15" fill="var(--foreground, #1c2022)">×</text>
+  <rect x="294" y="222" width="48" height="36" rx="4" fill="var(--secondary, #eceeea)" stroke="var(--border, #cdd3cd)" stroke-width="1.5"/>
+  <text x="314" y="248" text-anchor="middle" font-family="var(--font-mono, monospace)" font-size="18" fill="var(--foreground, #1c2022)">5</text>
+  <text x="326" y="238" text-anchor="middle" font-family="var(--font-mono, monospace)" font-size="12.5" font-weight="600" fill="var(--mark, #91590a)">1</text>
+
+  <!-- The product -->
+  <line x1="246" y1="260" x2="246" y2="282" stroke="var(--foreground, #1c2022)" stroke-width="1.5" marker-end="url(#gn-arr)"/>
+  <rect x="150" y="286" width="192" height="34" rx="5" fill="var(--primary-soft, rgba(30, 92, 78, 0.10))" stroke="var(--primary, #1e5c4e)" stroke-width="1.8"/>
+  <text x="246" y="309" text-anchor="middle" font-family="var(--font-mono, monospace)" font-size="15" font-weight="600" fill="var(--primary, #1e5c4e)">2 × 243 × 5 = 2,430</text>
+  <text x="24" y="301" font-family="var(--font-sans, sans-serif)" font-size="12" font-weight="700" fill="var(--foreground, #1c2022)">Formula's</text>
+  <text x="24" y="316" font-family="var(--font-serif, serif)" font-size="11.5" fill="var(--muted-foreground, #5a6462)">number</text>
+
+  <text x="190" y="345" text-anchor="middle" font-family="var(--font-serif, serif)" font-size="12" fill="var(--foreground, #1c2022)">From 2,430, by prime factorisation,</text>
+  <text x="190" y="362" text-anchor="middle" font-family="var(--font-serif, serif)" font-size="12" fill="var(--foreground, #1c2022)">we recover the formula uniquely.</text>
+
+  <!-- Divider -->
+  <line x1="382" y1="14" x2="382" y2="362" stroke="var(--border, #cdd3cd)" stroke-width="1.5"/>
+
+  <!-- ============ Right panel: the phrase that receives its own number ============ -->
+  <text x="571" y="26" text-anchor="middle" font-family="var(--font-sans, sans-serif)" font-size="14" font-weight="700" fill="var(--foreground, #1c2022)">2. The phrase that gets its own number</text>
+
+  <text x="406" y="58" font-family="var(--font-sans, sans-serif)" font-size="12" font-weight="700" fill="var(--foreground, #1c2022)">A phrase with a blank slot x</text>
+  <rect x="402" y="68" width="338" height="78" rx="5" fill="var(--secondary, #eceeea)" stroke="var(--foreground, #1c2022)" stroke-width="1.6"/>
+  <text x="571" y="91" text-anchor="middle" font-family="var(--font-serif, serif)" font-size="12.5" fill="var(--foreground, #1c2022)">"if in the phrase with number <tspan font-family="var(--font-mono, monospace)" font-weight="600" fill="var(--mark, #91590a)">x</tspan> we put</text>
+  <text x="571" y="110" text-anchor="middle" font-family="var(--font-serif, serif)" font-size="12.5" fill="var(--foreground, #1c2022)">the number <tspan font-family="var(--font-mono, monospace)" font-weight="600" fill="var(--mark, #91590a)">x</tspan>, the resulting proposition</text>
+  <text x="571" y="129" text-anchor="middle" font-family="var(--font-serif, serif)" font-size="12.5" fill="var(--foreground, #1c2022)">has no proof"</text>
+
+  <text x="571" y="170" text-anchor="middle" font-family="var(--font-serif, serif)" font-size="12.5" fill="var(--foreground, #1c2022)">This phrase itself has a number: <tspan font-family="var(--font-mono, monospace)" font-weight="600" fill="var(--mark, #91590a)">n</tspan></text>
+
+  <line x1="571" y1="180" x2="571" y2="222" stroke="var(--mark, #91590a)" stroke-width="1.8" marker-end="url(#gn-arr-mark)"/>
+  <text x="583" y="205" font-family="var(--font-serif, serif)" font-size="12" fill="var(--mark, #91590a)">substitute n for x</text>
+
+  <text x="406" y="243" font-family="var(--font-sans, sans-serif)" font-size="12" font-weight="700" fill="var(--mark, #91590a)">The proposition G</text>
+  <rect x="402" y="252" width="338" height="78" rx="5" fill="var(--mark-soft, rgba(184, 128, 30, 0.12))" stroke="var(--mark, #91590a)" stroke-width="1.6"/>
+  <text x="571" y="275" text-anchor="middle" font-family="var(--font-serif, serif)" font-size="12.5" fill="var(--foreground, #1c2022)">"if in the phrase with number <tspan font-family="var(--font-mono, monospace)" font-weight="600" fill="var(--mark, #91590a)">n</tspan> we put</text>
+  <text x="571" y="294" text-anchor="middle" font-family="var(--font-serif, serif)" font-size="12.5" fill="var(--foreground, #1c2022)">the number <tspan font-family="var(--font-mono, monospace)" font-weight="600" fill="var(--mark, #91590a)">n</tspan>, the resulting proposition</text>
+  <text x="571" y="313" text-anchor="middle" font-family="var(--font-serif, serif)" font-size="12.5" fill="var(--foreground, #1c2022)">has no proof"</text>
+
+  <text x="571" y="353" text-anchor="middle" font-family="var(--font-serif, serif)" font-size="12" font-weight="700" fill="var(--foreground, #1c2022)">The resulting proposition is G itself.</text>
+</svg>
