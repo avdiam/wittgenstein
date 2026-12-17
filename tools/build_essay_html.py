@@ -107,7 +107,7 @@ EDITIONS = [
         "glossary_prefix": "Glossary",
         "sources_prefix": "Sources",
         "note_prefix": "**Interpretive note",
-        "xref": re.compile(r"([Ss]ections? )(\d{1,2}(?:(?:, | and |, and | through )\d{1,2})*)"),
+        "xref": re.compile(r"([Ss]ections? )(\d{1,2}(?:(?:, | and |, and | through | to )\d{1,2})*)"),
         "truth_t": "T",
         "truth_f": "F",
         "zoom_aria": "Enlarge diagram",
