@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<!-- Cover page of the site. Hand-written; the two pages it links to are
-     generated in full (tractatus.html and essay.html). Same design tokens as both. -->
+<!-- Cover page of the site. Hand-written; the three pages it links to are
+     generated in full (tractatus.html, essay.html and essay-en.html). Same design tokens as all three. -->
 <html lang="el">
 <head>
 <meta charset="UTF-8">
@@ -44,13 +44,18 @@
   h1 { font-family: var(--font-serif); font-weight: 600; font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.1; margin: 0; }
   .intro { font-family: var(--font-serif); font-size: 1.12rem; line-height: 1.7; max-width: 42rem; margin: 1.25rem 0 0; }
   .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1.25rem; margin: 1rem 0 3rem; }
-  .card { display: flex; flex-direction: column; background: var(--content); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; text-decoration: none; color: var(--foreground); transition: border-color .15s ease, background .15s ease; }
+  .card { position: relative; display: flex; flex-direction: column; background: var(--content); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; text-decoration: none; color: var(--foreground); transition: border-color .15s ease, background .15s ease; }
   .card:hover { border-color: var(--primary); background: var(--primary-soft); }
   .card-label { font-size: .8rem; color: var(--primary); font-weight: 600; margin: 0 0 .5rem; }
   .card h2 { font-family: var(--font-serif); font-weight: 600; font-size: 1.45rem; line-height: 1.25; margin: 0 0 .75rem; }
   .card p { font-family: var(--font-serif); line-height: 1.6; margin: 0 0 1rem; }
   .card ul { margin: 0 0 1.25rem; padding-left: 1.1rem; font-size: .9rem; line-height: 1.6; color: var(--muted-foreground); }
-  .card .go { margin-top: auto; font-size: .9rem; font-weight: 600; color: var(--primary); }
+  .card .go { margin-top: auto; font-size: .9rem; font-weight: 600; color: var(--primary); text-decoration: none; }
+  .card .go-row { margin-top: auto; display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; align-items: baseline; }
+  .card .go-row .go { margin-top: 0; }
+  .card .go-row a.go:hover { text-decoration: underline; }
+  .card a.go-main::after { content: ''; position: absolute; inset: 0; }
+  .card a.go-alt { position: relative; z-index: 1; }
   .card.soon { border-style: dashed; background: transparent; cursor: default; }
   .card.soon:hover { border-color: var(--border); background: transparent; }
   .card.soon .card-label, .card.soon .go { color: var(--muted-foreground); }
@@ -69,17 +74,20 @@
   </header>
 
   <main class="cards">
-    <a class="card" href="essay.html">
+    <article class="card">
       <p class="card-label">Δοκίμιο</p>
       <h2>Γλώσσα, λογική και μηχανές</h2>
-      <p>Από τον Πλάτωνα και τον Ευκλείδη στον Wittgenstein και την τεχνητή νοημοσύνη. Γραμμένο για αναγνώστες χωρίς ειδικές γνώσεις μαθηματικών ή πληροφορικής.</p>
+      <p>Από τον Πλάτωνα και τον Ευκλείδη στον Wittgenstein και τη σύγχρονη τεχνητή νοημοσύνη: πώς κάθε λογικό και υπολογιστικό εργαλείο συναντά το δικό του όριο. Γραμμένο για αναγνώστες χωρίς ειδικές γνώσεις μαθηματικών ή πληροφορικής.</p>
       <ul>
-        <li>Δεκαέξι ενότητες, από τον Πλάτωνα ως τα γλωσσικά μοντέλα και τις μηχανικές αποδείξεις</li>
-        <li>Χρονολόγιο και γλωσσάρι</li>
-        <li>Διαθέσιμο και στα αγγλικά και ως αρχείο Word</li>
+        <li>Δεκαέξι ενότητες, ως τα γλωσσικά μοντέλα, τις μηχανικές αποδείξεις και τα ερωτήματα ελέγχου, αποφάσεων και ιδιοκτησίας</li>
+        <li>Δεκαοκτώ διαγράμματα, ιστορικές φωτογραφίες, χρονολόγιο, γλωσσάρι και πηγές</li>
+        <li>Πλήρης ελληνική και αγγλική έκδοση (ιστοσελίδα και αρχείο Word)</li>
       </ul>
-      <span class="go">Άνοιγμα του δοκιμίου →</span>
-    </a>
+      <div class="go-row">
+        <a class="go go-main" href="essay.html">Άνοιγμα στα ελληνικά →</a>
+        <a class="go go-alt" href="essay-en.html">Read in English →</a>
+      </div>
+    </article>
     <a class="card" href="tractatus.html">
       <p class="card-label">Ανάλυση</p>
       <h2>Tractatus Logico-Philosophicus</h2>

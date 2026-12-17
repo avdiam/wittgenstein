@@ -6,23 +6,33 @@ item is finished, move it to `DONE.md` with the date.
 
 ## Status
 
-- As of the close of the session of 2026-12-17. **One local commit waits
-  for a push**: four minor consistency fixes in `Logiki_Glossa_Michanes.md`,
-  the full parallel English edition (`Language_Logic_Machines.md`, 18 English
-  SVG diagrams in `docs/images/en/` and PNGs in `docs/images/en/png/`,
-  `docs/essay-en.html`, `docs/Language_Logic_Machines.docx`), `EN`/`EL`
-  switchers and `docs/index.html` update (`DONE.md`). Both editions are built
-  and checked (`tools/build_all.py --check` exits 0; `tools/check_page.py`
-  finds no fault across `essay-en.html`, `essay.html`, and `index.html`).
-  Note: an untracked local file `Tractatus Logico-Philosophicus/Tractatus Logico-Philosophicus (English).md`
+- As of the close of the session of 2026-12-17. **Two local commits wait
+  for a push**: (1) `5c171cf` — four minor consistency fixes in
+  `Logiki_Glossa_Michanes.md`, the full parallel English edition
+  (`Language_Logic_Machines.md`, 18 English SVG diagrams in `docs/images/en/`
+  and PNGs in `docs/images/en/png/`, `docs/essay-en.html`,
+  `docs/Language_Logic_Machines.docx`), `EN`/`EL` switchers and initial
+  `docs/index.html` update (`DONE.md`); (2) updated essay card on
+  `docs/index.html` (16-section scope, 18 diagrams/photos/bibliography,
+  direct Greek and English links in the card footer) and publishing-plan
+  pointer below. Both editions and `docs/index.html` are built and checked
+  (`tools/build_all.py --check` exits 0; `tools/check_page.py` finds no fault
+  across `essay-en.html`, `essay.html`, and `index.html`). Note: an untracked
+  local file `Tractatus Logico-Philosophicus/Tractatus Logico-Philosophicus (English).md`
   was left untouched.
 - Earlier push (2026-12-09, owner): everything up to `3da7b68` is live.
 - Next session: the owner to read the new English edition (`docs/essay-en.html`
   / `Language_Logic_Machines.md`) and the 7–9 December Greek changes on the
   page, decide on pushing to `main`, and check the narrow-phone header and
   labs of the Tractatus page (follow-ups, point 9). Then: the open checks
-  below, the Medium series (`Publishing phase/`, local only), or choice C
-  (the *Investigations* part) under «Next session».
+  below, or choice C (the *Investigations* part) under «Next session».
+- Publishing plan (`Publishing phase/PUBLISHING_PLAN.md`, local only,
+  drafted 2026-12-17): settled on dual-track self-publishing (GitHub Pages
+  living edition; PDF + EPUB of all 16 sections to OpenBook.gr in Greek and
+  Internet Archive + Zenodo in English; no journal pitching; first-draft map
+  of 10 independent free Medium articles in 5 waves of 2). Paused until
+  after the January 2027 Riemann check, re-discussion of the Medium map with
+  Claude, and progress on the *Investigations* part.
 - The Riemann status was read at the source on 9 December 2026 (ledger,
   V8); next at the first session of January 2027, or sooner if sections
   14–16 are revised (`CROSSCHECK_PLAN.md`).
