@@ -6,15 +6,18 @@
 
 Generated files:
     docs/tractatus.html   (the full analysis between the FULL-ANALYSIS markers)
-    docs/essay.html       (the whole page)
-    docs/Logiki_Glossa_Michanes.docx
+    docs/essay.html, docs/essay-en.html   (the whole pages)
+    docs/Logiki_Glossa_Michanes.docx, docs/Language_Logic_Machines.docx
+
+It also runs check_alignment.py, which fails if the Greek and English essays
+are no longer aligned line by line.
 """
 import subprocess
 import sys
 from pathlib import Path
 
 TOOLS = Path(__file__).resolve().parent
-SCRIPTS = ["build_html.py", "build_essay_html.py", "build_docx.py"]
+SCRIPTS = ["build_html.py", "build_essay_html.py", "build_docx.py", "check_alignment.py"]
 
 
 def main():

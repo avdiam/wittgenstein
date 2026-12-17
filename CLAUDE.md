@@ -119,6 +119,15 @@ computer, and it is never published.
 - Edit the Greek Markdown through a Python script saved to a file, using
   replacements that must match exactly once and abort otherwise. Shell heredocs
   mangle backslashes and quotation marks in this text.
+- The Greek and English essays are aligned line by line: line N of
+  `Language_Logic_Machines.md` is the translation of line N of
+  `Logiki_Glossa_Michanes.md` (each paragraph, heading, table row and list
+  item is one line; only the glossary entries are paired by content, since
+  the English glossary is in alphabetical order). Keep the two files the
+  same length: a paragraph added, split or removed in one edition is added,
+  split or removed in the other in the same commit. Reviews compare the
+  editions by line range, so a shift breaks them. `tools/check_alignment.py`,
+  run by `build_all.py`, fails when the shapes of the lines no longer match.
 - Line endings: all Markdown and HTML files (`docs/tractatus.html`,
   `docs/essay.html`, `docs/index.html`) use LF. Read and write UTF-8 with LF
   endings explicitly. `.gitattributes` disables conversion.
