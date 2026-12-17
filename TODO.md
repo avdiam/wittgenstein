@@ -6,8 +6,8 @@ item is finished, move it to `DONE.md` with the date.
 
 ## Status
 
-- As of the close of the session of 2026-12-17. **Three local commits wait
-  for a push**: (1) `5c171cf` — four minor consistency fixes in
+- As of the close of the session of 2026-12-17. **Local commits wait for a
+  push** (seven by the end of the day; `git log origin/main..main`). The first three: (1) `5c171cf` — four minor consistency fixes in
   `Logiki_Glossa_Michanes.md`, the full parallel English edition
   (`Language_Logic_Machines.md`, 18 English SVG diagrams in `docs/images/en/`
   and PNGs in `docs/images/en/png/`, `docs/essay-en.html`,
@@ -23,7 +23,7 @@ item is finished, move it to `DONE.md` with the date.
   across `essay-en.html`, `essay.html`, and `index.html`). Note: untracked
   local files `Tractatus Logico-Philosophicus/Tractatus Logico-Philosophicus (English).md`
   and `docs/Logiki_Glossa_Michanes.pdf` were left untouched.
-- Later the same day (Claude): the Gemini work was reviewed (`REVIEW_EN_EDITION_2026-12-17.md`, local, untracked) and the copyright decision applied (`DONE.md`; ledger, EN1–EN4). The ten errors of its §2 were fixed the same day with the owner (ledger, EN5–EN14; the Dijkstra sentence in the Greek too). **Still open before the English edition is pushed:** the losses of nuance (§3 of that file) and the style points (§4), as the owner decides; and three points on the Greek side (§5: the builders' list of §2, Neurath's conditional, «πιθανότατα»). The story prototype is the last commit (`fce52bf`), so the commits before it can be pushed without it.
+- Later the same day (Claude): the Gemini work was reviewed (`REVIEW_EN_EDITION_2026-12-17.md`, local, untracked) and the copyright decision applied (`DONE.md`; ledger, EN1–EN4). The ten errors of its §2 were fixed the same day with the owner (ledger, EN5–EN14; the Dijkstra sentence in the Greek too). The losses of nuance (§3 of that file) and the three points on the Greek side (§5) were settled later the same day with the owner (`DONE.md`; ledger, EN15–EN33). **Still open before the English edition is pushed:** the style points (§4), as the owner decides. The story prototype is the last commit (`fce52bf`), so the commits before it can be pushed without it.
 - Earlier push (2026-12-09, owner): everything up to `3da7b68` is live.
 - Next session: the owner to read the new English edition (`docs/essay-en.html`
   / `Language_Logic_Machines.md`) and the 7–9 December Greek changes on the
